@@ -1,0 +1,8 @@
+/.tools
+/.lake
+/mathlib
+/.mathlib-bootstrap.*
+.DS_Store
+__pycache__/
+*.pyc
+/verification/local/

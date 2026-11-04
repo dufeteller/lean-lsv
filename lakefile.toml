@@ -1,0 +1,13 @@
+name = "lsv_formalisation"
+version = "0.1.0"
+defaultTargets = ["LSV"]
+
+[[require]]
+name = "mathlib"
+path = "mathlib"
+
+[[lean_lib]]
+name = "LSV"
+
+[[lean_lib]]
+name = "FixedPointTheorems"

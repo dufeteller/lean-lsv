@@ -1,0 +1,7 @@
+import LSV.FiniteFourierWeakStep
+#print axioms brouwer_fixed_point
+#print axioms fixed_point_unit_cube
+#print axioms LSV.finite_outward_sphere_zero
+#print axioms LSV.PeriodicLSVCoefficients.finite_periodic_step_exists
+#print axioms LSV.PeriodicLSVCoefficients.finite_fourier_periodic_step_exists
+#print axioms LSV.PeriodicLSVCoefficients.finite_fourier_weak_step_exists

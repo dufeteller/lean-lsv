@@ -1,0 +1,298 @@
+{
+  "date": "2026-11-04",
+  "objective": "Continue jusqu’à terminer les 9 étapes",
+  "scope": "Sous-programme scalaire de fermeture des points 2 et 4 du programme général; ne constitue pas une formalisation complète du théorème LSV couplé.",
+  "status": "verified_complete",
+  "stages": [
+    {
+      "stage": 1,
+      "requirement": "Intégrale stochastique normalisante",
+      "status": "verified_complete",
+      "evidence": [
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_normalized_martingale_limit",
+          "file": "LSV/ScalarNormalizedMartingaleLimit.lean",
+          "line": 117
+        },
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarPathCompensated_isUniformGridItoIntegral",
+          "file": "LSV/ScalarWeakSDE.lean",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "requirement": "Normalisation et mouvement brownien",
+      "status": "verified_complete",
+      "evidence": [
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_normalized_brownian",
+          "file": "LSV/ScalarNormalizedBrownian.lean",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "requirement": "EDS scalaire originale pour la même loi",
+      "status": "verified_complete",
+      "evidence": [
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_ito_solution",
+          "file": "LSV/ScalarItoSolution.lean",
+          "line": 59
+        },
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_positive_gaussian_density",
+          "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "requirement": "Existence forte, unicité trajectorielle et stabilité",
+      "status": "verified_complete",
+      "evidence": [
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarSDE_exists_strong_solution",
+          "file": "LSV/ScalarStrongExistence.lean",
+          "line": 51
+        },
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarSDE_pathwise_unique",
+          "file": "LSV/ScalarSDEPathwiseUniqueness.lean",
+          "line": 115
+        },
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarSDE_quantitative_stability",
+          "file": "LSV/ScalarQuantitativeStability.lean",
+          "line": 63
+        },
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalar_exists_sameInitial_convergent_strong_approximations",
+          "file": "LSV/ScalarApproximationStability.lean",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "requirement": "Densité et bornes gaussiennes bilatérales",
+      "status": "verified_complete",
+      "evidence": [
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalar_representative_positive_gaussian_kernel",
+          "file": "LSV/ScalarOriginalGaussianKernel.lean",
+          "line": 35
+        },
+        {
+          "declaration": "LSV.HasPositiveGaussianScalarKernel.initialMixture",
+          "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "requirement": "Même version borélienne strictement positive",
+      "status": "verified_complete",
+      "evidence": [
+        {
+          "declaration": "LSV.HasPositiveGaussianMixtureCurve",
+          "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
+          "line": 14
+        },
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_positive_gaussian_density",
+          "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "requirement": "Fokker–Planck et identification avec la cible",
+      "status": "verified_complete",
+      "evidence": [
+        {
+          "declaration": "LSV.scalar_fokkerPlanck_probability_curve_unique",
+          "file": "LSV/ScalarFokkerPlanckUniqueness.lean",
+          "line": 16
+        },
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_identified_analytic_curve",
+          "file": "LSV/ScalarEulerAnalyticIdentification.lean",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "requirement": "Convergence de toute la famille périodique recentrée",
+      "status": "verified_complete",
+      "evidence": [
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarCenteredLaw_exists_whole_sequence_limit",
+          "file": "LSV/ScalarWholeSequenceConvergence.lean",
+          "line": 77
+        },
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_positive_gaussian_density",
+          "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "requirement": "Assemblage et audit depuis les seules données originales",
+      "status": "verified_complete",
+      "evidence": [
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarRestart_exists_representative_score_density_curve",
+          "file": "LSV/OriginalScalarRestart.lean",
+          "line": 137
+        },
+        {
+          "declaration": "LSV.OriginalLSVCoefficientValues.scalarEuler_exists_positive_gaussian_density",
+          "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
+          "line": 57
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "local_lean_sources": 941,
+    "forbidden_token_hits": [],
+    "full_build_jobs": 4886,
+    "new_modules": 71,
+    "new_public_declarations": 392,
+    "new_module_lines": 7459,
+    "signature_checks": 3989,
+    "axiom_checks": 4333,
+    "axiom_reports": 4333,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unexpected_axioms": [],
+    "signature_errors": [],
+    "axiom_errors": []
+  },
+  "commands": [
+    "ELAN_HOME=\"$PWD/.tools/elan\" .tools/elan/bin/lake build",
+    "ELAN_HOME=\"$PWD/.tools/elan\" .tools/elan/bin/lake env lean Inspect.lean",
+    "ELAN_HOME=\"$PWD/.tools/elan\" .tools/elan/bin/lake env lean Verify.lean"
+  ],
+  "alignment_checks": [
+    "H1 original: coefficient Borel en temps, borné et uniformément elliptique, deux dérivées spatiales faibles essentiellement bornées; représentant spatial continu aux temps admissibles.",
+    "Le représentant Lipschitzien global en espace est construit par modification sur un seul ensemble nul de temps, simultanément pour tous x.",
+    "Les courbes Dirac redémarrées sont construites depuis H1 transporté; le même représentant est utilisé à tous les départs.",
+    "Identification de la série avec les lois avant la déduction du signe, de Chapman–Kolmogorov et de la minoration globale.",
+    "Même P, même W et mêmes marginales dans les conclusions EDS, FP, densité et convergence q_n.",
+    "Probabilité initiale arbitraire, sans moment ni densité initiale; les bornes de densité sont des mélanges gaussiens.",
+    "Existence forte dans une filtration relative complétée explicitement construite; la stabilité de deux valeurs initiales distinctes requiert le budget de leur différence, sans imposer un moment à chacune.",
+    "Les approximations fortes sur R et les lois sur le cercle recentrées restent distinguées.",
+    "Les conclusions du système LSV couplé, la superposition globale et les autres branches du théorème unificateur restent hors du présent objectif scalaire."
+  ],
+  "independent_reviews": [
+    "Construction des redémarrages, ordre logique signe/CK/minoration, quantificateurs et maintien du même représentant.",
+    "Six blocs terminaux: Euler, trace initiale, FP original, convergence entière q_n, densité positive mélangée, Brownien et EDS originale.",
+    "Audit des neuf étapes avec contrôle distinct existence forte/unicité/stabilité et scores périodiques."
+  ],
+  "source_sha256": {
+    "Inspect.lean": "08109cc7b985b20b347b3186091007fda17154ded2879cea359c5ca04095b223",
+    "LSV.lean": "60032d5160357435ecc293d4a67c7f1ba2ea4cee04066b2a9829545f2953eef2",
+    "LSV/GaussianBridgeNormalization.lean": "e2e9c43ad38a3b77414518bda8134b631e326952afd518ee178526dfbdcf401d",
+    "LSV/GaussianInitialMixture.lean": "9dbbd597e84f7164cb6bd335eb347e38c54c2cc19b01d27b9e00e3a0e004e3be",
+    "LSV/GaussianInitialMixtureBounds.lean": "126806d7ece2e2b946fbe07eb43d58181a5c3bbcb6ee69b838df21ba30fb3fd9",
+    "LSV/GaussianKernelConvolution.lean": "d053f63dbe58b8b240da77e4411ea6df119e8c2648a189f32aa174e688181452",
+    "LSV/GaussianKernelLowerBound.lean": "080e1b66f17af9f9b426a877b81f85ac206d17bbcefdd7cbf7077d5e19a34ca7",
+    "LSV/GaussianParametrixMajorants.lean": "c48c53096aa200ed45c20ae8bba4cec4d9a4194443211b7f0308950ef7becd2a",
+    "LSV/GaussianSignedKernelContinuity.lean": "f30dda89531b26ecac969e8b247b45cddf15b1b1f6864bbd3438b3463f1f3c60",
+    "LSV/GaussianSignedKernelConvolution.lean": "52e78d74407a93ce5435d98d81674a8b682b1dd21f3bf3a08a9635ac606e3e68",
+    "LSV/GaussianSignedKernelIntegration.lean": "02f239420cc17214d8283c737beaf8b6a244062f0e24e00f41ee81ae368f7594",
+    "LSV/GaussianSignedParametrixSeries.lean": "e0e6b654641feb661fd627fe26a427b8b69acce81f3b1cf954a8694459069e1f",
+    "LSV/GaussianSignedPicardContinuity.lean": "7b0c6c504f0814f252d4430f2f3b8eacd20f8ca9a757fed7a646f9f3135ed635",
+    "LSV/GaussianSignedPicardGlobalBound.lean": "d9d03e397b1cba36651416ba0de3aedc59ffaf5f65411e4343bfd23dc4d3d9f7",
+    "LSV/GaussianSignedPicardSeries.lean": "46ea1ef62430d8f300e425ead40170d79230094dab2ef29d1375ada445d1d5f6",
+    "LSV/GaussianSpaceTimeConvolution.lean": "e57a2441b94dfe57767b8f2005dd7162db7ed0df2f101223c7c4cacc109bd676",
+    "LSV/GaussianTimeConvolution.lean": "f6438666126813df51f5b07755a65c478c097c901612f44ba4704010039b273f",
+    "LSV/GaussianTimeConvolutionSeries.lean": "5dfa41a107fd326899d9c2bc382c60f8ca06c9d98c9e90db69e56988083764c5",
+    "LSV/GaussianTimeConvolutionSmallTime.lean": "81b9664ef37bae9af93c95e756c7f9747cdd9e4551c832076642280d6a7fef3f",
+    "LSV/GaussianVolterraRemainder.lean": "e5188efd08aa981b82a1854526d53006860a5ac4a06f990cf99f1436600a69f4",
+    "LSV/GaussianVolterraSeriesIdentification.lean": "854fcda946f1e5a799a43d076fe09947d712f9d10479396c2b43716bd418f593",
+    "LSV/GaussianVolterraSeriesIdentificationAE.lean": "c560f03353bc016905316ef4a81ea562243c41ceea09c7652294d1a133d147d0",
+    "LSV/OriginalScalarRestart.lean": "f550aed1de79159f052f8eeba9b192c71751afe1473ab3c5f54379fc99e3998e",
+    "LSV/PositiveKernelChaining.lean": "c20cf96622fbf5aea1969d1a53ebc8eecc34c94542acbae68d72620fa7452e33",
+    "LSV/QuantitativeKernelChaining.lean": "9b9cbcc58f312f59d095fc0248c730d0dfdc0f76961eed028edad5504e13c562",
+    "LSV/ScalarACSpatialTest.lean": "1c237bfc1ab3d70659be3aa83b1a2bca46a40e131fe61892cb435b51ff586092",
+    "LSV/ScalarACTestPairing.lean": "bc4e1adaf2e2ea5b8e81834a5c4e23a86ef8eee2cc48da0b1a451cb41dac19cb",
+    "LSV/ScalarACWeakTest.lean": "24d8122b91d2f78c04286cbacad7b85fdeed981bc42a8b6da2fdf4ca83a73a79",
+    "LSV/ScalarApproximationStability.lean": "66e42cb37c4f3900d3b83488466dd51f1fda07f20780f33080be3d899fab3c8b",
+    "LSV/ScalarCurveTimeShift.lean": "d9ac6bdec9594c8406215c339dcc603c1b1ed16df2aa9c72b0d9fee6e4b7ed12",
+    "LSV/ScalarEulerAnalyticIdentification.lean": "5ab0bb030d1ccdd24063b1299d4debf3e7b050bbf130fe7438f7469549e6b60d",
+    "LSV/ScalarEulerFrozenDuhamel.lean": "597551869f836bf077ab0ce1406eb5d3dedd8a4bd3e0eea204d46fb0683e9703",
+    "LSV/ScalarEulerParametrixDensity.lean": "c95b3a55748fae875cda9b2526c50e560583c7baa1cd6de4773ed2ed9779d2a3",
+    "LSV/ScalarEulerPositiveGaussianDensity.lean": "f1e26ddd0b631c7b3cd21dcdac264f8de19973daad044276b5fe6f4c648f1b0e",
+    "LSV/ScalarFokkerPlanckUniqueness.lean": "a1eb1aa7e717ccbf8985ee34d2cd5746d60a6a1efb979d18cdd30ff915e8ab0d",
+    "LSV/ScalarFrozenACTest.lean": "9eb44afa5ab3c8b925382a6bd99c799815203d85da853fc4e8d8b08bd9edbb41",
+    "LSV/ScalarFrozenBackwardEquation.lean": "c0d74055007dce4d3fdf32346b78c79e645b0d856c8d0ff16d55d744d8808601",
+    "LSV/ScalarFrozenDefectLaw.lean": "e3cc6dfadf7cc0dcbb30ce3abfe78592c64139b4387d2d4219ff454cb92d3d3e",
+    "LSV/ScalarFrozenDensityDuhamel.lean": "bf44e95ff882523b12ad170818a5d039ab6356324bb763e410c1426d4ceffca4",
+    "LSV/ScalarFrozenDuhamel.lean": "0e32f5cff128ab84528689cddf82e86b0033b6b9ef1c85f9c8445aa1985882e0",
+    "LSV/ScalarFrozenDuhamelPairing.lean": "6ba046053a720076e9a6673f5a8784151662b69acd6bc0900c170bbd4143bb54",
+    "LSV/ScalarFrozenGaussian.lean": "fe3653b81a1dd3b26895965977ab5bfef2523812554c15395e611a4b910a3971",
+    "LSV/ScalarFrozenGaussianDefect.lean": "587307cd11abc647be78154bd1fe7faa1f98379b627af47ca0d65f8cdc23d428",
+    "LSV/ScalarFrozenGaussianDerivatives.lean": "72add30ca4292a10d44844c7200e84af05403250c7d66f207dfafde2656ca3b6",
+    "LSV/ScalarFrozenGaussianEnvelope.lean": "96d06d980ba702f51e33aff855d1fdbdac9802c1c0c906b4797344c9e068c64f",
+    "LSV/ScalarFrozenGaussianHigherDerivatives.lean": "0edddae712fe10c0ab33a94f16f09c9d404bf8707100f474fdeb991bffdfbfc0",
+    "LSV/ScalarFrozenGaussianJetTime.lean": "93d4a8eb2bea7ed911198b989bf9f8731a6775672c7ee92db229e9ae6d5d3bb2",
+    "LSV/ScalarFrozenGaussianJointMeasurable.lean": "ff85f9d55595222e52e460d6d2fb7a30c73adbef04691ee0cd67807c84968b7d",
+    "LSV/ScalarFrozenGaussianNearDiagonal.lean": "e395b27a48f83202b1fae7a8f5217c84f3f95588d5ff17fd127573398351b8a7",
+    "LSV/ScalarFrozenGaussianPolynomial.lean": "0b31f89d13ae2351eb4536e6e98d70fcf04a9489b05d8cbb52e2dc695d0bec52",
+    "LSV/ScalarFrozenGaussianSpatialContinuity.lean": "b951d19f6f01fad58ad0b7a6599f9b9ae085a384b5ead87947719fbb55fa3077",
+    "LSV/ScalarFrozenGaussianTestApproximation.lean": "46d97be3445638a1e042dfb56c28791fe7533fe372705c61df0b3faae0f44ce3",
+    "LSV/ScalarFrozenGaussianWeighted.lean": "3212a88c17f50add7e4b94f8831bb6d2cbac22784a8519523e59880a7ad61b20",
+    "LSV/ScalarFrozenSignedParametrix.lean": "10dd863a8a781af56bad8e25594d17a5f7cc1fe6545db5cc691114cb99dde584",
+    "LSV/ScalarFrozenTimePrimitive.lean": "e05043c3c3211a1d16c6820f2ed74a0117f9531487721fa476b2fe347baa5cd2",
+    "LSV/ScalarFrozenVarianceTime.lean": "040ce306455d89ff35a19f4e575f0a79f1cce952765345eb731e6489648f66f4",
+    "LSV/ScalarFrozenWeakDuhamel.lean": "6f323c677973ebb1a3bacb0eae5e799c6af93863e6197c0637ffad6144500609",
+    "LSV/ScalarGaussianJetVariance.lean": "ad879b5aa619a25bf16b9dd6b6ebc1d1a1ad2c31f78437b349b660c095825fa3",
+    "LSV/ScalarGaussianVarianceDerivative.lean": "9a11478e40ef70d543d3ad11ebb13f201d9bb596267261d343cf5de3bf2b2587",
+    "LSV/ScalarItoSolution.lean": "4b057e14415324a9fb27fd52f045b7ba98708f621a5ae6270b2c73b89c8d5401",
+    "LSV/ScalarLipschitzRepresentative.lean": "8df12af482d8bce96769dc6c8d3ad1e532ee54833a8eb472a90a6ed8eb5e5bfa",
+    "LSV/ScalarLipschitzRepresentativeWeakDerivatives.lean": "ec96e662c9ad39f996414b5d747e3c59f0029e20dce9bfc36faa0d39fd3f2ca4",
+    "LSV/ScalarNormalizedBrownian.lean": "7eeeaee7380af725b790ae5ad9653206e8cafda495e2b3dff4a195bce6c68eec",
+    "LSV/ScalarNormalizedMartingaleLimit.lean": "b51f90b0f65040c3c9dbb3dd65ba884564e11e810854893b79ecb8e7b176d3b1",
+    "LSV/ScalarOriginalGaussianKernel.lean": "1d87680f62b3c1d9bb20f1379809832deb1d2683617c526d55e01496f78e9ced",
+    "LSV/ScalarParametrixChapmanKolmogorov.lean": "6be1334b0454788d64218a9d728b033f08371479f509baa46e222d6c5a9c48bb",
+    "LSV/ScalarParametrixGaussianLower.lean": "6d192fb06a6986f3917efcecc28d9eca57045e09150ba6abab7f3980a3917fbc",
+    "LSV/ScalarParametrixMixtureDensity.lean": "e8b518c5899abc9e4f59b709debe5b13591efe9903c32c9f7d835b96477fea7b",
+    "LSV/ScalarParametrixPositiveMixture.lean": "001f09540af6ff323705cf6605bfac8ff100c15fa09721423b74c2171c14c864",
+    "LSV/ScalarProbabilityKernelPairing.lean": "488d1def6387a17c26afa08d72a8dc4bea53256516e40906be8101b6ad058a0b",
+    "LSV/ScalarQuantitativeStability.lean": "0e8d5d29e73da476d4602c03cf8ce0fb9329dd5a5a3f989d49bdc7b447f75026",
+    "LSV/ScalarSDEPathwiseUniqueness.lean": "9da8e7572f29725460123daac42659c82f46ba91730432701c2b71a86667cef6",
+    "LSV/ScalarScoreDensityParametrix.lean": "bcbb3b71587ee5fbe3594f7df857c141ef9d4f7bfde9c8301fed515a2918e211",
+    "LSV/ScalarScoreDensityPointwiseEnvelope.lean": "23b489d4667e271550d5159cbfd180f3822a5daea215311f21b67c2d038eaffa",
+    "LSV/ScalarSignedParametrixContinuity.lean": "fcd197292797caec8d2b78e2c7892ebe0057079ad8d8074ef0c265ec23778518",
+    "LSV/ScalarSignedParametrixLocalPositivity.lean": "0eb9e68c62a421626a06f03e855227e6094a2d4c337ee4ed88ca317b1f324dd6",
+    "LSV/ScalarSignedParametrixTimeShift.lean": "8fab396bed1a4d0f912b60a7d4fe8b07ef60948221288fa562619859b4621496",
+    "LSV/ScalarStrongExistence.lean": "d4284b2c8a980f7ede6e2ca72884e9533fd08f3a420e0f76b057b3d682742f8c",
+    "LSV/ScalarTerminalFrozenApproximation.lean": "389ce052db7323bc11e3a75f093cd22e24e40fa91c1a436e35d59adfc76b6e46",
+    "LSV/ScalarTerminalFrozenTestApproximation.lean": "6dd9abc9bdf00f3bda16f5510debaef95fc61ef386673ffb3b874dcb9b71db40",
+    "LSV/ScalarTimeTriangleFubini.lean": "36c7c057b6a262ff021b1c2bed806686e079f7c20aa1775703330760bd35ebd0",
+    "LSV/ScalarVolterraUniqueness.lean": "1baba47dc90c648600551f1550634cf2d12cc02253edf550bf062fec9c39dce2",
+    "LSV/ScalarWeakSDE.lean": "99b739b10ddef58fc351a7194a521f59d802078aabf9185ea9005749a2269cd4",
+    "LSV/ScalarWholeSequenceConvergence.lean": "f876bb0ae61e7a8cfc1498b788fbdf03627d8ecbabcc805cb5dd794114e0b2d8",
+    "Verify.lean": "a89f3ec4e4a7b656d0abf991cc5ad3456c442273954bdbf66501ddad5058cf39"
+  },
+  "logs_sha256": {
+    "lsv-gaussian-full-build.log": "df04437a480cd63bf6d0bec42307fcb896ff525d8769f584c2b01d7f0d36a44d",
+    "lsv-gaussian-signatures.log": "2b9028d41c652b9ce68c8e0c2d53c05cfa7323c73726c3c614c37c613a8ea990",
+    "lsv-gaussian-axioms.log": "b33f603ee3eebbd12389b342cb5d689350ae5cc80eadeb0e443c2904a3dbba20"
+  }
+}

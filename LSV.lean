@@ -1,0 +1,1669 @@
+import LSV.Core
+import LSV.Centering
+import LSV.Entropy
+import LSV.PeriodicCalculus
+import LSV.ConditionalDifferentiation
+import LSV.RectangleFlux
+import LSV.FactorFlux
+import LSV.MixedFlux
+import LSV.PriceFlux
+import LSV.SmoothDivergence
+import LSV.TorusData
+import LSV.TorusScores
+import LSV.ConditionalCentering
+import LSV.CenteredIdentity
+import LSV.EntropyExamples
+import LSV.TorusEntropy
+import LSV.TimeEntropy
+import LSV.DiscreteEntropy
+import LSV.WeakEntropyLimit
+import LSV.EntropyVitali
+import LSV.NonlinearSources
+import LSV.ConditionalEntropyConvergence
+import LSV.MarginalConvergence
+import LSV.WeightedProducts
+import LSV.SpatialEntropyTails
+import LSV.GlobalL1Exhaustion
+import LSV.GlobalEntropyConvergence
+import LSV.WholeSpaceSources
+import LSV.WeakEntropyIdentification
+import LSV.WeakDissipation
+import LSV.WeightedWeakDerivative
+import LSV.WeightedDistribution
+import LSV.SmoothWeakDerivative
+import LSV.RootRegularization
+import LSV.RootWeakLimit
+import LSV.RootGradientMoments
+import LSV.WeakConditionalFields
+import LSV.CalibratedWeakDissipation
+import LSV.FactorRootConnection
+import LSV.SmoothRootChain
+import LSV.MollifierApproximation
+import LSV.WeakMollification
+import LSV.RegularizedCompositionLimits
+import LSV.WeakRootComposition
+import LSV.WeakDensityZeroSet
+import LSV.ClosedWeakRootChain
+import LSV.WeakScalarComposition
+import LSV.WeakSquareProduct
+import LSV.WeakDominatedTransfer
+import LSV.WeakTruncation
+import LSV.WeakProductRule
+import LSV.WeakInverseQuotient
+import LSV.WeakMarginalDerivative
+import LSV.WeakConditionalScoreCentering
+import LSV.WeakFluxQuotient
+import LSV.WeakLocalization
+import LSV.LocalWeakComposition
+import LSV.LocalWeakQuotient
+import LSV.ScalarWeakBridge
+import LSV.ConditionalMomentWeakDerivative
+import LSV.ConditionalVarianceMoments
+import LSV.ScalarQuotientEstimates
+import LSV.ActualCalibratedFlux
+import LSV.CalibratedWeakConnection
+import LSV.WeakFisherRoot
+import LSV.CalibratedRootDissipation
+import LSV.CalibratedRootMomentBudgets
+
+import LSV.CalibratedMass
+import LSV.CalibratedFluxConvergence
+import LSV.MixedFluxConvergence
+import LSV.StrongWeightedProducts
+import LSV.UnboundedMixedFluxConvergence
+import LSV.ConditionalHolderConnection
+import LSV.ActualWeakScoreFields
+import LSV.ActualRootConditionalField
+import LSV.ExponentialParametrization
+import LSV.FiniteEntropyParametrization
+import LSV.PeriodicEntropyLowerBound
+import LSV.PeriodicMarginalClosure
+import LSV.ExponentialCalibratedFlux
+import LSV.FiniteWeakResidual
+import LSV.PeriodicWeakPairing
+import LSV.ExponentialResidualIdentification
+import LSV.FiniteStepEntropy
+import LSV.FiniteResidualEntropyBound
+import LSV.PeriodicSourceBounds
+import LSV.UniformPeriodicSources
+import LSV.FiniteH4Penalty
+import LSV.PenalizedFiniteResidual
+import LSV.FiniteH4Coercivity
+import LSV.FiniteOutwardSphere
+import LSV.FiniteOutwardZero
+import LSV.FinitePeriodicStep
+import LSV.FiniteEntropySpanBasis
+import LSV.RealFourierFiniteStep
+import LSV.FiniteH4WeakEquation
+import LSV.FiniteFourierWeakStep
+import LSV.FinitePeriodicGrid
+import LSV.ActualWeakClosure
+import LSV.WeakRootWeightedProducts
+import LSV.ScalarTimeAveraging
+import LSV.ScalarCurveGrid
+import LSV.ScalarAveragedBounds
+import LSV.ScalarAveragingConsistency
+import LSV.ScalarAveragedDerivatives
+import LSV.ScalarGridSourceBounds
+import LSV.SmoothFactorTimeProfile
+import LSV.UniformGridSources
+import LSV.FiniteGridUniformEnergy
+import LSV.PeriodicFisherBounds
+import LSV.UniformGridFisher
+import LSV.FiniteGridFisherEnergy
+import LSV.RectangleFisherL1
+import LSV.PeriodicSpatialTranslations
+import LSV.FiniteGridSpatialControl
+import LSV.H4PairingBounds
+import LSV.FiniteTrajectoryWeakTime
+import LSV.PeriodicGeneratorBounds
+import LSV.UniformGridOperator
+import LSV.FiniteMomentVariation
+import LSV.FiniteJumpTimeTranslations
+import LSV.TrajectoryMomentInterpolant
+
+import LSV.SameFluxWeakIdentification
+
+import LSV.RealFourierExhaustion
+
+import LSV.ScalarMomentTimeControl
+
+import LSV.AllFourierMomentControl
+
+import LSV.MomentTestLinearity
+
+import LSV.FourierPolynomialTimeControl
+
+import LSV.FourierTestDensity
+
+import LSV.FiniteMomentUniformApproximation
+
+import LSV.ContinuousTestTimeTransfer
+
+import LSV.ContinuousTorusMomentControl
+
+import LSV.PeriodicTestDescent
+
+import LSV.FiniteCellInterpolation
+
+import LSV.ActualGridDensity
+
+import LSV.GridDensitySpaceTime
+
+import LSV.ZeroExtendedMomentTime
+
+import LSV.ActualDensityMomentTime
+
+import LSV.ActualDensityUniformFamily
+
+import LSV.FiniteRankDensityTime
+
+import LSV.FourierSpatialFilter
+
+import LSV.FourierFilterTimeControl
+
+import LSV.PeriodicConvolutionApproximation
+
+import LSV.GridDensitySliceOperators
+
+import LSV.GridConvolutionKernelError
+
+import LSV.SpaceTimeTranslationTransfer
+
+import LSV.ContinuousKernelTimeControl
+
+import LSV.UniformConvolutionFiniteRank
+
+import LSV.TorusWrappedTranslations
+
+import LSV.PeriodicTentKernel
+
+import LSV.PeriodicConvolutionSymmetry
+
+import LSV.RectangleDoubleIntegral
+
+import LSV.PeriodicSmoothingError
+
+import LSV.GridSmoothingError
+
+import LSV.ActualDensityStrongTimeControl
+
+import LSV.ActualDensityFiniteRankApproximation
+
+import LSV.SelectedFiniteDensitySequence
+
+import LSV.SelectedDensityL1
+
+import LSV.FiniteJumpTimeApproximation
+
+import LSV.ActualMomentTimeApproximation
+
+import LSV.CompactFiniteApproximation
+
+import LSV.FiniteJumpL1Compactness
+
+import LSV.FourierMomentStrongCompactness
+
+import LSV.L1TimeZeroExtension
+
+import LSV.L1SpatialTensor
+
+import LSV.FiniteRankStrongCompactness
+
+import LSV.ActualDensityStrongCompactness
+
+import LSV.ActualDensityPositiveLimit
+
+import LSV.GridCoefficientSampling
+
+import LSV.ContinuousCoefficientSampling
+
+import LSV.CompactCylinderProducts
+
+import LSV.SampledProductsStrongLimit
+
+import LSV.ActualVarianceStrongLimit
+
+import LSV.FactorMarginalStrongLimit
+
+import LSV.PrescribedMarginalSampling
+
+import LSV.ActualPrescribedMarginalLimit
+
+import LSV.ActiveCylinderLimits
+
+import LSV.FiniteVarianceCoefficient
+
+import LSV.ActualCalibratedFluxLimit
+
+import LSV.ActualFiniteFluxIdentification
+
+import LSV.ActualFluxProperties
+
+import LSV.ActualMixedCoreLimit
+
+import LSV.AssociatedCoefficientSampling
+
+import LSV.AssociatedPriceSampling
+
+import LSV.ActualMixedFluxLimit
+
+import LSV.MixedFluxModelIdentity
+
+import LSV.ConstructedStrongDensityLimit
+
+import LSV.RemainingGeneratorFluxLimits
+
+import LSV.FiniteGeneratorFluxIdentification
+
+import LSV.GeneratorFluxIntegrability
+
+import LSV.ActiveGeneratorTestConvergence
+
+import LSV.ActualGeneratorKernelLimit
+
+import LSV.DiscreteTimeIntegrationByParts
+import LSV.FiniteTrajectoryTimeEquation
+import LSV.ActualTemporalPenaltyLimit
+import LSV.TemporalCellQuadrature
+import LSV.ActualTemporalResidualLimit
+
+import LSV.TemporalIntegralIdentification
+import LSV.ActualWeakFourierLimit
+import LSV.ScalarTrajectoryTimeEquation
+import LSV.ActualWeakScalarLimit
+
+import LSV.UniformWeightedTestConvergence
+import LSV.WeakIdentityTestClosure
+import LSV.RectangleParameterDerivative
+import LSV.PeriodicConvolutionTestDerivative
+
+import LSV.RectangleFrechetDerivative
+import LSV.PeriodicTestModulus
+import LSV.PeriodicTestSmoothing
+
+import LSV.FourierKernelTestApproximation
+import LSV.SmoothTestLinearity
+import LSV.WeakTestFunctionalLinearity
+import LSV.FourierFilterWeakIdentity
+import LSV.ActualWeakSmoothPeriodicLimit
+import LSV.PeriodicOccupationWeakExistence
+
+import LSV.GridSwitchCounting
+import LSV.TrajectoryPointwiseTimeControl
+import LSV.SelectedMomentPointwiseModulus
+import LSV.ContinuousMomentPointwiseModulus
+import LSV.CommonMomentState
+import LSV.IntervalUniformCauchy
+import LSV.AsymptoticContinuousTimeLimit
+import LSV.ActualMomentL1Limit
+import LSV.ActualContinuousMoments
+import LSV.ConstructedContinuousMomentFunctional
+import LSV.TorusMomentFunctional
+import LSV.ConstructedTorusProbabilityCurve
+import LSV.RealTimeTorusLaw
+import LSV.ContinuousDensityProbability
+import LSV.TorusInitialLaw
+import LSV.AllTimeScalarMoments
+import LSV.AllTimeTorusMarginal
+import LSV.PeriodicProbabilityCurveExistence
+import LSV.NarrowContinuousKernel
+import LSV.TorusOccupationMeasures
+import LSV.TorusOccupationIdentity
+import LSV.TorusOccupationTransfer
+import LSV.TorusBorelCoordinates
+import LSV.RectangularFieldTransfer
+import LSV.BorelConditionalCoefficients
+import LSV.ActualTorusVariance
+import LSV.ActualTorusFactorCoefficients
+import LSV.TorusCovarianceCoefficients
+import LSV.ActualTorusGenerator
+import LSV.TorusLawWeakEquation
+import LSV.PeriodicCalibratedGeneratorExistence
+import LSV.TorusFactorMarginal
+import LSV.FactorGeneratorClosure
+import LSV.ActualFactorLawWeakEquation
+import LSV.FactorScalarBudgetTransfer
+import LSV.ActualScalarEnvelopeIntegrability
+import LSV.ProbabilityVarianceMoments
+import LSV.ConditionalProbabilityDensity
+import LSV.ConditionalPowerMoments
+import LSV.ActualConditionalPowerMoments
+import LSV.ProbabilityCalibratedRatioMoments
+import LSV.ConditionalCalibratedRatioMoments
+import LSV.WeightedHolderBudgets
+import LSV.IntegratedConditionalJensen
+import LSV.ConditionalProductHolderBudget
+import LSV.PrimitiveVarianceHolderBudget
+import LSV.ActualPrimitiveHolderBudget
+import LSV.ConditionalWeightedRatioMoments
+import LSV.IntegratedCalibratedRatioBudget
+import LSV.ActualCalibratedRatioBudget
+import LSV.ProbabilityConditionalDefectMoments
+import LSV.ConditionalDefectMoments
+import LSV.IntegratedConditionalDefectBudget
+import LSV.ActualConditionalDefectBudget
+import LSV.TimewiseConditionalBudgets
+import LSV.ActualTimewiseConditionalBudgets
+import LSV.TimewiseUniformConditionalBudgets
+import LSV.ScalarMarginalEnvelopeLift
+import LSV.ScalarPrimitiveEnvelopeBudget
+import LSV.ScalarEnvelopeConditionalBudgets
+import LSV.TimewiseScalarEnvelopeBudgets
+import LSV.ActualTimewiseScalarEnvelopeBudgets
+import LSV.ActualUniformScalarEnvelopeBudgets
+import LSV.FactorEnvelopeTimewise
+import LSV.FactorEnvelopeScalarMoments
+import LSV.ActualFactorLawUniformBudgets
+import LSV.LocalScalarSourceBudget
+import LSV.ActualLocalEntropySource
+import LSV.AbsolutelyContinuousExp
+import LSV.EntropyEntryAC
+import LSV.EntropyEntryBV
+import LSV.BVIntervalIntegrability
+import LSV.BVEntropyMeasureInequality
+import LSV.BVEntropyEnergyEntry
+import LSV.BVEntropyThreshold
+import LSV.BVEnergyCorrections
+import LSV.BVThresholdEnergyEntry
+import LSV.ScalarDistributionMollifier
+import LSV.DistributionAntitoneApproximation
+import LSV.LocalDistributionBVRepresentative
+import LSV.ScalarPrimitiveWeakInequality
+import LSV.DistributionEntropyBV
+import LSV.BVRepresentativeUniqueness
+import LSV.GlobalBVAtlas
+import LSV.GlobalDistributionBV
+import LSV.BVEntropyEndpointTraces
+import LSV.GlobalEnergyBV
+import LSV.ActualGridEntropyTests
+import LSV.EntropyQuadratureMass
+import LSV.ActualEntropyDistributionResidual
+import LSV.BVRepresentativeBounds
+import LSV.GlobalEntropyCorrection
+import LSV.ActualEntropyUniformBudget
+import LSV.SelectedEntropyDistribution
+import LSV.BVEntropyTerminalExtension
+import LSV.GlobalEntropyWithTerminalTrace
+import LSV.ScalarW11Pointwise
+import LSV.ActualDensitySquareBound
+import LSV.SelectedDensitySquareBudget
+import LSV.EntropyVitaliStrongDensity
+import LSV.ActualJointEntropyLimit
+import LSV.ConditionalEntropyStrongDensity
+import LSV.ActualSampledMarginalBounds
+import LSV.ActualConditionalEntropyLimit
+import LSV.FiniteCellSpatialField
+import LSV.ActualEntropyTimeIdentification
+import LSV.ActualEntropyTimeLimit
+import LSV.ActualEntropyHSource
+import LSV.ActualEntropyHTimeLimit
+import LSV.ActualEntropyVariationalConnection
+import LSV.ActualConditionalSourceMoments
+import LSV.ActualSourceMomentIdentification
+import LSV.ActualSourceMomentBounds
+import LSV.BoundedMomentL1Algebra
+import LSV.ActualEntropyKLimit
+import LSV.ActualCovarianceMeanLimit
+import LSV.ActualLimitSourceFields
+import LSV.ScalarSourceSampling
+import LSV.CenteredFluxSourceLimit
+import LSV.ActualEntropyHxDensityLimit
+import LSV.ActualEntropyHxTimeLimit
+import LSV.ActualJScalarMultiplier
+import LSV.ActualEntropyJLimit
+import LSV.ActualEntropySourceConnection
+import LSV.PeriodicSpaceTimeTests
+import LSV.FiniteCoordinateFisherDual
+import LSV.ActualCoordinateFisherDual
+import LSV.ActualDensitySpatialWeakDerivatives
+import LSV.FiniteFactorDissipationDual
+import LSV.ActualFactorFisherCoefficients
+import LSV.ActualFactorDissipationIdentification
+import LSV.FiniteCenteredPriceDerivative
+import LSV.FiniteCenteredPriceDual
+import LSV.ActualDensityFactorDissipation
+
+import LSV.L1ThreeFieldAlgebra
+import LSV.PeriodicCenteredWeakDerivative
+import LSV.FiniteTotalDissipationDual
+import LSV.ActualCenteredPriceCoefficients
+import LSV.ActualCenteredPriceFields
+import LSV.ActualTotalDissipationDual
+import LSV.ActualTotalDissipationIdentification
+
+import LSV.WeightedDualLocalization
+import LSV.PeriodicTemporalMultiplication
+import LSV.FiveTermDual
+import LSV.PeriodicDissipationDualData
+import LSV.ActualTemporalDissipationDual
+import LSV.PeriodicTemporalWeakPairing
+import LSV.ActualDissipationRepresentative
+import LSV.RepresentedDualAlgebra
+import LSV.ActualRepresentedDualPairing
+import LSV.ActualTemporalEntropyDissipation
+
+import LSV.ActualEntropyBV
+
+import LSV.ActualEntropyBVTraces
+
+import LSV.TorusEntropyCoercivity
+
+import LSV.SelectedEntropyCoercivity
+
+import LSV.TorusGaussianEntropyLower
+
+import LSV.NonnegativeFatouMovingBound
+
+import LSV.SelectedExponentialEntropyBudget
+
+import LSV.ActualExponentialEntropyDistribution
+
+import LSV.ActualExponentialEntropyBV
+
+import LSV.ActualEntropyEntryAssembly
+
+import LSV.GaussianInverseFactorBudget
+import LSV.FactorGaussianLyapunov
+import LSV.FactorGaussianRiccati
+import LSV.FactorPeriodicLyapunov
+import LSV.FactorPeriodicDrift
+import LSV.ContinuousWeakMomentEvolution
+import LSV.ActualMomentEvolution
+import LSV.ActualTimeDependentMoment
+import LSV.ExponentialTestApproximation
+import LSV.ActualACTimeTest
+import LSV.ExponentialIntegralConvergence
+import LSV.ActualExponentialMoments
+import LSV.FactorGeneratorPowers
+import LSV.ExponentialMomentPassage
+import LSV.ActualGaussianWeights
+import LSV.GaussianInitialBound
+import LSV.ActualGaussianBalance
+import LSV.ActualUniformGaussian
+import LSV.GeneralInitialGaussian
+import LSV.CoefficientMollifierBounds
+import LSV.ConcreteDriftApproximation
+
+import LSV.FactorPeriodization
+
+import LSV.FactorDiffusionApproximation
+
+import LSV.CoefficientGrowthRepresentatives
+
+import LSV.LocalCoefficientMollification
+
+import LSV.CoefficientTimeExtension
+
+import LSV.BoundedCoefficientMollification
+
+import LSV.JoinedCoefficientApproximation
+
+import LSV.JoinedCoefficientDerivativeBounds
+
+import LSV.OriginalLocalVarianceApproximation
+
+import LSV.LocalCoefficientStrongConvergence
+
+import LSV.OriginalFactorDiffusionAssembly
+
+import LSV.SpatialCoefficientError
+
+import LSV.IntegratedSpatialCoefficientError
+
+import LSV.OriginalLocalVarianceStability
+
+import LSV.SpaceTimeCoefficientMollifier
+import LSV.SpaceTimeCoefficientBounds
+import LSV.CoordinatePeriodization
+import LSV.SpaceTimeCoefficientPeriodization
+import LSV.SpaceTimeCoefficientExtension
+import LSV.SpaceTimeCoefficientEstimates
+import LSV.SpaceTimeDerivativeBudgets
+import LSV.OriginalPriceDependentCoefficients
+import LSV.OriginalVarianceGeometry
+import LSV.OriginalPriceDependentConvergence
+import LSV.OriginalPeriodicCoefficientAssembly
+
+import LSV.PeriodicGaussianKernel
+import LSV.PeriodicMeasureConvolution
+import LSV.PeriodicGaussianInitialDensity
+import LSV.OriginalGaussianInitialAssembly
+import LSV.ScalarScoreCoercivity
+import LSV.ScalarScoreFluxCancellation
+import LSV.ScalarScoreEnergy
+
+import LSV.PeriodicGaussianTestIdentity
+
+import LSV.PeriodicGaussianLawIdentity
+
+import LSV.ConcreteInitialGaussianBudget
+
+import LSV.GaussianInitialNarrowConvergence
+
+-- Scalar time evolution, uniform scores and original coefficient stability.
+import LSV.LocalCompactLeibniz
+import LSV.ScalarScoreTimeDerivative
+import LSV.ScalarCurveScoreEvolution
+import LSV.RiccatiUniformEntry
+import LSV.ScalarScoreUniformSecondMoment
+import LSV.ScoreMomentLadder
+import LSV.ScalarScoreUniformEvenMoments
+import LSV.ScalarScoreAllMoments
+import LSV.ScalarCoefficientStability
+import LSV.OriginalScalarLipschitz
+import LSV.OriginalScalarScoreBudget
+
+-- Actual scalar weak existence through an explicit stationary auxiliary curve.
+import LSV.ScalarWeakConstruction
+import LSV.OriginalScalarWeakInput
+
+-- Constructed scalar occupation, weak regularity and concrete family.
+import LSV.LastCoordinateMarginal
+import LSV.ScalarConstructedOccupation
+import LSV.ScalarConstructedEvolution
+import LSV.ScalarPeriodicWeakDerivative
+import LSV.ScalarOccupationMeasure
+import LSV.ScalarDensityWeakEquation
+import LSV.ScalarWeakProduct
+import LSV.OriginalScalarWeakFamily
+
+-- Regularize the same constructed scalar law, retaining its flux commutator.
+import LSV.ScalarPeriodicSmoothing
+import LSV.ScalarClassicalMoments
+import LSV.ScalarSmoothedEquation
+import LSV.ScalarGaussianCommutator
+import LSV.ScalarGaussianRecovery
+import LSV.OriginalScalarRegularization
+
+-- Closed scalar square and parabolic energy budgets for the constructed law.
+import LSV.ScalarWeakSquareBudget
+import LSV.ScalarSmoothedEnergy
+import LSV.IntegralKernelSquare
+import LSV.ScalarGaussianSquareBudget
+import LSV.ScalarSmoothedOccupationL2
+import LSV.ScalarWeightedOccupation
+import LSV.ScalarCompactKernel
+import LSV.ScalarCompactDerivativeBudget
+import LSV.ScalarKernelCommutatorSquare
+import LSV.ScalarSmoothedFirstOrderBudget
+import LSV.ScalarPrimitiveParabolicBudgets
+import LSV.ScalarUniformParabolicEnergy
+import LSV.ScalarCompactTestRecovery
+import LSV.ScalarCompactOccupationRecovery
+import LSV.ScalarConstructedH1
+import LSV.ScalarH1Flux
+import LSV.OriginalScalarH1Family
+
+-- Constructed scalar H2 regularity and its weak time derivative.
+import LSV.ScalarWeakConvolution
+import LSV.ScalarVariationalEquation
+import LSV.ScalarDerivativeSmoothing
+import LSV.ScalarDifferentiatedErrorBudget
+import LSV.ScalarSecondEnergy
+import LSV.ScalarConstructedH2
+import LSV.ScalarParabolicL2
+import LSV.ScalarCompactFluxRecovery
+import LSV.ScalarSmoothedTimeTests
+import LSV.ScalarConstructedTimeDerivative
+import LSV.OriginalScalarH2Family
+
+-- All finite spatial and mixed weak derivatives of the actual scalar density.
+import LSV.ScalarWeakJets
+import LSV.ScalarIteratedSmoothing
+import LSV.ScalarJetEnergy
+import LSV.ScalarConstructedAllOrders
+import LSV.ScalarAllOrdersParabolic
+import LSV.ScalarWeakTimeProduct
+import LSV.ScalarDifferentialSpan
+import LSV.ScalarAllMixedOrders
+import LSV.OriginalScalarAllOrdersFamily
+
+-- Closed-cylinder uniform compactness and continuous scalar spatial jets.
+import LSV.ScalarIntervalEmbedding
+import LSV.ScalarRectangleEmbedding
+import LSV.ScalarSmoothedJetBudgets
+import LSV.ScalarSmoothedPointBounds
+import LSV.ScalarQuadraticTrace
+import LSV.ScalarSmoothedModulus
+import LSV.ScalarSmoothedCompactness
+import LSV.ScalarContinuousJetLimit
+import LSV.ScalarUniformLimitProperties
+import LSV.OriginalScalarContinuousJetFamily
+
+-- Constructed positive classical scalar densities and uniform score budgets.
+import LSV.ScalarCircleTestDensity
+import LSV.ScalarContinuousLawIdentification
+import LSV.DensityMapIdentification
+import LSV.ScalarBorelInverse
+import LSV.ScalarContinuousDensityIdentification
+import LSV.ScalarContinuousInitialTrace
+import LSV.ScalarPeriodicJetExtension
+import LSV.ScalarClassicalProductJet
+import LSV.ScalarCompactConvolutionRecovery
+import LSV.ScalarClassicalFluxIdentification
+import LSV.ScalarClassicalTimeEquation
+import LSV.ScalarClassicalEndpointEquation
+import LSV.ScalarMinimumCalculus
+import LSV.ScalarParabolicMinimum
+import LSV.ScalarStrictPositivity
+import LSV.ScalarConstructedClassicalDensity
+import LSV.OriginalScalarClassicalFamily
+import LSV.ClassicalScalarScoreEvolution
+import LSV.ClassicalScalarScoreBudgets
+import LSV.OriginalConstructedScalarScores
+import LSV.ClassicalScalarTimeAveraging
+import LSV.ClassicalScalarNonlinearGrid
+import LSV.OriginalNonlinearScalarGrid
+import LSV.ClassicalScalarLaw
+import LSV.ClassicalScalarGridBounds
+import LSV.ClassicalScalarGridDerivatives
+import LSV.OriginalScalarCenteredLaw
+import LSV.OriginalNonlinearGridScores
+import LSV.ClassicalScalarGridSources
+
+-- Nonlinear fixed-torus construction with the actual classical scalar density.
+import LSV.Classical.CenteredLawIdentification
+-- Uniform temporal modulus on R for smooth compact scalar tests.
+import LSV.ScalarCompactTestTimeControl
+-- Uniform tightness of the concrete scalar laws on the whole time interval.
+import LSV.ScalarUniformTightness
+
+-- Common scalar curve on the line and its equation, from the actual approximations.
+import LSV.ScalarWholeLineLimitEquation
+
+-- The same scalar limit has a Borel density and the equation at every time.
+import LSV.ScalarWholeLineIntegratedEquation
+
+-- Whole-line L2 budgets and the resolvent prerequisites for scalar uniqueness.
+import LSV.ScalarWholeLineL2
+import LSV.ScalarResolventIdentification
+import LSV.ScalarResolventIntegrable
+
+-- Positive, separating resolvent energy and actual weak derivative bounds.
+import LSV.ScalarWholeLineResolvent
+
+-- Bounded smooth tests in the scalar equation, without initial moments.
+import LSV.ScalarBoundedTestEquation
+
+-- Actual resolvent-tested evolution; the full energy chain rule remains open.
+import LSV.ScalarWholeLineResolventTemporal
+import LSV.ScalarResolventEnergySource
+
+import LSV.ScalarWholeSequenceConvergence
+
+-- Actual discrete stochastic laws; the continuous SDE remains open.
+import LSV.ScalarEulerPriceMartingale
+
+-- A subsequential law on continuous paths and its generator action.
+import LSV.ScalarPathGeneratorAction
+
+-- Actual Euler martingales, natural-filtration limit identities, and
+-- mean-square quadratic variation. Brownian/SDE reconstruction remains open.
+import LSV.ScalarEulerCompensated
+import LSV.ScalarEulerQuadraticCompensator
+import LSV.ScalarEulerMartingaleTests
+import LSV.ContinuousLawMomentConvergence
+import LSV.ScalarPolygonalCell
+import LSV.ScalarEulerBracketError
+import LSV.ScalarOriginalBracketConsistency
+import LSV.ScalarPathCompensated
+import LSV.ScalarPathMartingaleObservationLimit
+import LSV.ScalarEulerGridTimes
+import LSV.ScalarPathBracketTime
+import LSV.ScalarEulerCompensatedConsistency
+import LSV.ScalarMomentErrorBounds
+import LSV.ScalarCompensatedObservationError
+import LSV.ScalarEulerLimitMartingaleTests
+import LSV.ContinuousPastMeasureSeparation
+import LSV.ScalarNaturalPathFiltration
+import LSV.ScalarContinuousPastMartingale
+import LSV.ScalarPathBracketProperties
+import LSV.ScalarEulerMartingaleLimit
+import LSV.MartingaleQuadraticIncrement
+import LSV.QuadraticPartitionOrthogonality
+import LSV.ScalarQuadraticResidualMoments
+import LSV.ScalarQuadraticVariation
+import LSV.ScalarEulerQuadraticVariationLimit
+
+-- Elementary stochastic integration, L2 completion, and actual scalar
+-- normalization. Brownian reconstruction and the SDE remain open.
+import LSV.ElementaryMartingaleIsometry
+import LSV.ElementaryMartingaleProcess
+import LSV.ScalarNormalizationIntegrand
+import LSV.ElementaryIntegralRefinement
+import LSV.L2IntegralCompletion
+import LSV.ElementaryIntegralCompensator
+import LSV.L2MartingaleLimit
+import LSV.ScalarNormalizedElementaryIntegrals
+import LSV.ScalarNormalizationCompensator
+
+-- Actual normalization energy convergence and continuous martingale completion.
+import LSV.IntervalAverageDifferentiation
+import LSV.ScalarPathAverageConvergence
+import LSV.ScalarNormalizationGrid
+import LSV.ScalarNormalizationEnergyLimit
+import LSV.ScalarNormalizationGridRefinement
+import LSV.ScalarNormalizationCrossEnergy
+import LSV.ScalarNormalizationPartitionEnergy
+import LSV.ScalarNormalizationIntegralLimit
+import LSV.ContinuousMartingaleMaximal
+import LSV.ContinuousMartingaleCompletion
+import LSV.ScalarNormalizedMartingaleLimit
+
+-- Normalized compensators at every time and their martingale limit.
+import LSV.ScalarNormalizationTimeCompensator
+import LSV.ScalarNormalizationBracketConvergence
+import LSV.L1MartingaleLimit
+import LSV.ScalarNormalizedBracketLimit
+
+-- Fourth moments and characteristic steps of the actual normalized limit.
+import LSV.FourthMomentAddition
+import LSV.MartingaleFourthMomentSum
+import LSV.ElementaryIntegralFourthMoment
+import LSV.ElementaryIntegralIncrement
+import LSV.L2FourthMomentLimit
+import LSV.ScalarCompensatedFourthIncrements
+import LSV.ScalarNormalizedFourthMoments
+import LSV.CharacteristicTaylorBound
+import LSV.MartingaleCharacteristicMoments
+import LSV.MartingaleCharacteristicStep
+import LSV.ScalarNormalizedCharacteristicSteps
+
+-- Gaussian identification, finite-horizon Brownian motion, and elementary inversion.
+import LSV.CharacteristicIteration
+import LSV.UniformIntervalSubdivision
+import LSV.MartingaleCharacteristicPartition
+import LSV.MartingaleGaussianCharacteristic
+import LSV.GaussianCharacteristicIndependence
+import LSV.FiniteHorizonBrownian
+import LSV.AdaptedIndependentIncrements
+import LSV.ScalarNormalizedBrownian
+import LSV.ElementaryIntegralComposition
+import LSV.ScalarInverseElementaryIntegral
+
+-- Inverse integration, canonical L2 completion, scalar weak SDE and prefix isometry.
+import LSV.ElementaryIntegralContraction
+import LSV.ElementaryProcessComposition
+import LSV.ScalarInverseIntegralLimit
+import LSV.ScalarInverseIntegrand
+import LSV.UniformStepBrownianEnergy
+import LSV.BoundedTimeLawEnergy
+import LSV.UniformGridItoIntegral
+import LSV.ScalarWeakSDE
+import LSV.UniformStepPrefixEnergy
+import LSV.UniformGridItoIsometry
+
+-- Scalar pathwise uniqueness from the original coefficients, with no initial moment.
+import LSV.UniformGridItoLinear
+import LSV.BoundedIntegralGronwall
+import LSV.ScalarSDEPathFields
+import LSV.ScalarItoSolution
+import LSV.ScalarSDEDifferenceBudget
+import LSV.ScalarSDECoefficientEnergy
+import LSV.ScalarSDEPathwiseUniqueness
+import LSV.FiniteHorizonBrownianMartingales
+import LSV.ScalarWeakExistenceUniqueness
+
+-- Explicit driven Euler paths and consistency on the same weak scalar solution.
+import LSV.ScalarDrivenEuler
+import LSV.ScalarDrivenEulerMeasurable
+import LSV.UniformGridItoApproximation
+import LSV.UniformStepTimeIntegral
+import LSV.ScalarFrozenVarianceEnergy
+import LSV.ScalarFrozenBracket
+import LSV.ScalarFrozenEulerConsistency
+
+-- Recursive Euler convergence and measurable causal solution factorization.
+import LSV.DiscreteGronwall
+import LSV.UniformGridPrefixEstimates
+import LSV.UniformGridMeanSquareEstimates
+import LSV.ScalarDrivenEulerDifference
+import LSV.ScalarDrivenEulerEnergy
+import LSV.ScalarDrivenEulerConvergence
+import LSV.ContinuousPathReconstruction
+import LSV.MeanSquareMeasurableFactor
+import LSV.ScalarEulerInputPath
+import LSV.ScalarMeasurableSolutionMap
+import LSV.ScalarSolutionMapExistence
+import LSV.MeasurableSolutionLawTransfer
+
+-- Brownian input laws, actual Ito transport and scalar strong existence.
+import LSV.InitialIndependentIncrements
+import LSV.FiniteIncrementReconstruction
+import LSV.BrownianFiniteLaws
+import LSV.ContinuousPathLaw
+import LSV.BrownianInputLaw
+import LSV.BrownianSolutionMapTransport
+import LSV.ScalarAdmissibleInputTransport
+import LSV.RelativeCompletedFiltration
+import LSV.UniformGridItoTransport
+import LSV.ScalarStrongExistence
+import LSV.DoobL2Finite
+import LSV.DoobL2Continuous
+import LSV.BoundedQuantitativeGronwall
+
+-- Scalar supremum stability and actual Euler generator consistency.
+import LSV.ContinuousPathDriftEnergy
+import LSV.UniformGridItoMartingale
+import LSV.ScalarItoMaximal
+import LSV.ScalarVarianceReplacement
+import LSV.ScalarAlongPathCoefficientConvergence
+import LSV.ScalarCommonStrongApproximation
+import LSV.ScalarPerturbedDifferenceBudget
+import LSV.ScalarPerturbedMaximalEnergy
+import LSV.ScalarPerturbedCoefficientEnergy
+import LSV.ScalarQuantitativeStability
+import LSV.ScalarTaylorGeneratorError
+import LSV.ScalarEulerOneStepGenerator
+import LSV.ScalarEulerMarginalGenerator
+
+-- Scalar supremum stability and actual Euler generator consistency.
+import LSV.ScalarApproximationStability
+
+-- Scalar supremum stability and actual Euler generator consistency.
+import LSV.ScalarPathMarginalCurve
+import LSV.ScalarPathMarginalEquation
+import LSV.ContinuousEnergyDifferenceQuotient
+import LSV.ScalarGeneratorActionConsistency
+import LSV.ScalarEulerGeneratorResidual
+import LSV.ScalarEulerFokkerPlanck
+import LSV.ScalarEulerMarginalFokkerPlanck
+
+-- Scalar supremum stability and actual Euler generator consistency.
+import LSV.ScalarPathOccupation
+import LSV.ScalarEnergyBoundaryTrace
+import LSV.ScalarL2PrimitivePairing
+import LSV.SpaceTimeL2Translations
+import LSV.SpaceTimeL2Pairing
+import LSV.SpaceTimeL2WindowFubini
+import LSV.L2EnergyDifferenceChain
+import LSV.ScalarDensityEnergyChainL2
+import LSV.ScalarMeasureMollification
+import LSV.ScalarMollifiedProbability
+import LSV.ScalarMollifiedWeakEquation
+import LSV.ScalarMollifiedResolventEvolution
+import LSV.ScalarDensitySelfEnergy
+import LSV.ScalarMeasureUniformL2
+import LSV.UniformL2MeasureDensity
+
+-- Scalar supremum stability and actual Euler generator consistency.
+import LSV.ScalarMollifiedOccupationConvergence
+import LSV.ScalarCurveOccupationL2
+import LSV.ScalarOccupationDensitySlices
+import LSV.ScalarResolventEnergyEvolutionL2
+import LSV.ScalarResolventDensityTimeAE
+import LSV.ScalarResolventPrimitiveAE
+import LSV.ScalarResolventUniquenessL2
+import LSV.ScalarFokkerPlanckUniqueness
+import LSV.ScalarEulerAnalyticIdentification
+import LSV.ScalarEulerOccupationL2
+
+-- Borel-time frozen kernels, actual AC weak tests, and Gaussian parametrix estimates.
+import LSV.ScalarFrozenVarianceTime
+import LSV.ScalarGaussianVarianceDerivative
+import LSV.ScalarFrozenBackwardEquation
+import LSV.ScalarFrozenTimePrimitive
+import LSV.ScalarGaussianJetVariance
+import LSV.ScalarFrozenGaussianJetTime
+import LSV.ScalarFrozenACTest
+import LSV.ScalarFrozenDuhamel
+import LSV.ScalarLipschitzRepresentative
+import LSV.ScalarEulerFrozenDuhamel
+import LSV.GaussianSignedPicardGlobalBound
+import LSV.ScalarEulerParametrixDensity
+import LSV.ScalarFrozenGaussian
+import LSV.ScalarFrozenGaussianDerivatives
+import LSV.ScalarFrozenGaussianPolynomial
+import LSV.ScalarFrozenGaussianWeighted
+import LSV.ScalarFrozenGaussianEnvelope
+import LSV.ScalarFrozenGaussianHigherDerivatives
+import LSV.ScalarFrozenGaussianDefect
+import LSV.ScalarFrozenGaussianJointMeasurable
+import LSV.ScalarFrozenGaussianNearDiagonal
+import LSV.ScalarSignedParametrixLocalPositivity
+import LSV.ScalarFrozenGaussianTestApproximation
+import LSV.ScalarScoreDensityPointwiseEnvelope
+import LSV.ScalarCurveTimeShift
+import LSV.GaussianKernelConvolution
+import LSV.GaussianTimeConvolution
+import LSV.GaussianTimeConvolutionSeries
+import LSV.GaussianSpaceTimeConvolution
+import LSV.GaussianParametrixMajorants
+import LSV.GaussianTimeConvolutionSmallTime
+import LSV.GaussianSignedKernelConvolution
+import LSV.GaussianSignedParametrixSeries
+import LSV.GaussianSignedPicardSeries
+import LSV.ScalarFrozenSignedParametrix
+import LSV.GaussianVolterraRemainder
+import LSV.GaussianVolterraSeriesIdentification
+import LSV.GaussianVolterraSeriesIdentificationAE
+import LSV.ScalarFrozenDensityDuhamel
+import LSV.ScalarScoreDensityParametrix
+import LSV.ScalarVolterraUniqueness
+import LSV.ScalarTimeTriangleFubini
+import LSV.ScalarACTestPairing
+import LSV.ScalarACSpatialTest
+import LSV.ScalarACWeakTest
+import LSV.ScalarTerminalFrozenApproximation
+import LSV.ScalarProbabilityKernelPairing
+import LSV.ScalarFrozenDefectLaw
+import LSV.ScalarTerminalFrozenTestApproximation
+import LSV.ScalarFrozenDuhamelPairing
+import LSV.ScalarFrozenWeakDuhamel
+
+-- Borel-time frozen kernels, actual AC weak tests, and Gaussian parametrix estimates.
+import LSV.PositiveKernelChaining
+
+-- Borel-time frozen kernels, actual AC weak tests, and Gaussian parametrix estimates.
+import LSV.GaussianInitialMixture
+import LSV.ScalarParametrixMixtureDensity
+import LSV.ScalarParametrixChapmanKolmogorov
+import LSV.ScalarLipschitzRepresentativeWeakDerivatives
+import LSV.GaussianInitialMixtureBounds
+import LSV.GaussianSignedKernelIntegration
+import LSV.ScalarParametrixPositiveMixture
+import LSV.GaussianBridgeNormalization
+import LSV.ScalarFrozenGaussianSpatialContinuity
+import LSV.GaussianSignedKernelContinuity
+import LSV.GaussianSignedPicardContinuity
+import LSV.ScalarSignedParametrixContinuity
+import LSV.ScalarSignedParametrixTimeShift
+import LSV.OriginalScalarRestart
+import LSV.QuantitativeKernelChaining
+import LSV.GaussianKernelLowerBound
+import LSV.ScalarParametrixGaussianLower
+import LSV.ScalarOriginalGaussianKernel
+import LSV.ScalarEulerPositiveGaussianDensity
+import LSV.Classical.Compatibility
+import LSV.Classical.SmoothFactorTimeProfile
+import LSV.Classical.UniformGridSources
+import LSV.Classical.FiniteGridUniformEnergy
+import LSV.Classical.UniformGridFisher
+import LSV.Classical.FiniteGridFisherEnergy
+import LSV.Classical.FiniteGridSpatialControl
+import LSV.Classical.UniformGridOperator
+import LSV.Classical.FiniteMomentVariation
+import LSV.Classical.TrajectoryMomentInterpolant
+import LSV.Classical.ScalarMomentTimeControl
+import LSV.Classical.AllFourierMomentControl
+import LSV.Classical.FourierPolynomialTimeControl
+import LSV.Classical.ContinuousTorusMomentControl
+import LSV.Classical.PeriodicTestDescent
+import LSV.Classical.ActualDensityMomentTime
+import LSV.Classical.ActualDensityUniformFamily
+import LSV.Classical.FiniteRankDensityTime
+import LSV.Classical.FourierFilterTimeControl
+import LSV.Classical.ContinuousKernelTimeControl
+import LSV.Classical.UniformConvolutionFiniteRank
+import LSV.Classical.ActualDensityStrongTimeControl
+import LSV.Classical.ActualDensityFiniteRankApproximation
+import LSV.Classical.SelectedFiniteDensitySequence
+import LSV.Classical.ActualTemporalPenaltyLimit
+import LSV.Classical.ActualTemporalResidualLimit
+import LSV.Classical.SelectedDensityL1
+import LSV.Classical.ActualMomentTimeApproximation
+import LSV.Classical.FourierMomentStrongCompactness
+import LSV.Classical.L1TimeZeroExtension
+import LSV.Classical.FiniteRankStrongCompactness
+import LSV.Classical.ActualDensityStrongCompactness
+import LSV.Classical.ActualDensityPositiveLimit
+import LSV.Classical.ContinuousCoefficientSampling
+import LSV.Classical.SampledProductsStrongLimit
+import LSV.Classical.ActualVarianceStrongLimit
+import LSV.Classical.FactorMarginalStrongLimit
+import LSV.Classical.PrescribedMarginalSampling
+import LSV.Classical.ActualPrescribedMarginalLimit
+import LSV.Classical.ActiveCylinderLimits
+import LSV.Classical.ActualCalibratedFluxLimit
+import LSV.Classical.ActualFiniteFluxIdentification
+import LSV.Classical.ActualFluxProperties
+import LSV.Classical.ActualMixedCoreLimit
+import LSV.Classical.AssociatedCoefficientSampling
+import LSV.Classical.AssociatedPriceSampling
+import LSV.Classical.ActualMixedFluxLimit
+import LSV.Classical.MixedFluxModelIdentity
+import LSV.Classical.ConstructedStrongDensityLimit
+import LSV.Classical.RemainingGeneratorFluxLimits
+import LSV.Classical.FiniteGeneratorFluxIdentification
+import LSV.Classical.GeneratorFluxIntegrability
+import LSV.Classical.ActiveGeneratorTestConvergence
+import LSV.Classical.ActualGeneratorKernelLimit
+import LSV.Classical.ActualWeakFourierLimit
+import LSV.Classical.ActualWeakScalarLimit
+import LSV.Classical.WeakIdentityTestClosure
+import LSV.Classical.WeakTestFunctionalLinearity
+import LSV.Classical.FourierFilterWeakIdentity
+import LSV.Classical.ActualWeakSmoothPeriodicLimit
+import LSV.Classical.PeriodicOccupationWeakExistence
+import LSV.Classical.SelectedMomentPointwiseModulus
+import LSV.Classical.ContinuousMomentPointwiseModulus
+import LSV.Classical.ActualMomentL1Limit
+import LSV.Classical.ActualContinuousMoments
+import LSV.Classical.ConstructedContinuousMomentFunctional
+import LSV.Classical.TorusMomentFunctional
+import LSV.Classical.ConstructedTorusProbabilityCurve
+import LSV.Classical.RealTimeTorusLaw
+import LSV.Classical.TorusInitialLaw
+import LSV.Classical.AllTimeScalarMoments
+import LSV.Classical.AllTimeTorusMarginal
+import LSV.Classical.PeriodicProbabilityCurveExistence
+import LSV.Classical.TorusOccupationMeasures
+import LSV.Classical.TorusOccupationIdentity
+import LSV.Classical.TorusOccupationTransfer
+import LSV.Classical.RectangularFieldTransfer
+import LSV.Classical.BorelConditionalCoefficients
+import LSV.Classical.ActualTorusVariance
+import LSV.Classical.ActualTorusFactorCoefficients
+import LSV.Classical.TorusCovarianceCoefficients
+import LSV.Classical.ActualTorusGenerator
+import LSV.Classical.TorusLawWeakEquation
+import LSV.Classical.PeriodicCalibratedGeneratorExistence
+import LSV.Classical.OriginalProfile
+import LSV.Classical.OriginalPeriodicExistence
+import LSV.Classical.ActualEntropyUniformBudget
+import LSV.Classical.SelectedEntropyDistribution
+import LSV.Classical.ActualCoordinateFisherDual
+import LSV.Classical.ActualDensitySpatialWeakDerivatives
+import LSV.Classical.ActualFactorFisherCoefficients
+import LSV.Classical.FiniteFactorDissipationDual
+import LSV.Classical.ActualFactorDissipationIdentification
+import LSV.Classical.SelectedDensitySquareBudget
+import LSV.Classical.ActualSampledMarginalBounds
+import LSV.Classical.ActualConditionalSourceMoments
+import LSV.Classical.ActualSourceMomentIdentification
+import LSV.Classical.ActualSourceMomentBounds
+import LSV.Classical.ActualEntropyKLimit
+import LSV.Classical.ActualCovarianceMeanLimit
+import LSV.Classical.ActualLimitSourceFields
+import LSV.Classical.ActualEntropyHxDensityLimit
+import LSV.Classical.ScalarSourceSampling
+import LSV.Classical.ActualCenteredPriceCoefficients
+import LSV.Classical.ActualCenteredPriceFields
+import LSV.Classical.ActualTotalDissipationDual
+import LSV.Classical.ActualTotalDissipationIdentification
+import LSV.Classical.ActualDissipationRepresentative
+import LSV.Classical.ActualJScalarMultiplier
+import LSV.Classical.ActualEntropyJLimit
+import LSV.Classical.ActualEntropyHxTimeLimit
+import LSV.Classical.ActualConditionalEntropyLimit
+import LSV.Classical.ActualEntropyTimeIdentification
+import LSV.Classical.ActualEntropyTimeLimit
+import LSV.Classical.ActualEntropyHSource
+import LSV.Classical.ActualEntropyHTimeLimit
+import LSV.Classical.ActualEntropyVariationalConnection
+import LSV.Classical.ActualEntropySourceConnection
+import LSV.Classical.ActualTemporalDissipationDual
+import LSV.Classical.ActualRepresentedDualPairing
+import LSV.Classical.ActualTemporalEntropyDissipation
+import LSV.Classical.OriginalPeriodicEntropyExistence
+import LSV.Classical.ActualEntropyBV
+import LSV.Classical.SelectedEntropyCoercivity
+import LSV.Classical.SelectedExponentialEntropyBudget
+import LSV.Classical.ActualExponentialEntropyDistribution
+import LSV.Classical.ActualEntropyBVTraces
+import LSV.Classical.ActualExponentialEntropyBV
+import LSV.Classical.ActualEntropyEntryAssembly
+import LSV.Classical.ActualGaussianEntropyLower
+import LSV.Classical.TorusFactorMarginal
+import LSV.Classical.FactorGeneratorClosure
+import LSV.Classical.ActualFactorLawWeakEquation
+import LSV.Classical.ActualMomentEvolution
+import LSV.Classical.ActualTimeDependentMoment
+import LSV.Classical.ActualACTimeTest
+import LSV.Classical.ActualExponentialMoments
+import LSV.Classical.FactorGeneratorPowers
+import LSV.Classical.ActualContinuousWeightIntegrability
+import LSV.Classical.ActualGaussianWeights
+import LSV.Classical.ActualGaussianBalance
+import LSV.Classical.ActualUniformGaussian
+import LSV.Classical.GeneralInitialGaussian
+import LSV.Classical.PeriodicGaussianLawIdentity
+import LSV.Classical.ConcreteInitialGaussianBudget
+import LSV.Classical.OriginalUniformGaussian
+import LSV.Classical.GaussianWeightedBudgets
+import LSV.Classical.FactorScalarBudgetTransfer
+import LSV.Classical.FactorEnvelopeTimewise
+import LSV.Classical.FactorEnvelopeScalarMoments
+import LSV.Classical.GaussianTimewiseBudgets
+import LSV.Classical.OriginalUniformEntropyLower
+import LSV.Classical.ActualWeakCoercivityEntry
+import LSV.Classical.ActualUniformEntropyFromBudgets
+import LSV.Classical.ActualConditionalPowerMoments
+import LSV.Classical.OriginalCoefficientMomentBudgets
+import LSV.Classical.OriginalTimewiseMomentBudgets
+import LSV.Classical.OriginalInverseFactorBudget
+import LSV.Classical.ActualTimewiseConditionalBudgets
+import LSV.Classical.OriginalConditionalMomentBudgets
+import LSV.WeakTorusEntropyFibres
+import LSV.WeakTorusEntropyCoercivity
+import LSV.WeakTorusEntropyTestDensity
+import LSV.ScalarAveragedEulerCoefficient
+import LSV.ScalarGaussianTransition
+import LSV.ScalarEulerChain
+import LSV.ScalarPolygonalPath
+import LSV.ScalarEulerMoments
+import LSV.ScalarEulerIncrementMGF
+import LSV.ScalarPolygonalMoments
+import LSV.ContinuousPathGridCompactness
+import LSV.ScalarEulerUnitPath
+import LSV.ContinuousPathMomentTightness
+import LSV.ScalarContinuousPathLimit
+import LSV.LocalizedMartingaleL1
+import LSV.LocalizedItoEnergy
+import LSV.LocalizedItoCompletion
+import LSV.LocalizedItoAlgebra
+import LSV.LocalizedItoCovariance
+import LSV.LocalizedCompensatorLimit
+import LSV.LocalizedItoCompensator
+import LSV.LocalizedItoCrossCompensator
+import LSV.LocalizedItoActualBracket
+import LSV.WeakTorusEntropyLocalization
+import LSV.WeakTorusEntropySlicing
+import LSV.Classical.WeakEntropyCoercivity
+import LSV.Classical.WeakEntropyCoercivityUniform
+import LSV.Classical.OriginalUniformEntropyEnergy
+import LSV.Classical.ActualUniformSourceBudget
+import LSV.Classical.ScalarJHolderBound
+import LSV.Classical.ActualJMomentBound
+import LSV.Classical.OriginalUniformJBudgets
+import LSV.Classical.OriginalSourceDerivativeGrowth
+import LSV.Classical.OriginalUniformHBudgets
+import LSV.Classical.CalibratedLogSquareBudget
+import LSV.Classical.WeakConditionalVarianceBound
+import LSV.Classical.OriginalUniformHxBudgets
+import LSV.Classical.OriginalUniformEntropyEstimates
+import LSV.LocalizedPredictableStepEnergy
+import LSV.LocalizedPredictableIntegralConstruction
+import LSV.LocalizedPredictableDifferentiation
+import LSV.LocalizedPredictableAverages
+import LSV.LocalizedPredictableDensity
+import LSV.LocalizedPredictableFiniteEnergy
+import LSV.Classical.OriginalPeriodicEntropyFamily
+import LSV.Classical.ActualTimewiseLawTransfer
+import LSV.Classical.ActualTimewiseFluxMass
+import LSV.Classical.OriginalUniformLawCoefficientBudgets
+import LSV.WeakGeneratorMomentBound
+import LSV.Classical.ActualGeneratorMomentBound
+import LSV.Classical.OriginalUniformGeneratorBudgets
+import LSV.Classical.OriginalUniformMomentTimeBound
+import LSV.CompactSpatialPeriodization
+import LSV.CompactSpatialTestDescent
+import LSV.Classical.OriginalCenteredMomentTimeBound
+import LSV.ScalarTightnessCutoff
+import LSV.ScalarUniformMassRetention
+import LSV.Classical.OriginalUniformJointTightness
+import LSV.Classical.CenteredOccupationDensity
+import LSV.Classical.CenteredDensityTimewise
+import LSV.Classical.OriginalUniformDensityTails
+import LSV.WeakTorusRootChain
+import LSV.RootWeightedIntegralEstimate
+import LSV.Classical.ActualWeakFactorRoot
+import LSV.WeakTorusIntervalCalculus
+import LSV.WeakTorusCoordinateSwap
+import LSV.WeakTorusFullFibres
+import LSV.WeakTorusCalibratedQuotient
+import LSV.Classical.ActualWeakPriceRoot
+import LSV.Classical.ActualWeakPriceQuotient
+import LSV.AEProductEquality
+import LSV.CenteredQuotientAlgebra
+import LSV.Classical.ActualWeakPriceCentering
+import LSV.ConditionalCenteredRootEstimate
+import LSV.Classical.ActualWeakPriceEnergy
+import LSV.Classical.ActualWeakPriceRootEstimate
+import LSV.Classical.WeakGlobalTranslations
+import LSV.Classical.WeakMollificationError
+import LSV.Classical.WeakSpaceTimeMollification
+import LSV.LocalizedEnergyStoppingTimes
+import LSV.LocalizedEnergyPrimitive
+import LSV.LocalizedProgressiveEnergyStops
+import LSV.LocalizedStoppedIntegrands
+import LSV.LocalizedProgressiveIntegralConstruction
+import LSV.LocalizedItoRepresentatives
+import LSV.LocalizedStoppingGrids
+import LSV.LocalizedOptionalExpectation
+import LSV.LocalizedContinuousIntegralConstruction
+import LSV.LocalizedItoZeroEnergy
+import LSV.LocalizedItoCompatibility
+import LSV.LocalizedMartingaleFrozenEnergy
+import LSV.LocalizedItoStoppingIdentity
+import LSV.LocalizedContinuousGluing
+import LSV.LocalizedProgressiveLocalIntegral
+import LSV.LocalizedLocalEnergyCompensator
+import LSV.SmoothCompactTestBounds
+import LSV.Classical.OriginalCompactTestTimeModulus
+import LSV.Classical.EventualCompactApproximation
+import LSV.Classical.OriginalRootMomentBudgets
+import LSV.RootTimeBudgets
+import LSV.Classical.ActualWeakRootTimeEstimates
+import LSV.Classical.OriginalUniformRootGradients
+import LSV.RootRawGradientBudget
+import LSV.Classical.ActualRawDerivativeTimeBudget
+import LSV.Classical.OriginalUniformRawGradients
+import LSV.Classical.OriginalUniformRawL1
+import LSV.GlobalCompactnessFromLocal
+import LSV.GlobalProbabilityDensityCompactness
+import LSV.Classical.OriginalUniformSpaceTimeTails
+import LSV.Classical.OriginalGlobalDensityExtraction
+import LSV.MeasurableEmbeddingBCFL1
+import LSV.Classical.CompactLawConvolution
+import LSV.Classical.OriginalLawConvolutionCompactness
+import LSV.Classical.CenteredLawConvolutionIdentity
+import LSV.Classical.WeakTorusSpatialTestFibres
+import LSV.Classical.RectangleWeakCutoff
+import LSV.Classical.WeakDerivativeTranslation
+import LSV.Classical.CenteredWeakCutoff
+import LSV.Classical.ActualCenteredCutoffDerivative
+import LSV.LocalizedVariableBracketStepEnergy
+import LSV.LocalizedVariableBracketMeasure
+import LSV.LocalizedVariableBracketDensity
+import LSV.LocalizedVariableBracketConstruction
+import LSV.LocalizedVariableBracketProgressive
+import LSV.LocalizedVariableBracketRepresentatives
+import LSV.LocalizedVariableBracketPrefix
+import LSV.LocalizedVariableBracketCompensatorConvergence
+import LSV.LocalizedVariableBracketCompensator
+import LSV.LocalizedVariableBracketContinuous
+import LSV.Classical.CenteredWeightedTransfer
+import LSV.Classical.OriginalCenteredCoefficientMoments
+import LSV.Classical.OriginalCenteredCoefficientConvergence
+import LSV.Classical.CenteredCutoffL1Budget
+import LSV.Classical.LocalizedGradientL1Budget
+import LSV.Classical.OriginalUniformMollificationError
+import LSV.Classical.OriginalLocalDensityCompactness
+import LSV.Classical.OriginalWholeSpaceDensity
+import LSV.Classical.OriginalWholeSpaceWeightedProducts
+import LSV.LocalizedVariableBracketIsometry
+import LSV.LocalizedVariableBracketFiniteEnergy
+import LSV.LocalizedVariableBracketEnergyIdentification
+import LSV.LocalizedVariableBracketFiniteCompensator
+import LSV.ScalarSmoothTestSeparation
+import LSV.ScalarLawCompactnessTools
+import LSV.AsymptoticArzelaAscoli
+import LSV.CompactAsymptoticTestModulus
+import LSV.SpatialSmoothTestSeparation
+import LSV.Classical.OriginalGlobalLawCurve
+import LSV.MeasureAEEqCountable
+import LSV.Classical.CenteredDensityMeasureSlices
+import LSV.NarrowStrongDensityIdentification
+import LSV.Classical.OriginalGlobalOccupation
+import LSV.Classical.OriginalWholeSpaceLaw
+import LSV.ScalarResolventEnergyTrace
+import LSV.ScalarResolventGreen
+import LSV.ScalarResolventPotential
+import LSV.ScalarBoundedTestApproximation
+import LSV.ScalarGlobalCurveCompactness
+import LSV.ScalarCenteredWeakEquation
+import LSV.OriginalScalarCenteredEquation
+import LSV.ScalarCoefficientAlmostEverywhereError
+import LSV.ScalarWeightedNarrowLimit
+import LSV.ScalarWeakEquationLimitTools
+import LSV.ScalarDensityFromScore
+import LSV.NarrowLimitDomination
+import LSV.NarrowCurveMeasurableDensity
+import LSV.ScalarWholeLineDensity
+import LSV.ContinuousWeakTimeEquation
+import LSV.ScalarResolventTests
+import LSV.ScalarIntegralProductRule
+import LSV.ScalarResolventTestEquation
+import LSV.ScalarResolventFeature
+import LSV.ScalarResolventGram
+import LSV.ScalarResolventDefinite
+import LSV.ScalarResolventFeatureIntegrals
+import LSV.ScalarResolventCoercivity
+import LSV.ScalarResolventWeakGradient
+import LSV.ScalarResolventEnergyEstimate
+import LSV.ScalarResolventDensityDerivatives
+import LSV.ScalarResolventTimeField
+import LSV.ScalarResolventDensityTime
+import LSV.ScalarResolventTimeL1
+import LSV.ScalarResolventPrimitive
+import LSV.ScalarBoundedDensityPairing
+import LSV.ScalarResolventGronwall
+import LSV.ScalarResolventDensityEnergy
+import LSV.ScalarResolventCrossEnergy
+import LSV.ScalarResolventDifferenceTime
+import LSV.ScalarResolventEnergyPairing
+import LSV.SymmetricEnergyChain
+import LSV.ScalarEnergyInitialTrace
+import LSV.ScalarDensityEnergyChain
+import LSV.ScalarResolventEnergyEvolution
+import LSV.ScalarWholeLineUniqueness
+import LSV.ScalarSubsequenceCompactness
+import LSV.Classical.OriginalGlobalCalibration
+import LSV.Classical.OriginalWholeSpaceMarginalConvergence
+import LSV.SpatialDensityMarginal
+import LSV.Classical.OriginalPositivePriceMarginal
+import LSV.BorelCompletedCalibration
+import LSV.Classical.OriginalWholeSpaceConditionalMoment
+import LSV.Classical.OriginalWholeSpaceCalibratedFlux
+import LSV.Classical.OriginalWholeSpaceFactorFlux
+import LSV.Classical.OriginalWholeSpaceFluxCore
+import LSV.Classical.CenteredFieldTransfer
+import LSV.SmoothCompactSpaceTimeTests
+import LSV.Classical.CenteredFactorWeakTests
+import LSV.Classical.CenteredFactorEnergy
+import LSV.Classical.OriginalCenteredFactorEnergy
+import LSV.WeightedDerivativeStrongLimit
+import LSV.L1StrongMeasureRestriction
+import LSV.Classical.OriginalWholeSpaceFactorDerivative
+import LSV.DensityRootStrongConvergence
+import LSV.CenteredRawFisherCoercivity
+import LSV.ShiftedWeightedDerivativeStrongLimit
+import LSV.LocalizedOptionalSamplingL1
+import LSV.LocalizedContinuousMartingaleStopping
+import LSV.LocalizedLocalQuadraticDriver
+import LSV.LocalizedStoppedBracketDensity
+import LSV.Classical.OriginalGeneratorMultipliers
+import LSV.Classical.WholeSpaceFluxIntegrability
+import LSV.Classical.OriginalWholeSpaceGeneratorFlux
+import LSV.ConditionalPerspectiveWeightConvergence
+import LSV.Classical.OriginalWholeSpacePriceWeight
+import LSV.Classical.WholeSpaceCovarianceIdentification
+import LSV.WeakSpaceTimeDerivativeSlicing
+import LSV.WeakSpatialTestsCommonAE
+import LSV.SpaceTimeWeightedRootChain
+import LSV.RealWeightMomentInterpolation
+import LSV.Classical.OriginalWholeSpaceFactorRoots
+import LSV.Classical.CenteredFluxAlgebra
+import LSV.Classical.CenteredCalibratedFluxIdentity
+import LSV.CompactCenteredTestJets
+import LSV.Classical.CenteredWeakEquation
+import LSV.Classical.OriginalCenteredGeneratorFluxes
+import LSV.Classical.OriginalCenteredWeakEquation
+import LSV.LocalizedCompactLocalizingSequence
+import LSV.LocalizedLocalDriverConstruction
+import LSV.LocalizedWeightedEnergyStops
+import LSV.LocalizedLocalDriverIntegralPieces
+import LSV.LocalizedLocalDriverPreparedPieces
+import LSV.LocalizedStoppingL2Convergence
+import LSV.LocalizedVariableBracketCanonical
+import LSV.LocalizedStoppedMartingaleLimits
+import LSV.LocalizedVariableBracketDriverCompatibility
+import LSV.LocalizedFiniteBracketIsometry
+import LSV.LocalizedFiniteBracketDriverCompatibility
+import LSV.LocalizedLocalDriverCompatibility
+import LSV.LocalizedAEContinuousGluing
+import LSV.LocalizedLocalDriverContinuousIntegral
+import LSV.Classical.CenteredPerspectiveWeight
+import LSV.CenteredRawScoreBudget
+import LSV.ConditionalRawScorePerspective
+import LSV.NonnegativeProductFibreBound
+import LSV.Classical.ActualRawPricePerspective
+import LSV.Classical.ActualRawPriceWeightMoment
+import LSV.Classical.OriginalPriceWeightMoment
+import LSV.Classical.OriginalPerspectiveWeightIdentification
+import LSV.ConditionalPerspectiveWeightMoments
+import LSV.Classical.OriginalWholeSpacePriceWeightMoments
+import LSV.Classical.OriginalWholeSpaceCovariance
+import LSV.Classical.CenteredPriceWeakTests
+import LSV.Classical.ActualRawPriceEnergyTime
+import LSV.Classical.OriginalCenteredPriceEnergy
+import LSV.Classical.OriginalWholeSpacePriceDerivative
+import LSV.Classical.ActualRawPriceWeightPowers
+import LSV.Classical.OriginalPriceWeightPowers
+import LSV.Classical.OriginalWholeSpacePriceWeightPositive
+import LSV.Classical.OriginalWholeSpacePriceRoots
+import LSV.WholeSpaceWeakTestBounds
+import LSV.ConvergingPairings
+import LSV.Classical.OriginalWholeSpaceWeakPairings
+import LSV.Classical.OriginalWholeSpaceWeakEquation
+import LSV.Classical.OriginalWholeSpaceFokkerPlanck
+import LSV.LocalizedCrossCompensatorAlgebra
+import LSV.LocalizedElementaryCrossCompensator
+import LSV.LocalizedCrossBracketPrefix
+import LSV.LocalizedCrossCompensatorLimit
+import LSV.LocalizedWeightedPrimitiveL1
+import LSV.LocalizedBoundedCrossCompensator
+import LSV.LocalizedCrossEnergy
+import LSV.LocalizedFiniteCrossCompensator
+import LSV.Classical.OriginalWholeSpaceRootRegularity
+import LSV.Classical.OriginalWholeSpaceRegularFokkerPlanck
+import LSV.Classical.OriginalWholeSpaceMomentEvolution
+import LSV.LocalizedBracketPieceRestriction
+import LSV.LocalizedBracketPieceGluing
+import LSV.LocalizedVectorBracketPieces
+import LSV.LocalizedVectorContinuousIntegral
+import LSV.Classical.OriginalWholeSpaceLawEquation
+import LSV.GaussianPriceMoments
+import LSV.ScalarGaussianExponentialMoment
+import LSV.ScalarExponentialConservation
+import LSV.ScalarCalibratedPriceExpectation
+import LSV.Classical.OriginalWholeSpacePriceExpectation
+import LSV.SupermartingaleConstantExpectation
+import LSV.NonnegativeLocalSupermartingale
+import LSV.Classical.OriginalWholeSpacePriceMartingale
+import LSV.Classical.WholeSpaceCoefficientOccupation
+import LSV.SpatialGaussianLawSmoothing
+import LSV.SpatialGaussianCovarianceSmoothing
+import LSV.Classical.WholeSpaceGaussianRegularization
+import LSV.SpatialGaussianHeatEquation
+import LSV.LocalizedStoppingPythagoras
+import LSV.LocalizedBracketNormalization
+import LSV.LocalizedCompactCertificate
+import LSV.LocalizedIntegralInitialValue
+import LSV.LocalizedNormalizedPair
+import LSV.LocalizedUnitClockRemoval
+import LSV.LocalizedNormalizedTrueMartingales
+import LSV.CommonMarginalWeightedConvergence
+import LSV.CommonMarginalCenteredDerivative
+import LSV.LpFunctionalSignedMeasure
+import LSV.LpFunctionalBoundedRepresentation
+import LSV.CompletedConditionalExpectation
+import LSV.Classical.OriginalWholeSpaceConditionalExpectation
+import LSV.ConditionalExpectationLawTransport
+import LSV.Classical.OriginalWholeSpaceProcessConditioning
+import LSV.LocalizedIntegralUnitField
+import LSV.LocalizedIntegralInverseFinite
+import LSV.LocalizedVectorDriverCertificates
+import LSV.LocalizedNormalizedInverseOnStops
+import LSV.LocalizedNormalizedDriverCertificates
+import LSV.LocalizedInverseContinuousGluing
+import LSV.LocalizedGlobalItoIntegral
+import LSV.LocalizedPartitionVarianceBound
+import LSV.LocalizedPartitionFourthVanishing
+import LSV.LocalizedContinuousFourthPartitions
+import LSV.LocalizedFourthMomentPartitionBound
+import LSV.LocalizedContinuousLevelStops
+import LSV.LocalizedBoundedUnitClockStops
+import LSV.LocalizedLevyCharacterization
+import LSV.LocalizedNormalizedBrownianPair
+import LSV.LocalizedGlobalBrownianReconstruction
+import LSV.SpatialGaussianVariableSmoothing
+import LSV.Classical.WholeSpaceTimeGaussianRegularization
+import LSV.SpatialSmoothCutoffApproximation
+import LSV.SpatialSmoothCutoffBudgets
+import LSV.SpatialCutoffPairingConvergence
+import LSV.SpatialCutoffGeneratorConvergence
+import LSV.Classical.WholeSpaceBoundedTestEquation
+import LSV.TimeTriangleIntegrableFubini
+import LSV.SpatialACTestPairing
+import LSV.IntegrableWeightedTimePrimitive
+import LSV.SpatialACFluxTest
+import LSV.SpatialACFluxPrimitive
+import LSV.SpatialACFluxEquation
+import LSV.Classical.WholeSpaceACTestEquation
+import LSV.SpatialGaussianTestConvolution
+import LSV.SpatialKernelTest
+import LSV.SpatialGaussianTestTimeDerivative
+import LSV.SpatialACFluxTestFromDerivatives
+import LSV.SpatialGaussianACTest
+import LSV.SpatialGaussianTestHeat
+import LSV.Classical.WholeSpaceGaussianTestEquation
+import LSV.SpatialGaussianWeightedPairing
+import LSV.SpatialGaussianTestDuality
+import LSV.Classical.WholeSpaceGaussianFluxDuality
+import LSV.Classical.WholeSpaceGaussianFluxEquation
+import LSV.Classical.WholeSpaceGaussianGenerator
+import LSV.SpatialGaussianLawL1
+import LSV.SpatialGaussianOccupationL1
+import LSV.Classical.WholeSpaceGaussianFluxL1
+import LSV.Classical.WholeSpaceGaussianFokkerPlanck
+import LSV.SpatialGaussianFrechetBounds
+import LSV.SpatialWeightedConvolutionC1
+import LSV.SpatialGaussianLawC1
+import LSV.Classical.WholeSpaceGaussianSpatialC1
+import LSV.SpatialGaussianCompactLower
+import LSV.SpatialGaussianQuotientBounds
+import LSV.Classical.WholeSpaceGaussianLocalBudgets
+import LSV.ScalarPowerTruncation
+import LSV.LpFunctionalDualPower
+import LSV.WeakInversePowerChain
+import LSV.LocalWeakSpatialTestsCommonAE
+import LSV.LpFunctionalRepresentation
+import LSV.LpZeroExtension
+import LSV.LpFunctionalLocalCompatibility
+import LSV.LpLocalDensityGluing
+import LSV.LpFunctionalGlobalRepresentation
+import LSV.LpWeakDerivativeRepresentation
+import LSV.LpWeakDerivativeStrongLimit
+import LSV.GlobalLpWeakDerivative
+import LSV.DensityRootWeakGradientLimit
+import LSV.LpWeakSpatialFibres
+import LSV.SpaceTimeRootWeakGradientLimit
+import LSV.SpaceTimeInverseRootChain
+import LSV.LocalizedBrownianReconstruction
+import LSV.PlanarGaussianTransition
+import LSV.PlanarGaussianChain
+import LSV.PlanarGaussianMoments
+import LSV.SpatialGaussianProbabilityCurve
+import LSV.SpatialGaussianNarrowApproximation
+import LSV.Classical.WholeSpaceGaussianProbabilityCurve
+import LSV.Classical.WholeSpaceGaussianLawEquation
+import LSV.Classical.WholeSpaceUniformGaussianMoment
+import LSV.Classical.WholeSpaceUniformCoefficientMoments
+import LSV.Classical.WholeSpaceGaussianUniformLocalBudgets
+import LSV.PlanarEllipticCholesky
+import LSV.PlanarCholeskyLocalBounds
+import LSV.Classical.WholeSpaceGaussianCholesky
+import LSV.SpatialExitCutoff
+import LSV.DominatedOccupationExitBudget
+import LSV.KilledLawMassExhaustion
+import LSV.KilledProcessNonExplosion
+import LSV.SpatialCompactLocalization
+import LSV.PlanarCoefficientField
+import LSV.Classical.WholeSpaceGaussianLocalization
+import LSV.PlanarCellIntegralBounds
+import LSV.PlanarEulerCharacteristics
+import LSV.PlanarGaussianTower
+import LSV.PlanarGaussianExponential
+import LSV.PlanarGaussianIncrementMGF
+import LSV.PlanarEulerIncrementMGF
+import LSV.Classical.WholeSpaceGaussianEuler
+import LSV.PlanarGaussianPath
+import LSV.PlanarContinuousPathTightness
+import LSV.PlanarGaussianPathMoments
+import LSV.PlanarGaussianPathIncrementMoments
+import LSV.PlanarGaussianPathEuler
+import LSV.PlanarContinuousPathLimit
+import LSV.Classical.WholeSpaceGaussianPathLimit
+import LSV.PlanarPathCoefficientIntegral
+import LSV.PlanarNaturalPathFiltration
+import LSV.PlanarPathMartingaleLimitData
+import LSV.PlanarPathMartingaleLimitMoments
+import LSV.PlanarPathMartingaleLimitObservations
+import LSV.PlanarPathCoefficientIntegralFrozen
+import LSV.PlanarEulerVariationBudget
+import LSV.PlanarEulerGridTimes
+import LSV.PlanarPathCoefficientIntegralConsistency
+import LSV.PlanarGaussianFourthMoments
+import LSV.PlanarGaussianConditionalMoments
+import LSV.PlanarGaussianCompensated
+import LSV.PlanarGaussianQuadraticCompensator
+import LSV.PlanarGaussianCovarianceMartingales
+import LSV.PlanarEulerCompensated
+import LSV.PlanarPathMartingaleLimitConsistency
+import LSV.PlanarProductObservationError
+import LSV.PlanarEulerMartingaleTests
+import LSV.PlanarEulerCompensatedMoments
+import LSV.PlanarPathMartingaleLimitVanishing
+import LSV.PlanarPathMartingaleLimitIdentities
+import LSV.PlanarContinuousPastMartingale
+import LSV.PlanarPathMartingaleIdentification
+import LSV.PlanarPathMartingaleTime
+import LSV.PlanarEulerMartingaleLimit
+import LSV.Classical.WholeSpaceGaussianMartingaleLimit
+import LSV.Classical.OriginalLocalizedMartingaleApproximations
+import LSV.PlanarPathBracketDensity
+import LSV.PlanarPathPositiveDrivers
+import LSV.PlanarPathBrownianReconstruction
+import LSV.LocalizedItoIntegrandCongruence
+import LSV.PlanarPathOriginalSDE
+import LSV.Classical.WholeSpaceGaussianLocalizedSDE
+import LSV.Classical.OriginalLocalizedSDEApproximations
+import LSV.PlanarGaussianTaylorRemainder
+import LSV.PlanarGaussianTaylorMoments
+import LSV.PlanarGaussianRawMoments
+import LSV.PlanarGaussianTaylorExpectation
+import LSV.PlanarGenerator
+import LSV.PlanarEulerGeneratorDefect
+import LSV.PlanarEulerGeneratorBudget
+import LSV.PlanarPathGeneratorProcess
+import LSV.PlanarEulerGeneratorConsistency
+import LSV.PlanarGaussianTestMartingale
+import LSV.PlanarGeneratorTestBounds
+import LSV.PlanarEulerGeneratorVanishing
+import LSV.PlanarPathMarginalCurve
+import LSV.PlanarPathGeneratorEquation
+import LSV.PlanarEulerGeneratorMartingaleLimit
+import LSV.Classical.WholeSpaceGaussianLocalizedWeakSolution
+import LSV.Classical.OriginalLocalizedWeakSolutions
+import LSV.Classical.WholeSpaceGaussianLocalizedGenerator
+import LSV.KilledKernelDefectComparison
+import LSV.LocalKilledKernelDefectComparison
+import LSV.PlanarPathExit
+import LSV.PlanarKilledOccupation
+import LSV.PlanarStoppedDynkin
+import LSV.PlanarKilledDynkin
+import LSV.Classical.WholeSpaceGaussianKilledDynkin
+import LSV.Classical.OriginalLocalizedKilledApproximations
+import LSV.PlanarGaussianKilledLaw
+import LSV.PlanarGaussianKilledLawPortmanteau
+import LSV.PlanarPathExitGrid
+import LSV.PlanarGaussianKilledLawLimit
+import LSV.PlanarGaussianKilledLawMovingTime
+import LSV.Classical.WholeSpaceGaussianKilledComparison
+import LSV.Classical.WholeSpaceGaussianOccupation
+import LSV.PlanarKilledOccupationDomination
+import LSV.PlanarKilledMarginalExhaustion
+import LSV.Classical.WholeSpaceGaussianKilledExhaustion
+import LSV.Classical.WholeSpaceGaussianApproximationFamily
+import LSV.SpatialGaussianStrongContinuity
+import LSV.Classical.WholeSpaceGaussianStrongContinuity
+import LSV.SpatialGaussianKernelJets
+import LSV.SpatialWeightedConvolutionL1
+import LSV.SpatialGaussianLawJets
+import LSV.Classical.WholeSpaceGaussianFluxJets
+import LSV.SpatialGaussianJetPairing
+import LSV.Classical.WholeSpaceGaussianStrongPairing
+import LSV.SpatialL1TimePrimitive
+import LSV.Classical.WholeSpaceGaussianStrongTimeEquation
+import LSV.PlanarEulerExteriorInflow
+import LSV.Classical.WholeSpaceGaussianEulerExteriorInflow
+import LSV.EulerFrozenOperatorError
+import LSV.PlanarGaussianKernelDensity
+import LSV.PlanarEulerKernelDensity
+import LSV.Classical.WholeSpaceGaussianEulerKernelDensity
+import LSV.SpatialGaussianJetEnlargement
+import LSV.L1VaryingDomination
+import LSV.SpatialGaussianJetStrongContinuity
+import LSV.Classical.WholeSpaceGaussianW21Continuity
+import LSV.FiniteWeightedL1Bound
+import LSV.Classical.WholeSpaceGaussianWeightedFreeze
+import LSV.KernelMixtureDensity
+import LSV.AdjointPositiveDefectLocalization
+import LSV.PlanarEulerAdjointDensity
+import LSV.PlanarEulerAdjointDefect
+import LSV.SpatialAdjointBufferCutoff
+import LSV.Classical.WholeSpaceGaussianAdjointDefects
+import LSV.SpatialGaussianLawC2
+import LSV.SpatialGaussianLawC3
+import LSV.SpatialGaussianQuotientC2Bounds
+import LSV.Classical.WholeSpaceGaussianLocalC2Budgets
+import LSV.Classical.WholeSpaceGaussianSpatialC3
+import LSV.SpatialAdjointJetExpansion
+import LSV.Classical.WholeSpaceGaussianKilledSubsequence
+import LSV.SpatialC2JetLinearity
+import LSV.Classical.WholeSpaceGaussianAdjointSource
+import LSV.SpatialQuotientJets
+import LSV.Classical.WholeSpaceGaussianAdjointCoefficients

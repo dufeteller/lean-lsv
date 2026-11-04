@@ -1,0 +1,8 @@
+'brouwer_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fixed_point_unit_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.finite_outward_sphere_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PeriodicLSVCoefficients.finite_periodic_step_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PeriodicLSVCoefficients.finite_fourier_periodic_step_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.PeriodicLSVCoefficients.finite_fourier_weak_step_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

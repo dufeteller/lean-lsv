@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization, please cite this repository using the
+  metadata below. The project is a work in progress; the complete global
+  LSV existence theorem has not yet been formalized.
+title: Lean formalization of local stochastic volatility models
+type: software
+authors:
+  - family-names: Dufetelle
+    given-names: Romain
+version: 0.1.0
+license: CC-BY-4.0
+url: https://github.com/dufeteller/lean-lsv
+repository-code: https://github.com/dufeteller/lean-lsv
+abstract: >-
+  A work-in-progress Lean 4 formalization of weak existence and exact
+  calibration for local stochastic volatility models. The real-valued
+  factor G0 branch has a global Fokker-Planck construction; the global
+  stochastic reconstruction and the unified theorem applications remain
+  incomplete. The referenced Zenodo DOI identifies the companion book,
+  not this software. Original project material is CC BY 4.0; identified
+  third-party components retain their own licences, including MIT for
+  the vendored fixed-point proofs.
+keywords:
+  - Lean 4
+  - formal verification
+  - local stochastic volatility
+  - stochastic analysis
+  - Fokker-Planck equations
+  - mathematical finance
+references:
+  - type: book
+    title: "Local Stochastic Volatility Models: Theory, Calibration and Numerical Methods"
+    authors:
+      - family-names: Dufetelle
+        given-names: Romain
+    doi: 10.5281/zenodo.23647895
