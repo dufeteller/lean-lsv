@@ -1,106 +1,104 @@
 # Lean formalization of local stochastic volatility models
 
-A work-in-progress Lean 4 formalization of weak existence and exact calibration
-for local stochastic volatility (LSV) models, with reusable results in stochastic
-analysis, measure theory and nonlinear Fokker–Planck equations.
+Lean 4 proofs of weak existence and exact calibration for local stochastic
+volatility models, together with reusable results in stochastic analysis,
+weak differentiation, entropy estimates and nonlinear Fokker–Planck equations.
 
-**The complete global LSV existence theorem has not yet been formalized.**
-The repository distinguishes proved intermediate results from construction and
-assembly steps that remain open.
+**Current milestone: the real-valued factor G0 branch is assembled from the
+original coefficient assumptions to the calibrated weak SDE.** Other branches
+of the companion book are not yet formalized end to end.
 
-## Current scope
+## Main theorem
 
-Points **1–13 of the reference programme are completed for the real-valued
-factor branch G0**, under its stated coefficient and initial-law assumptions.
-They include:
+[`original_calibrated_weak_existence_point`](LSV/Classical/OriginalCalibratedWeakExistence.lean)
+constructs a continuous weak solution from the original coefficient data,
+their required weak spatial derivatives and a deterministic initial state.
+The normalized variance can depend on time, price and factor.
+The conclusions include:
 
-- Scalar diffusion construction, strong existence, pathwise uniqueness,
-  stability, positive densities and Gaussian kernel bounds.
-- Concrete coefficient and initial-law approximations, finite Fourier systems,
-  periodic weak solutions and conditional entropy.
-- Uniform moments, entropy, dissipation and Sobolev estimates.
-- Whole-space compactness, identification of the nonlinear fluxes, and a global
-  Fokker–Planck solution with its initial trace and calibrated marginals.
+- the original conditional-expectation quotient in the SDE;
+- calibration to the scalar target diffusion at every time;
+- occupation densities and positive-time Sobolev regularity for their roots;
+- two Brownian drivers with the prescribed correlation;
+- the true martingale property of the exponential price.
 
-Regularized, localized SDEs are also constructed on continuous-path spaces,
-with their Brownian drivers, generator martingales and stopped Dynkin
-identities. These are intermediate models; they do not yet establish the
-original global coupled LSV SDE.
+The theorem does not assume a solution, a convergent approximation, a path law,
+or Brownian drivers as input. The general initial-law variant retains its
+explicit integrability budgets. See the [current scope](STATUS.md) and the
+[statement-level G0 audit](FINAL_G0_AUDIT.md) for the exact boundaries.
 
-**Points 14 and 15 remain open.** The immediate obstacle is proving that the
-sum of the actual interior adjoint Euler residuals converges to zero in L1.
-Subsequent work must remove localization and regularization, assemble the
-original stochastic model, and instantiate the unified theorem for Heston,
-E2 and singular-variance branches without strengthening their assumptions.
+This milestone does **not** assert uniqueness or strong existence for the
+coupled LSV system. Heston/positive factors, E2, singular variance, finite growth
+budgets, denominator regularization and numerical error results are not all
+formalized end to end. Scalar strong existence and uniqueness concern the
+scalar target equation.
 
-See [the current status](STATUS.md) and
-[the detailed reference programme](WHOLE_SPACE_COMPLETION_STATUS.md).
-The latter includes historical checkpoints in French.
+## Reusable results
 
-## Selected entry points
+The [catalogue](FORMALIZED_RESULTS_CATALOG.md) describes **55 families** beyond
+the main LSV existence theorem, with hypotheses, limitations and source links.
+Its **71 representative statements** have individual kernel axiom checks.
+They include Lévy's Brownian characterization, Itô isometry, martingale
+estimates and localization, path-space tightness, scalar diffusion theory,
+weak Sobolev calculus, BV entropy comparison, weighted products and conditional
+flux convergence.
 
-- `scalarEuler_exists_positive_gaussian_density`
-- `original_periodic_calibrated_law_with_entropy`
-- `original_whole_space_regular_fokker_planck`
-- `original_localized_sde_approximations`
-- `original_localized_killed_approximations`
+The [declaration index](FORMALIZED_DECLARATIONS.csv) contains 6,098 textual
+`theorem`/`lemma` entries from the inventory snapshot. It includes technical
+and private declarations; this is not a count of independent or novel results.
 
-The Lean statements specify the exact hypotheses and conclusions. Scalar
-uniqueness and strong existence are not claims about the original coupled
-LSV model. A generic result with an intermediate premise is not a completed
-application until that premise has been proved for the actual construction.
+## Build and verify
 
-## Build and verification
-
-Install Lean's `elan` toolchain manager, then run from the repository root:
+Install Git, Python 3 and Lean's `elan` toolchain manager. From a fresh clone:
 
 ```sh
 ./scripts/bootstrap.sh
 lake exe cache get
-lake build LSV
-lake env lean Inspect.lean
-lake env lean Verify.lean
+./scripts/verify.sh
 ```
 
-The Lean version is pinned in `lean-toolchain`. Mathlib is a local path
-dependency at `mathlib`; the bootstrap script prepares the revision recorded
-in `MATHLIB_REV`. Other dependencies are recorded in `lake-manifest.json`.
-The initial setup requires network access and sufficient disk space for the
-Lean toolchain and dependency cache.
+Lean is pinned by `lean-toolchain`; the exact Mathlib commit is in
+`MATHLIB_REV`. Bootstrap prepares the local `mathlib/` path dependency.
+The first setup requires network access, a dependency cache and sufficient
+disk space. Build products, toolchains and dependency checkouts are not included.
 
-`Inspect.lean` checks registered declarations and interfaces. `Verify.lean`
-reports their axiom dependencies. Recorded audits use only the standard Lean
-axioms `propext`, `Classical.choice` and `Quot.sound`, with no admitted proofs
-or additional mathematical axioms. Audit reports describe the snapshots and
-statements they checked.
+For a build without the extended signature checks:
 
-Compilation checks the formal statements. It does not by itself establish
-that every intended theorem has been formalized or that every intermediate
-premise has been discharged.
+```sh
+lake build LSV LSV.OriginalCalibratedWeakExistenceAudit LSV.FormalizedResultsInventoryAudit
+```
 
-## Repository layout
+Verification compiles the project, checks registered signatures and reports
+kernel axiom dependencies. The checked statements use only the standard Lean
+axioms `propext`, `Classical.choice` and `Quot.sound`. Scope and hypotheses
+still matter: compilation alone does not identify a formal statement with every
+claim in the companion book.
 
-- `LSV/`: formal definitions and proofs.
-- `LSV/Classical/`: constructions connected to the original coefficient data.
-- `FixedPointTheorems/`: vendored fixed-point proofs.
-- `Inspect.lean` and `Verify.lean`: signature and axiom checks.
-- `*_STATUS.md` and `*_AUDIT.json`: scope, checkpoints and audit reports.
+## Navigation
 
-## Citation and attribution
+| Location | Contents |
+| --- | --- |
+| [LSV/](LSV/) | Definitions and proofs; module paths are kept stable. |
+| [LSV/Classical/](LSV/Classical/) | Constructions from the original coefficient data. |
+| [docs/](docs/README.md) | Reading routes and documentation index. |
+| [STATUS.md](STATUS.md) | Current verified scope and remaining branches. |
+| [FORMALIZED_RESULTS_CATALOG.md](FORMALIZED_RESULTS_CATALOG.md) | Reusable results and precise limitations, in French. |
+| [verification/](verification/README.md) | Current verification records and archived checkpoints. |
+| [docs/history/](docs/history/README.md) | Historical working notes and audit reports. |
+| [scripts/](scripts/) | Reproducible dependency setup and verification. |
 
-Author: **Romain Dufetelle**. Citation metadata is provided in
-[CITATION.cff](CITATION.cff).
-The companion book is available at
-[Zenodo, DOI 10.5281/zenodo.23647895](https://doi.org/10.5281/zenodo.23647895).
-That DOI identifies the book, not this code repository.
+## Citation and licence
 
-Original project material is licensed under **CC BY 4.0**; see [LICENSE](LICENSE).
-Attribution to Romain Dufetelle is required under that licence.
-Third-party material retains its own licence and attribution. In particular,
-the vendored fixed-point proofs by **harfe** retain their MIT licence; see
-[their provenance](third_party/fixed-point-theorems/PROVENANCE.md) and
-[preserved licence](third_party/fixed-point-theorems/LICENSE).
-External dependencies retain their respective licences.
+Author: **Romain Dufetelle**. Use [CITATION.cff](CITATION.cff) to cite this
+repository. The [companion book](https://doi.org/10.5281/zenodo.23647895) and
+[research manuscript](https://doi.org/10.5281/zenodo.23594980) have separate
+Zenodo identifiers; neither DOI identifies a software release of this repository.
+
+Original project material is licensed under **CC BY 4.0**, with attribution
+to Romain Dufetelle. See [LICENSE](LICENSE) and [LICENSE-NOTICE.md](LICENSE-NOTICE.md).
+Third-party components retain their own licences. In particular, the fixed-point
+proofs by **harfe** retain their MIT licence and
+[provenance](third_party/fixed-point-theorems/PROVENANCE.md).
 
 Reports of incorrect hypotheses, missing dependencies, circular arguments or
 mismatches with the mathematical statements are welcome.

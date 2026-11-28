@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "date": "2026-11-28",
+  "version": "0.2.0",
+  "scope": "Full LSV build, registered signature and axiom checks, G0 terminal and selected reusable results.",
+  "limitations": "This checkpoint does not certify all branches of the companion book or mathematical novelty.",
+  "commands": [
+    "lake build LSV LSV.OriginalCalibratedWeakExistenceAudit LSV.FormalizedResultsInventoryAudit",
+    "lake env lean Inspect.lean",
+    "lake env lean Verify.lean",
+    "lake env lean VendorAudit.lean"
+  ],
+  "axiom_report_counts": {
+    "Verify.lean": {
+      "requested": 6649,
+      "reported": 6649,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "VendorAudit.lean": {
+      "requested": 6,
+      "reported": 6,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LSV/OriginalCalibratedWeakExistenceAudit.lean": {
+      "requested": 10,
+      "reported": 10,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LSV/FormalizedResultsInventoryAudit.lean": {
+      "requested": 71,
+      "reported": 71,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": [],
+  "source_modules": 1620,
+  "published_lean_files": 1630,
+  "lean_source_lines": 178905,
+  "source_copy_matches_verified_working_tree": true,
+  "mathlib_revision": "5ed2965256430c3649e86755f9576b54eca72435",
+  "issues": []
+}

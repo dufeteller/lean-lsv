@@ -1,0 +1,623 @@
+[
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Produits pondérés non bornés",
+    "file": "LSV/WeightedProducts.lean",
+    "names": [
+      "weighted_products_L1"
+    ],
+    "result": "Si p_n converge fortement dans L1 et presque partout, h_n converge presque partout et un moment d'ordre s>1 de h_n sous p_n est uniformément borné, alors h_n p_n converge dans L1 vers h p.",
+    "limits": "Le moment pondéré s>1 est une hypothèse réelle ; la convergence L1 de p_n seule ne suffit pas.",
+    "scope": "général"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Convergence des entropies par Vitali",
+    "file": "LSV/EntropyVitali.lean",
+    "names": [
+      "entropy_vitali_Lp",
+      "growth_uniformIntegrable"
+    ],
+    "result": "Sur une mesure finie, une borne L^m uniforme, m>1, et la convergence presque partout donnent la convergence L1 de p_n log p_n. Un critère de croissance sous-linéaire par rapport à une fonction W fournit l'intégrabilité uniforme.",
+    "limits": "Le résultat est une spécialisation démontrée de mécanismes classiques de Vitali ; ce n'est pas une nouvelle version universelle de Vitali.",
+    "scope": "général"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Entropies sur un espace de mesure infinie",
+    "file": "LSV/GlobalEntropyConvergence.lean",
+    "names": [
+      "global_entropy_L1"
+    ],
+    "result": "Une fonction de confinement W, l'intégrabilité de exp(-W-1), une borne L^m et un moment uniforme de W^2 sous p_n contrôlent les queues des entropies et donnent leur convergence globale L1.",
+    "limits": "Les moments de confinement affichés sont indispensables à cet énoncé ; la seule tension ne prouve pas la convergence de l'entropie.",
+    "scope": "général"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Convergence forte de toutes les racines",
+    "file": "LSV/DensityRootStrongConvergence.lean",
+    "names": [
+      "density_root_strong_convergence",
+      "same_density_all_root_limits"
+    ],
+    "result": "Pour des densités non négatives, p_n vers p dans L1 entraîne p_n^(1/r) vers p^(1/r) dans L^r pour tout r>=1. La même limite et la même suite servent pour tous les exposants.",
+    "limits": "Ne donne aucune convergence de gradients sans budget supplémentaire.",
+    "scope": "général"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Règle de chaîne faible pour les racines",
+    "file": "LSV/ClosedWeakRootChain.lean",
+    "names": [
+      "weak_density_root_chain_closed",
+      "weighted_dissipation_root_chain"
+    ],
+    "result": "La dérivée faible de p^(1/r) est identifiée à r^(-1)p^(1/r-1) Dp, avec traitement du zéro. Une dissipation pondérée et un moment inverse donnent son intégrabilité L^r.",
+    "limits": "Version codée sur R², dans une direction fixée, pour 1<r<2 et avec les intégrabilités explicites du théorème.",
+    "scope": "général en dimension deux"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Annulation du gradient sur le zéro d'une densité",
+    "file": "LSV/WeakDensityZeroSet.lean",
+    "names": [
+      "weak_nonnegative_derivative_zero_set"
+    ],
+    "result": "La dérivée faible Dp d'une fonction non négative s'annule presque partout sur {p=0}. Cette propriété est déduite, et non supposée dans la règle de chaîne finale.",
+    "limits": "Énoncé directionnel sur R², pour p et Dp intégrables.",
+    "scope": "général en dimension deux"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Produit et quotient en dérivées faibles",
+    "file": "LSV/WeakProductRule.lean",
+    "names": [
+      "weak_product_integrable"
+    ],
+    "result": "La dérivée faible de ub est U b + u B lorsque les fonctions, dérivées et produits croisés nécessaires sont intégrables.",
+    "limits": "La règle n'est pas affirmée pour des produits arbitraires de fonctions W^{1,1}. Le quotient positif est traité séparément dans WeakInverseQuotient.lean.",
+    "scope": "général en dimension deux"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Inverse régularisé et quotient faible",
+    "file": "LSV/WeakInverseQuotient.lean",
+    "names": [
+      "weak_shifted_inverse",
+      "weak_quotient_positive_background"
+    ],
+    "result": "Règle de chaîne pour un inverse régularisé, puis dérivée faible de u/(p+c) pour c>0, avec les vrais termes U/(p+c)-u Dp/(p+c)^2.",
+    "limits": "Le passage à un dénominateur seulement localement positif utilise les modules de localisation ; ce théorème garde c>0.",
+    "scope": "général en dimension deux"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Différentiation faible d'une marginale",
+    "file": "LSV/WeakMarginalDerivative.lean",
+    "names": [
+      "weak_marginal_derivative"
+    ],
+    "result": "La dérivée en x de l'intégrale en y est l'intégrale en y de la dérivée faible, sous les budgets L1 requis.",
+    "limits": "Version à deux coordonnées ; ne suppose pas une différentiation classique point par point.",
+    "scope": "général en dimension deux"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Convolution et dérivée faible",
+    "file": "LSV/WeakMollification.lean",
+    "names": [
+      "weak_derivative_mollify"
+    ],
+    "result": "Le lissage d'une fonction à dérivée faible possède la dérivée classique attendue, égale au lissage de cette dérivée.",
+    "limits": "Mollificateur concret et espace R² ; une présentation abstraite pour Mathlib demanderait d'extraire cette infrastructure.",
+    "scope": "général en dimension deux"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Identification variationnelle d'une dissipation",
+    "file": "LSV/WeakDissipation.lean",
+    "names": [
+      "weak_dissipation_identification",
+      "quadratic_bound_representation"
+    ],
+    "result": "Dans un Hilbert réel, une forme linéaire dont le supremum quadratique 2l(u)-||u||² est fini admet un représentant de norme minimale ; sa norme au carré est exactement ce supremum.",
+    "limits": "Il s'agit d'une conséquence formalisée de représentation hilbertienne, utile à la semi-continuité et à l'identification des gradients.",
+    "scope": "général"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Représentation de formes linéaires sur Lp",
+    "file": "LSV/LpFunctionalGlobalRepresentation.lean",
+    "names": [
+      "lpFunctional_exists_power_density_on_cover"
+    ],
+    "result": "Sur un espace muni d'une exhaustion croissante de mesure finie, une forme linéaire continue sur L^s est représentée par une densité dans L^r, pour r et s conjugués, avec la borne de norme attendue.",
+    "limits": "L'égalité de représentation codée est formulée pour les tests mesurables bornés supportés dans un membre de l'exhaustion. Il ne faut pas la présenter comme un isomorphisme de dualité abstrait déjà empaqueté pour tous les espaces Lp.",
+    "scope": "général"
+  },
+  {
+    "group": "Analyse et calcul faible",
+    "title": "Reste de Taylor fort en norme L1",
+    "file": "LSV/PlanarAdjointTaylorL1.lean",
+    "names": [
+      "planarTaylorTranslationRemainder_L1"
+    ],
+    "result": "Le reste après translation et développement spatial à l'ordre deux est intégrable et sa norme L1 est majorée par ||v||³/2 fois la norme L1 de la troisième dérivée de Fréchet.",
+    "limits": "Fonction C3 sur R² avec troisième dérivée intégrable ; la constante codée est non optimale. L'application aux profils gaussiens utilise des majorants supplémentaires.",
+    "scope": "général en dimension deux"
+  },
+  {
+    "group": "Temps, BV et compacité",
+    "title": "Représentant BV d'une inégalité distributionnelle",
+    "file": "LSV/GlobalDistributionBV.lean",
+    "names": [
+      "distribution_entropy_global_BV"
+    ],
+    "result": "À partir de E'<=D au sens distributionnel et des intégrabilités locales, construction d'un représentant localement BV, continu à droite, avec H(t)-H(s)<=integrale_s^t D pour tous s<=t intérieurs.",
+    "limits": "Le représentant est localement BV sur l'intervalle ouvert ; aucune variation totale finie jusqu'à un bord singulier n'est affirmée.",
+    "scope": "général"
+  },
+  {
+    "group": "Temps, BV et compacité",
+    "title": "Entrée en entropie pour les fonctions BV",
+    "file": "LSV/BVEntropyEnergyEntry.lean",
+    "names": [
+      "entropy_entry_from_energy_BV"
+    ],
+    "result": "Une inégalité intégrée H(t)-H(s)+c integrale A<=integrale f et une coercivité exp(2H)<=QA donnent une borne logarithmique à temps positif, indépendante de l'entropie initiale.",
+    "limits": "Les sauts descendants et la partie singulière admissible sont traités ; la coercivité et le budget de forçage restent des hypothèses.",
+    "scope": "général"
+  },
+  {
+    "group": "Temps, BV et compacité",
+    "title": "Traces BV aux extrémités",
+    "file": "LSV/BVEntropyEndpointTraces.lean",
+    "names": [
+      "entropy_terminal_finite_trace",
+      "corrected_entropy_extended_traces"
+    ],
+    "result": "Construction de traces pour les entropies corrigées par leur primitive de forçage, et identification d'une trace terminale finie sous les bornes affichées.",
+    "limits": "Une trace initiale infinie n'est pas exclue artificiellement. Ce n'est pas un théorème global BV sans budget au bord.",
+    "scope": "général"
+  },
+  {
+    "group": "Temps, BV et compacité",
+    "title": "Compacité forte des approximations de Fourier",
+    "file": "LSV/ActualDensityStrongCompactness.lean",
+    "names": [
+      "density_strong_subsequence",
+      "exists_actual_density_strong_subsequence"
+    ],
+    "result": "Construction d'une sous-suite convergente en L1 à partir du contrôle spatial, des moments de Fourier en temps et des approximations de rang fini.",
+    "limits": "Résultat concret pour la famille périodique construite ; ce n'est pas l'énoncé complet du théorème abstrait de Simon.",
+    "scope": "spécifique à la construction périodique"
+  },
+  {
+    "group": "Temps, BV et compacité",
+    "title": "Courbe de probabilités à partir des moments",
+    "file": "LSV/ConstructedTorusProbabilityCurve.lean",
+    "names": [
+      "torusMoment_riesz_probability",
+      "torusLaw_continuous"
+    ],
+    "result": "Représentation des fonctionnelles positives de moments par des probabilités sur le tore et continuité étroite de la courbe obtenue.",
+    "limits": "Les propriétés des moments sont déduites pour la construction choisie ; l'outil utilise Riesz et les objets de tore existants.",
+    "scope": "réutilisable après extraction des interfaces"
+  },
+  {
+    "group": "Temps, BV et compacité",
+    "title": "Entrée uniforme pour une inégalité de Riccati",
+    "file": "LSV/RiccatiUniformEntry.lean",
+    "names": [
+      "riccati_uniform_entry"
+    ],
+    "result": "Une sous-solution non négative de I'<=-c I²+C(1+I) satisfait une borne de type C'(1+1/t), indépendante de sa valeur initiale. Le résultat sert aux moments du score.",
+    "limits": "Énoncé différentiable à l'intérieur de l'intervalle ; la version BV pour l'entropie constitue une autre famille du catalogue.",
+    "scope": "général"
+  },
+  {
+    "group": "Conditionnement et flux",
+    "title": "Transport de l'espérance conditionnelle par la loi",
+    "file": "LSV/ConditionalExpectationLawTransport.lean",
+    "names": [
+      "conditionalExpectation_of_pair_law"
+    ],
+    "result": "Une formule de conditionnement établie sous une loi jointe se transporte à toute paire aléatoire ayant exactement cette loi.",
+    "limits": "Égalité des lois, mesurabilité et intégrabilité sont requises ; aucune densité du nouvel espace probabilisé n'est nécessaire.",
+    "scope": "général"
+  },
+  {
+    "group": "Conditionnement et flux",
+    "title": "Moments positifs et inverses d'un rapport normalisé",
+    "file": "LSV/ProbabilityCalibratedRatioMoments.lean",
+    "names": [
+      "probability_calibrated_ratio_moments"
+    ],
+    "result": "Les moments de v/E[v] et de son inverse sont bornés par le produit des moments positifs et inverses de v. Les versions conditionnelles intègrent ensuite ces estimations fibre par fibre.",
+    "limits": "Les moments des poids sont supposés à l'ordre indiqué ; le résultat ne fournit pas leur existence sans budget.",
+    "scope": "général"
+  },
+  {
+    "group": "Conditionnement et flux",
+    "title": "Invariance par multiplicateur de la variable conditionnante",
+    "file": "LSV/ConditionalVarianceMultiplier.lean",
+    "names": [
+      "conditional_variance_bounded_price_multiplier"
+    ],
+    "result": "Pour h positif, borné et mesurable en X, E[h(X)V|X]=h(X)E[V|X], et le rapport calibré est inchangé.",
+    "limits": "Aucune dérivée ni borne inférieure uniforme de h ; le théorème codé utilise son bornage supérieur pour l'intégrabilité.",
+    "scope": "général"
+  },
+  {
+    "group": "Conditionnement et flux",
+    "title": "Convergence forte du flux calibré",
+    "file": "LSV/CalibratedFluxConvergence.lean",
+    "names": [
+      "flux_L1_tendsto"
+    ],
+    "result": "La convergence L1 des densités et des densités pondérées, avec les bonnes marginales et leur positivité, donne la convergence L1 du quotient calibré. La masse du flux ferme le passage de type Scheffé.",
+    "limits": "Ni borne inférieure uniforme des dénominateurs ni convergence uniforme des rapports ne sont requises. La positivité de la marginale limite est une hypothèse explicite.",
+    "scope": "général sur un produit d'espaces mesurés"
+  },
+  {
+    "group": "Conditionnement et flux",
+    "title": "Convergence du flux mixte avec coefficient non borné",
+    "file": "LSV/UnboundedMixedFluxConvergence.lean",
+    "names": [
+      "unbounded_mixed_flux_L1_tendsto"
+    ],
+    "result": "Convergence L1 des produits de racines utilisés dans les covariances mixtes, y compris avec multiplicateur non borné contrôlé par des moments.",
+    "limits": "Les hypothèses d'intégrabilité uniforme et de convergence affichées restent nécessaires ; ce n'est pas une convergence pour toute suite de coefficients.",
+    "scope": "général"
+  },
+  {
+    "group": "Conditionnement et flux",
+    "title": "Complétion borélienne du moment conditionnel",
+    "file": "LSV/BorelCompletedCalibration.lean",
+    "names": [
+      "completedConditionalMoment_measurable",
+      "completedConditionalMoment_calibration"
+    ],
+    "result": "Le quotient des moments fibre par fibre est complété par une valeur positive sur les fibres exceptionnelles ; il est mesurable et conserve l'identité de calibration presque partout.",
+    "limits": "Mesurabilité, positivité et intégrabilité des densités et poids apparaissent explicitement. Cette complétion ne fournit pas une borne uniforme du dénominateur.",
+    "scope": "général sur un produit d'espaces mesurés"
+  },
+  {
+    "group": "Diffusions scalaires et EDP",
+    "title": "Existence forte de la diffusion scalaire cible",
+    "file": "LSV/ScalarStrongExistence.lean",
+    "names": [
+      "scalarSDE_exists_strong_solution"
+    ],
+    "result": "Construction d'une application mesurable de la donnée initiale et d'un Brownien donnant la solution de dZ=-a(t,Z)dt/2+sqrt(a(t,Z))dW sur une base probabilisée donnée.",
+    "limits": "Concerne la diffusion scalaire sous les hypothèses spatiales sur a ; ne prouve pas l'existence forte du système LSV couplé. La filtration est relativement complétée.",
+    "scope": "scalaire, avec a borné et uniformément positif"
+  },
+  {
+    "group": "Diffusions scalaires et EDP",
+    "title": "Unicité trajectorielle de la diffusion scalaire",
+    "file": "LSV/ScalarWeakExistenceUniqueness.lean",
+    "names": [
+      "scalarSDE_pathwise_unique_of_brownian"
+    ],
+    "result": "Deux solutions scalaires construites avec le même Brownien et la même valeur initiale sont indistinguables, sous les hypothèses de régularité du coefficient.",
+    "limits": "Aucune conclusion d'unicité du quotient conditionnel du modèle non linéaire.",
+    "scope": "scalaire"
+  },
+  {
+    "group": "Diffusions scalaires et EDP",
+    "title": "Stabilité et convergence forte des approximations scalaires",
+    "file": "LSV/ScalarApproximationStability.lean",
+    "names": [
+      "scalarApproximation_strong_L2_convergence"
+    ],
+    "result": "Convergence dans L² de la norme uniforme des différences de solutions lorsque l'erreur initiale et l'erreur des coefficients le long de la solution cible tendent vers zéro.",
+    "limits": "Les moments demandés portent sur la différence initiale ; ce n'est pas un théorème d'erreur pour un algorithme de calibration LSV.",
+    "scope": "scalaire"
+  },
+  {
+    "group": "Diffusions scalaires et EDP",
+    "title": "Unicité de Fokker–Planck pour des probabilités",
+    "file": "LSV/ScalarFokkerPlanckUniqueness.lean",
+    "names": [
+      "scalar_fokkerPlanck_probability_curve_unique"
+    ],
+    "result": "Deux courbes continues de probabilités satisfaisant la même équation scalaire de variance a et la même donnée initiale coïncident. Les densités et identités d'énergie nécessaires sont obtenues dans la preuve.",
+    "limits": "Coefficient a borélien, borné et uniformément positif ; opérateur précisément a(f''-f')/2. Ce n'est pas une unicité générale pour toute EDP non linéaire.",
+    "scope": "scalaire"
+  },
+  {
+    "group": "Diffusions scalaires et EDP",
+    "title": "Moments uniformes du score scalaire",
+    "file": "LSV/ScalarScoreAllMoments.lean",
+    "names": [
+      "score_all_moments_uniform"
+    ],
+    "result": "Pour tout p>0, integrale q |d_x log q|^p <= C_p(1+t^(-p/2)), avec constante indépendante de la période et de la densité initiale.",
+    "limits": "Courbe scalaire périodique lisse et positive, a minoré et dérivées a_x,a_xx bornées ; l'énoncé fournit les paramètres explicites de l'interpolation.",
+    "scope": "scalaire périodique"
+  },
+  {
+    "group": "Diffusions scalaires et EDP",
+    "title": "Densité scalaire positive et représentation gaussienne",
+    "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
+    "names": [
+      "scalarEuler_exists_positive_gaussian_density"
+    ],
+    "result": "La limite scalaire d'Euler est reliée à une densité positive, une représentation par paramétrix et des noyaux gaussiens positifs, avec une véritable solution d'Itô.",
+    "limits": "Les hypothèses de régularité spatiale et d'ellipticité sont celles de l'entrée ; ce n'est pas l'intégralité du théorème d'Aronson pour des matrices mesurables en dimension quelconque.",
+    "scope": "scalaire"
+  },
+  {
+    "group": "Diffusions scalaires et EDP",
+    "title": "Moments gaussiens uniformes du facteur approché",
+    "file": "LSV/Classical/OriginalUniformGaussian.lean",
+    "names": [
+      "classical_actual_uniform_gaussian"
+    ],
+    "result": "Budget exponentiel quadratique uniforme pour les lois effectivement construites, issu de la dérive unilatérale, de la diffusion bornée et du moment gaussien initial du facteur.",
+    "limits": "Aucune dérivée de b ni moment initial du prix ; la classe de coefficients et l'approximation sont concrètes.",
+    "scope": "spécifique à la branche G0"
+  },
+  {
+    "group": "Diffusions scalaires et EDP",
+    "title": "Moyennes temporelles et enveloppes gaussiennes C3",
+    "file": "LSV/Classical/WholeSpaceGaussianEulerProfileEnvelope.lean",
+    "names": [
+      "normalizedEulerGaussianSource_uniform_derivative_envelope"
+    ],
+    "result": "Les dérivées spatiales d'ordre <=3 du véritable profil d'Euler normalisé ont un majorant polynomial-gaussien intégrable uniforme en temps et longueur de cellule.",
+    "limits": "Constantes dépendant de la régularisation et de la localisation fixées ; aucune régularité temporelle supplémentaire des coefficients originaux.",
+    "scope": "outillage analytique d'approximation"
+  },
+  {
+    "group": "Diffusions scalaires et EDP",
+    "title": "Unicité pour des inégalités de Volterra singulières",
+    "file": "LSV/ScalarVolterraUniqueness.lean",
+    "names": [
+      "volterra_zero_of_short_interval_mass",
+      "volterra_half_power_zero"
+    ],
+    "result": "Une fonction non négative bornée satisfaisant une inégalité de Volterra homogène s'annule si le noyau a une masse uniformément petite sur les courts intervalles terminaux. Le noyau en (t-s)^(-1/2) est traité explicitement.",
+    "limits": "Les intégrabilités du noyau et de son produit avec la fonction sont des hypothèses ; aucune formule de Duhamel n'est fournie par cette implication.",
+    "scope": "général"
+  },
+  {
+    "group": "Constructions et entropie LSV",
+    "title": "Lissage préservant une dérive unilatérale",
+    "file": "LSV/ConcreteDriftApproximation.lean",
+    "names": [
+      "smoothedFactorDrift_uniform_one_sided",
+      "smoothedFactorDrift_ae_tendsto"
+    ],
+    "result": "Construction de dérives lissées avec croissance et majoration unilatérale communes, et convergence presque partout.",
+    "limits": "La branche ne demande pas de dérivée de la dérive originale ; les hypothèses de croissance G0 restent présentes.",
+    "scope": "réutilisable pour des approximations de diffusions"
+  },
+  {
+    "group": "Constructions et entropie LSV",
+    "title": "Identité et inégalité d'entropie centrée sur le tore",
+    "file": "LSV/TorusEntropy.lean",
+    "names": [
+      "centered_entropy_inequality",
+      "centered_entropy_inequality_price_independent"
+    ],
+    "result": "Contrôle de la dissipation centrée et des sources, avec le terme supplémentaire lié à la dépendance de la variance en prix ; simplification quand cette dépendance disparaît.",
+    "limits": "Cadre périodique lisse positif pour ces énoncés ; le passage faible utilise les modules de convergence dédiés.",
+    "scope": "spécifique à la structure conditionnelle"
+  },
+  {
+    "group": "Constructions et entropie LSV",
+    "title": "Dérivation temporelle de l'entropie conditionnelle",
+    "file": "LSV/TimeEntropy.lean",
+    "names": [
+      "entropy_derivative",
+      "classical_entropy_inequality"
+    ],
+    "result": "Calcul de la dérivée de l'entropie conditionnelle et raccordement au générateur, avec les annulations dues à la marginale.",
+    "limits": "Hypothèses de courbe lisse du module ; ne justifie pas à elle seule la règle de chaîne en temps pour toute solution faible.",
+    "scope": "spécifique à la structure conditionnelle"
+  },
+  {
+    "group": "Constructions et entropie LSV",
+    "title": "Existence d'un pas non linéaire positif à marginale prescrite",
+    "file": "LSV/FinitePeriodicStep.lean",
+    "names": [
+      "finite_periodic_probability_step"
+    ],
+    "result": "Existence d'un zéro du système fini pénalisé et d'une densité exponentielle positive de masse un, portant la marginale prescrite.",
+    "limits": "Entrée scalaire lisse positive satisfaisant son pas scalaire et base finie indépendante ; existence par argument de dimension finie, sans convergence de Newton.",
+    "scope": "construction de Galerkin"
+  },
+  {
+    "group": "Constructions et entropie LSV",
+    "title": "Existence périodique et courbe de lois",
+    "file": "LSV/PeriodicProbabilityCurveExistence.lean",
+    "names": [
+      "exists_periodic_probability_curve"
+    ],
+    "result": "La limite des systèmes finis donne une densité d'occupation, une courbe continue de probabilités sur le tore, la bonne trace initiale et la marginale scalaire.",
+    "limits": "Coefficients périodiques admissibles du profil ; résultat substantiel intermédiaire, distinct du théorème sur l'espace entier.",
+    "scope": "construction LSV périodique"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Inégalité maximale L2 de Doob en temps continu",
+    "file": "LSV/DoobL2Continuous.lean",
+    "names": [
+      "continuous_martingale_square_maximal",
+      "continuous_martingale_maximal_probability"
+    ],
+    "result": "Construction du budget E[sup |M|²] <= 4 E[|M_T|²] et du contrôle en probabilité correspondant, depuis des grilles denses.",
+    "limits": "Le théorème abstrait reçoit explicitement les grilles et leurs propriétés ; sur un horizon compact elles sont instanciées dans les applications.",
+    "scope": "général"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Quatrième moment à partir d'un crochet à vitesse bornée",
+    "file": "LSV/ContinuousMartingaleLipschitzClockFourth.lean",
+    "names": [
+      "continuous_bounded_speed_clock_fourth_bound"
+    ],
+    "result": "Si M²-A est une martingale et A(t)-A(s)<=L²(t-s), le quatrième moment des incréments est <=8 L^4(t-s)².",
+    "limits": "Version réelle sur horizon fini, avec continuité et départ nul presque sûr. La constante n'est pas annoncée optimale.",
+    "scope": "général, interface actuellement indexée par d.T"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Caractérisation brownienne de Lévy",
+    "file": "LSV/LocalizedLevyCharacterization.lean",
+    "names": [
+      "finiteHorizonBrownian_of_continuous_unit_clock"
+    ],
+    "result": "Une martingale continue issue de zéro dont M²-t est une martingale est un Brownien : lois gaussiennes et indépendance par rapport à tout le passé sont démontrées.",
+    "limits": "Version sur [0,T] ; les hypothèses portent ici sur de vraies martingales. La reconstruction localisée fournit les applications aux conducteurs locaux.",
+    "scope": "général, interface actuellement indexée par d.T"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Indépendance gaussienne par fonctions caractéristiques testées",
+    "file": "LSV/GaussianCharacteristicIndependence.lean",
+    "names": [
+      "gaussian_independent_of_tested_characteristic"
+    ],
+    "result": "Une identité de fonctions caractéristiques testée contre toute variable passée bornée implique la loi gaussienne et l'indépendance de la sigma-algèbre passée.",
+    "limits": "Le facteur gaussien de la fonction caractéristique est une prémisse ; la caractérisation de Lévy le démontre dans son application.",
+    "scope": "général"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Isométrie et unicité de l'intégrale d'Itô construite",
+    "file": "LSV/UniformGridItoIsometry.lean",
+    "names": [
+      "IsUniformGridItoIntegral.isometry"
+    ],
+    "result": "L'intégrale obtenue par complétion des sommes élémentaires satisfait l'isométrie L². Les modules UniformGridItoIntegral et LocalizedUnitClockIntegralUniqueness établissent aussi son unicité.",
+    "limits": "Ce sont des intégrales construites dans les interfaces du projet, pas une nouvelle preuve générique pour tout semimartingale.",
+    "scope": "réutilisable après extraction des interfaces"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Reconstruction de deux Browniens et intégrales inverses",
+    "file": "LSV/LocalizedGlobalBrownianReconstruction.lean",
+    "names": [
+      "local_drivers_exists_global_brownian_reconstruction"
+    ],
+    "result": "Deux martingales locales à densités de crochet strictement positives sont normalisées en deux Browniens corrélés ; leurs intégrales inverses retrouvent les conducteurs originaux à tous les temps presque sûrement.",
+    "limits": "Les conducteurs et leurs crochets sont les entrées de ce théorème général. Pas de borne inférieure uniforme ni moment inverse ajouté. L'existence des conducteurs LSV est fournie ailleurs.",
+    "scope": "général, interface actuellement indexée par d.T"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Versions continues et complétion relative de la filtration",
+    "file": "LSV/LocalMartingaleContinuousVersion.lean",
+    "names": [
+      "local_martingale_exists_regular_continuous_version"
+    ],
+    "result": "Construction d'une version adaptée, partout continue et initialement nulle, indistinguable d'une martingale locale presque sûrement continue.",
+    "limits": "Version de départ nul sur horizon fini ; la filtration relativement complétée est construite, et non supposée complète.",
+    "scope": "général, interface actuellement indexée par d.T"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Arrêt optionnel continu avec convergence L1",
+    "file": "LSV/LocalizedOptionalSamplingL1.lean",
+    "names": [
+      "continuous_martingale_stopped_condExp"
+    ],
+    "result": "Identité d'espérance conditionnelle après arrêt d'une martingale continue, obtenue par approximation des arrêts et convergence L1.",
+    "limits": "Cadre exact du module : horizon compact et hypothèses de continuité/intégrabilité indiquées. Ce n'est pas un arrêt optionnel sans conditions.",
+    "scope": "général, interface actuellement indexée par d.T"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Localisateurs communs de deux martingales locales",
+    "file": "LSV/ContinuousMartingalePairBoundedStops.lean",
+    "names": [
+      "continuous_local_martingale_pair_common_bounded_stops"
+    ],
+    "result": "Construction d'une même suite d'arrêts épuisants rendant deux martingales locales continues bornées et vraies martingales.",
+    "limits": "Part du prédicat de martingale locale ; ne suppose pas leurs compensateurs quadratiques pour construire les arrêts.",
+    "scope": "général, interface actuellement indexée par d.T"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Produit d'une martingale et d'une primitive L1",
+    "file": "LSV/MartingalePrimitiveProduct.lean",
+    "names": [
+      "martingalePrimitiveProduct_martingale"
+    ],
+    "result": "Pour A_t=integrale_0^t U_s ds, le processus A_t M_t-integrale_0^t U_s M_s ds est une martingale lorsque M est bornée et U progressif intégrable en temps-loi.",
+    "limits": "Aucun crochet ou intégrale d'Itô de U n'est supposé ; la borne de M correspond à l'étape localisée.",
+    "scope": "général, interface actuellement indexée par d.T"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Extension des tests compacts aux tests lisses localisés",
+    "file": "LSV/PlanarCompactTestLocalization.lean",
+    "names": [
+      "planar_smooth_generator_local_martingale_of_compact_tests"
+    ],
+    "result": "Le problème de martingale pour les tests compacts implique des martingales locales de générateur pour les tests lisses non bornés, via des sorties spatiales explicites.",
+    "limits": "Générateur plan à coefficients boréliens, avec budgets d'occupation des tests compacts. Ne constitue pas à lui seul un principe de superposition.",
+    "scope": "réutilisable pour les problèmes de martingale plans"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Tension des chemins par le quatrième moment",
+    "file": "LSV/ContinuousPathMomentTightness.lean",
+    "names": [
+      "continuousPath_isTight_of_fourth_moment"
+    ],
+    "result": "Une loi initiale commune quelconque et une borne uniforme E|X_t-X_s|^4<=C|t-s|² donnent la tension dans l'espace des chemins continus.",
+    "limits": "Version réelle sur [0,1] ; aucune intégrabilité de la loi initiale n'est demandée.",
+    "scope": "général"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Tension par approximation uniforme en probabilité",
+    "file": "LSV/TightnessUniformApproximation.lean",
+    "names": [
+      "isTight_of_uniform_approximation_in_probability"
+    ],
+    "result": "Une famille uniformément approchable en probabilité par des familles tendues est elle-même tendue dans un espace métrique complet.",
+    "limits": "La complétude de l'espace cible et les quantificateurs uniformes sur la famille font partie de l'énoncé.",
+    "scope": "général"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Martingale locale positive d'espérance constante",
+    "file": "LSV/NonnegativeLocalSupermartingale.lean",
+    "names": [
+      "nonnegative_local_martingale_supermartingale",
+      "nonnegative_local_martingale_of_constant_expectation"
+    ],
+    "result": "Une martingale locale non négative, intégrable aux temps déterministes, est une surmartingale ; si son espérance est constante, c'est une vraie martingale.",
+    "limits": "Les intégrabilités et l'adaptation sont explicites. Aucun critère de Novikov n'est utilisé.",
+    "scope": "général"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Ajout d'une variable initiale et changement de version",
+    "file": "LSV/LocalMartingaleInitialShift.lean",
+    "names": [
+      "local_martingale_add_initial"
+    ],
+    "result": "Ajouter une variable initiale intégrable, mesurable au temps zéro, préserve la propriété de martingale locale, en traitant les localisateurs éventuellement nuls.",
+    "limits": "Le transfert à une version indistinguable adaptée et continue est aussi prouvé dans LocalMartingaleIndistinguishable ; son énoncé actuel suppose le départ nul.",
+    "scope": "général"
+  },
+  {
+    "group": "Probabilités et calcul stochastique",
+    "title": "Loi du chemin brownien et indépendance de l'état initial",
+    "file": "LSV/BrownianInputLaw.lean",
+    "names": [
+      "FiniteHorizonBrownian.indep_initial_path",
+      "FiniteHorizonBrownian.input_identDistrib"
+    ],
+    "result": "La variable initiale mesurable au temps zéro est indépendante du chemin brownien entier. Deux couples état initial/Brownien admissibles ont la même loi jointe lorsque leurs lois initiales coïncident.",
+    "limits": "Le Brownien est relatif à la filtration indiquée et on utilise ses versions à valeurs dans les chemins continus. L'indépendance est une conclusion, sans hypothèse de moment initial.",
+    "scope": "général sur horizon fini"
+  }
+]

@@ -1,4 +1,618 @@
-# État de la preuve complète — 4 novembre 2026
+# État de la preuve complète — 28 novembre 2026
+
+### Programme courant en sept points — clôture de la branche réelle G0
+
+Les sept points du programme stochastique courant sont maintenant raccordés.
+Le terminal est `original_calibrated_weak_existence_point`, dans
+`LSV/Classical/OriginalCalibratedWeakExistence.lean`. Il part des valeurs
+originales, de leurs dérivées spatiales faibles et d'un point initial ; il
+construit la courbe/densité C, les flux H et la solution stochastique S.
+Aucune solution, convergence, martingale ou intégrale stochastique n'est
+fournie en prémisse. La variance conserve sa dépendance en (t,x,y).
+
+- **5 fait.** `OriginalGlobalBracketDrivers.lean` construit les conducteurs
+  à partir de `OriginalCovariancePathLaw`. Les primitives régulières sont
+  adaptées, continues et croissantes pour les diagonales. Les densités restent
+  les vrais coefficients originaux, sans borne inférieure uniforme ni moment
+  inverse ajouté. `OriginalGlobalBrownianReconstruction.lean` construit W,B
+  avec leur vraie corrélation et les intégrales inverses. `OriginalGlobalSDE.lean`
+  vérifie l'adaptation des états, l'intégrabilité des dérives et les deux EDS
+  sur un seul événement de probabilité un pour tous les temps. Le théorème
+  `original_whole_space_sde` déduit cet objet des hypothèses originales.
+- **6 fait.** `OriginalGlobalPriceMartingale.lean` déduit la martingale locale
+  de l'annulation du générateur sur exp(x), via les vrais tests compacts
+  localisés. L'ajout de la valeur initiale est justifié avec les indicatrices
+  des arrêts nuls. L'espérance constante déjà démontrée donne la vraie
+  martingale. `CalibratedSDEConclusions` assemble, pour le même C,H,S, les
+  racines Sobolev, le M borélien strictement positif et son identification
+  comme espérance conditionnelle du processus, la vraie martingale du prix,
+  une diffusion scalaire effectivement construite et la calibration à chaque
+  temps. La version initiale générale demande seulement le premier moment
+  du prix en plus du budget gaussien du facteur ; le terminal ponctuel les
+  déduit tous les deux de la masse de Dirac et n'ajoute aucune prémisse.
+- **7 fait pour ce terminal.** `OriginalCalibratedWeakExistenceAudit.lean`
+  contrôle les dépendances transitives de dix énoncés, y compris les deux
+  terminaux. Seuls `propext`, `Classical.choice`, `Quot.sound` apparaissent.
+  Les signatures et les définitions des Browniens, intégrales locales,
+  régularité, occupation, trace et conditionnement ont été relues. Les
+  hypothèses ont été comparées au profil H1--H5 du chapitre 4 du livre.
+
+Validation finale : `lake build LSV LSV.OriginalCalibratedWeakExistenceAudit`
+réussie (5569 tâches), log `/tmp/lsv-original-calibrated-complete-build.log`.
+Le rapport [FINAL_G0_AUDIT.md](FINAL_G0_AUDIT.md) détaille les obligations.
+
+**État du programme courant : 1 fait ; 2 fait ; 3 fait ; 4 fait ; 5 fait ;
+6 fait ; 7 fait.** Cette clôture concerne le théorème fondamental réel G0
+normalisé. Elle ne signifie pas que toutes les branches du théorème
+unificateur, Heston, E2, les variances singulières, la régularisation du
+dénominateur ou l'ensemble du livre sont intégralement formalisés.
+Les checkpoints ci-dessous sont historiques et leurs anciennes frontières
+ne décrivent plus le terminal courant.
+
+### Mise à jour de l'état effectif du code
+
+Clôture du point 4 — problème de martingale original et compensateurs (28 novembre) :
+
+- **Fait : primitives arrêtées exactes et mesurabilité.**
+  `stoppedIntegrand_primitive_prefix` intègre les vrais coefficients jusqu’à
+  t∧τ. `TimeLawPrimitiveMeasurable.lean` prouve la mesurabilité jointe des
+  primitives et de `driftAddedRawProduct`, sans continuité imposée sur les
+  chemins exceptionnels. `ae_continuous_martingale_stopped_target` transmet
+  la propriété de martingale à la cible borélienne indistinguable du vrai arrêt.
+- **Fait : identification du produit brut sur le même arrêt.**
+  `planar_stopped_driftAddedRawProduct_eq` raccorde les versions coordonnées,
+  les coefficients originaux arrêtés et le produit brut centré. L’égalité
+  utilise une seule égalité presque sûre des versions, simultanée en temps.
+  Aucun processus figé après arrêt ne remplace une primitive jusqu’à l’arrêt.
+- **Fait : trois compensateurs sur les localisations communes.**
+  `planar_covariance_martingale_on_common_stop` déduit les vraies martingales
+  M_i(t∧τ)M_j(t∧τ)−∫_0^{t∧τ}a_ij. Le produit brut provient des tests du
+  générateur, puis le retrait des dérives utilise le lemme précédemment prouvé.
+  Aucun carré/croisement compensé n’est supposé dans ses entrées.
+- **Fait : martingales locales et compensateurs pour la loi globale LSV.**
+  `exists_global_path_law_original_covariance_martingales` construit P et
+  les deux versions continues coordonnées, conserve les martingales originales
+  de tous les tests compacts et obtient les produits compensés sur une même
+  suite d’arrêts bornants et épuisants. Il en déduit le prédicat `Locally`
+  pour les deux coordonnées et tous les couples (i,j). Les budgets des dérives
+  et covariances sont déduits de la même occupation, sans moment du prix initial.
+- **Fait : énoncé depuis les hypothèses analytiques originales.**
+  `OriginalGlobalCovarianceLaw.lean` définit `OriginalCovariancePathLaw` avec
+  la loi initiale, les marginales, l’occupation, le problème de martingale
+  original, les versions des coordonnées et leurs compensateurs effectifs.
+  `original_whole_space_covariance_martingale_problem` construit ce résultat
+  depuis les mêmes coefficients et dérivées faibles que la construction
+  analytique originale. Ni C, ni ses flux, ni loi de trajectoires, martingales
+  ou compensateurs ne sont fournis en entrée. Le champ de dérivées sources
+  reste faible : pas de dérivée temporelle, de b, ni de rho en x.
+
+Validation : compilation complète `lake build LSV` réussie (5560 tâches),
+log `/tmp/lsv-original-covariance-global-build.log`. Les dix énoncés contrôlés
+par `/tmp/LSVOriginalCovarianceGlobalAxioms.lean` ne dépendent que de `propext`,
+`Classical.choice`, `Quot.sound`. Recherche négative de `sorry`, `admit`,
+nouvel axiome, `unsafe` et `native_decide` dans les modules de ce bloc.
+
+**État du programme : 1 fait ; 2 fait ; 3 fait ; 4 fait ; 5 partiel ;
+6 partiel ; 7 partiel.** Le point 4 est clos pour la branche fondamentale
+G0 et ses hypothèses analytiques originales actuellement formalisées.
+Il ne s’agit pas encore d’un théorème final d’EDS.
+
+**Frontière actuelle : point 5.** Construire depuis `OriginalCovariancePathLaw`
+les deux `PositiveLocalBracketDriver` avec leurs densités originales strictement
+positives ; choisir des versions régulières des primitives diagonales et
+croisée et transmettre les martingales locales à ces versions. Raccorder
+l’identité de la covariance mixte à la corrélation originale. Appliquer ensuite
+`local_drivers_exists_global_brownian_reconstruction`, identifier les intégrales
+inverses aux mêmes coordonnées et vérifier l’EDS originale. Les outils de
+reconstruction existent ; cette instanciation globale n’est pas encore fermée.
+Les points 6 (assemblage calibration/régularité/vraie martingale) et 7 (audit
+final de tout l’énoncé et ses dépendances) restent ouverts.
+
+Les checkpoints suivants sont historiques ; leurs anciennes frontières du
+point 4 sont remplacées par sa clôture ci-dessus.
+
+
+Versions coordonnées, arrêts communs et centrage — point 4 (28 novembre, suite) :
+
+- **Fait : centrage sans moment initial du prix.**
+  `PlanarCenteredProductMartingale.lean` remplace les multiplicateurs initiaux
+  par leurs troncatures bornées. L’égalité est exacte avant sortie ; lorsque le
+  point initial est hors de la boule, l’arrêt est zéro. Il obtient ainsi de
+  véritables martingales de produits bruts centrés à chaque sortie spatiale,
+  à partir du seul problème de martingale pour les tests compacts.
+- **Fait : expression du produit brut centré.**
+  `PlanarCenteredProductIdentity.lean` identifie cette compensation avec le
+  produit des incréments des coordonnées moins l’intégrale des termes de
+  dérive centrés et de la covariance. Seule l’intégrabilité L1 pathwise des
+  coefficients est requise pour cette identité déterministe.
+- **Fait : versions continues régulières de martingales locales.**
+  `LocalMartingaleContinuousVersion.lean` construit une version adaptée,
+  continue sur tous les chemins et nulle initialement partout, indistinguable
+  du processus original. La propriété de martingale locale est conservée dans
+  la relative completion ; aucun compensateur n’est fourni en entrée.
+- **Fait : localisation commune bornée sans carré compensateur.**
+  `ContinuousMartingalePairBoundedStops.lean` dérive les localisateurs intégrables
+  du prédicat `Locally`, puis les intersecte avec les deux vrais arrêts de niveau.
+  Les deux martingales arrêtées sont bornées par n+1. Monotonie et épuisement
+  presque sûrs sont des conclusions, sans hypothèse de moment quadratique.
+- **Fait : application à la même loi LSV globale.**
+  `exists_global_path_law_original_coordinate_localizers`, dans
+  `WholeSpaceOriginalCoordinateLocalizers.lean`, produit P, ses martingales de
+  tests compacts, ses produits bruts centrés arrêtés, les deux versions régulières
+  des coordonnées compensées originales et une même suite d’arrêts ζ_n.
+  Ces arrêts sont placés avant les sorties spatiales de rayon n+1, sont
+  croissants presque sûrement et finissent par atteindre T presque sûrement.
+  Les deux versions arrêtées sont de vraies martingales bornées par n+1.
+  Toutes les identités concernent cette même loi P et cette même densité C.
+  Ni martingales coordonnées, ni versions, ni arrêts, ni compensateurs ne sont
+  fournis en prémisses à ce théorème.
+
+Validation : compilation complète `lake build LSV` réussie (5555 tâches),
+log `/tmp/lsv-original-coordinate-localizers-build.log`. Les sept énoncés
+contrôlés par `/tmp/LSVOriginalCoordinateLocalizersAxioms.lean` utilisent
+seulement `propext`, `Classical.choice`, `Quot.sound`. Aucun trou de preuve
+ou nouvel axiome dans les cinq modules de ce bloc.
+
+**Frontière exacte :** les sous-étapes (i) versions continues et arrêts communs
+et (ii) centrage sans moment initial sont désormais fournies concrètement pour
+la loi LSV. Il reste à raccorder le produit brut sur les mêmes arrêts ζ_n à
+`driftAddedRawProduct`, avec les véritables coefficients arrêtés, puis à
+appliquer `driftCorrectedProduct_martingale` et épuiser ces arrêts. Il faut
+notamment conserver l’intégration jusqu’à t∧ζ_n, plutôt que le long d’un chemin
+figé après ζ_n. Les compensateurs quadratiques/croisés de la loi globale ne
+sont pas encore conclus. Points 1–3 faits ; 4 partiel ; 5–7 non clos.
+
+Ce checkpoint remplace les anciennes frontières plus bas.
+
+
+Retrait des dérives dans les produits — point 4 (28 novembre, suite) :
+
+- **Fait : produit martingale–primitive de dérive L1.**
+  `MartingalePrimitiveProduct.lean` prouve qu’une martingale continue localisée
+  bornée M et un champ progressif U intégrable en temps–loi donnent la martingale
+  (∫U)M−∫UM. La preuve est directe par espérance conditionnelle et Fubini.
+  Elle ne suppose ni intégrale stochastique de U, ni compensateur de M, ni
+  intégrabilité quadratique de U. Les bornes de M peuvent être presque sûres,
+  simultanées en temps. L’adaptation des primitives est également démontrée.
+- **Fait : identité algébrique et compensateur après retrait des deux dérives.**
+  `DriftCorrectedProductAlgebra.lean` établit la règle de produit des vraies
+  primitives L1, puis identifie exactement la différence entre le produit brut
+  de M+∫U, N+∫V et le produit compensé MN−∫c. Le théorème
+  `driftCorrectedProduct_martingale` déduit ce dernier comme martingale lorsque
+  l’identité brute du générateur est disponible sur la localisation bornée.
+  L’identité brute est une prémisse explicite ; le compensateur recherché ne
+  figure pas parmi les hypothèses. Ce lemme n’est pas encore son application
+  à la loi LSV globale.
+- **Fait : budgets L1 concrets pour la loi LSV et ses coefficients arrêtés.**
+  `StoppedProgressiveL1.lean` conserve l’intégrabilité L1 d’un champ progressif
+  après un arrêt quelconque. `WholeSpaceOriginalCoefficientProcesses.lean`
+  déduit les budgets temps × trajectoires des quatre coefficients originaux
+  à partir de l’occupation de la même loi P, puis les transmet à tout arrêt
+  de la filtration relativement complétée. Aucun moment initial du prix ou
+  nouveau moment quadratique des dérives n’est demandé.
+
+Validation : compilation complète `lake build LSV` réussie (5550 tâches),
+log `/tmp/lsv-drift-correction-global-build.log`. Les neuf énoncés contrôlés
+par `/tmp/LSVDriftCorrectionAxioms.lean` ne dépendent que de `propext`,
+`Classical.choice`, `Quot.sound`. Aucun trou de preuve ou axiome ajouté.
+
+**Frontière exacte :** appliquer ce pont à une même localisation concrète des
+coordonnées LSV. Il faut encore (i) choisir des versions continues et des arrêts
+communs bornant les deux martingales coordonnées ; (ii) centrer l’identité du
+produit brut à l’aide de multiplicateurs initiaux tronqués, pour ne demander
+aucun moment de la loi initiale ; (iii) identifier cette identité brute avec
+`driftAddedRawProduct` pour les mêmes coefficients arrêtés, appliquer le lemme
+et épuiser les arrêts. Les compensateurs quadratiques/croisés globaux ne sont
+pas encore conclus. Ensuite viennent la reconstruction brownienne et
+l’assemblage final. Points 1–3 faits ; 4 partiel ; 5–7 non clos.
+
+Ce checkpoint remplace les anciennes frontières plus bas ; les blocs
+précédents sont conservés comme historique.
+
+
+Générateur original et localisation des tests lisses — point 4 (28 novembre) :
+
+- **Fait : budget d’approximation du générateur complet.**
+  `WholeSpaceGaussianGeneratorApproximation.lean` construit un même approximant
+  continu borné à partir des quatre coefficients originaux. Les multiplicateurs
+  sont les dérivées du test ; la correction de chaleur εΔφ/2 est contrôlée sur
+  les mêmes occupations tuées. Aucun budget du générateur entier n’est supposé.
+- **Fait : martingales originales sur la même loi globale.**
+  `exists_global_path_law_original_generator_martingales` instancie le passage
+  borélien sur la sous-suite concrète, avec ses véritables identités arrêtées et
+  ses sorties tendant vers zéro. La loi construite satisfait tous les tests
+  lisses compacts avec les coefficients originaux. Les identités limites ne sont
+  plus des prémisses.
+- **Fait : raccordement aux hypothèses analytiques originales.**
+  `original_whole_space_compact_test_martingale_problem`, dans
+  `OriginalGlobalPathLaw.lean`, construit C, ses flux et P à partir des mêmes
+  données que la construction analytique antérieure. Il conserve la donnée
+  initiale, toutes les marginales et la mesure d’occupation de cette même loi.
+- **Fait : arrêts avec continuité seulement presque sûre.**
+  `LocalizedAEContinuousMartingaleStopping.lean` construit le passage à la
+  filtration relativement complétée. `PlanarBorelStoppedGenerator.lean`
+  l’applique aux générateurs boréliens intégrables, sans borne globale ni
+  continuité imposée sur les trajectoires exceptionnelles.
+- **Fait : localisation de tout test spatial lisse.**
+  `PlanarCompactTestLocalization.lean` identifie les compensations arrêtées
+  avec celles des coupures concrètes, puis obtient le prédicat `Locally` de
+  Mathlib. La suite des sorties épuise chaque chemin. Si le point initial est
+  hors de la boule, l’arrêt vaut zéro ; aucun moment initial du prix n’est ajouté.
+  Le théorème original ci-dessus inclut cette conclusion locale pour tout test
+  lisse, sur la même loi P.
+- **Fait : algèbre des coordonnées et des produits.**
+  `PlanarPolynomialGenerator.lean` prouve L(x_i)=b_i et
+  L(x_i x_j)=x_i b_j+x_j b_i+a_ij, ainsi que l’égalité entre la compensation
+  génératrice d’une coordonnée et sa véritable compensation par la dérive.
+
+Validation : compilation complète `lake build LSV` réussie (5546 tâches),
+log `/tmp/lsv-original-generator-global-build.log`. Les dix énoncés contrôlés
+par `/tmp/LSVOriginalGeneratorGlobalAxioms.lean` ne dépendent que de `propext`,
+`Classical.choice`, `Quot.sound`. Aucun `sorry`, `admit`, nouvel axiome,
+`unsafe` ou `native_decide` dans les modules ajoutés/modifiés de ce bloc.
+
+**Frontière actuelle :** le passage aux martingales originales de tests compacts
+et leur localisation sont fermés. Il reste à déduire les martingales locales
+M_i M_j−∫a_ij pour les coordonnées compensées M_i, en justifiant les termes de
+variation finie issus de la soustraction des dérives. Les identités de
+L(x_i x_j) ne sont pas encore cette identification. Ensuite : reconstruction
+brownienne globale, assemblage du théorème principal et audit final.
+Les points 1–3 sont faits ; 4 reste partiel ; 5–7 ne sont pas clos.
+
+Les checkpoints du 27 novembre ci-dessous sont conservés pour l’historique ;
+leurs anciennes frontières sont remplacées par celle du 28 novembre.
+
+
+Passage des identités arrêtées à la limite — point 4 (27 novembre) :
+
+- `PlanarStoppedPastTests.lean` prouve l'annulation des accroissements de
+  martingales multipliés par une observation bornée du passé, puis l'applique
+  au processus générateur réellement arrêté. L'observation est adaptée au
+  temps s ; il n'est pas supposé qu'elle soit adaptée au temps s∧τ.
+- `exists_global_path_limit_with_stopped_tests` construit une famille
+  convergente concrète avec ces identités, sa domination avant sortie et ses
+  sorties tendant vers zéro. Ce sont les mêmes lois que celles de la
+  construction d'Euler ; aucune identité de martingale n'est fournie en entrée.
+- `PlanarKilledObservationError.lean` et
+  `PlanarStoppedObservationComparison.lean` contrôlent le remplacement du
+  générateur dans ces identités par l'erreur L1 sur la même occupation tuée.
+- `planar_continuous_observation_remove_stops` retire les véritables arrêts
+  avec la probabilité de sortie. Les primitives sont intégrées jusqu'à t∧τ,
+  et non le long d'un chemin gelé après τ, ce qui produirait une autre primitive.
+- `planar_borel_observation_limit` assemble les identités arrêtées, ce retrait,
+  la convergence étroite et la double approximation pour conclure l'identité
+  limite à coefficient borélien intégrable. Il demande explicitement les
+  budgets d'approximation du coefficient complet ; c'est un lemme de passage,
+  pas un théorème d'existence final supposant ces budgets comme hypothèses du livre.
+- `WholeSpaceGaussianKilledGeneratorEquality.lean` identifie le générateur
+  localisé entier au générateur gaussien sur l'occupation avant sortie, sans
+  condition supplémentaire sur le support du test. Il en déduit son
+  intégrabilité à partir des flux originaux et de la domination.
+  `finite_weighted_L1_error` fournit l'estimation pour combiner les erreurs
+  des quatre coefficients avec les poids du générateur.
+
+Validation de ce bloc : compilation complète `lake build LSV` réussie ;
+les neuf énoncés audités par `#print axioms` ne dépendent que de `propext`,
+`Classical.choice`, `Quot.sound`. Aucun trou de preuve ni axiome supplémentaire
+n'a été ajouté.
+
+**Frontière exacte du point 4 :** fournir l'approximation du générateur entier
+à partir des quatre approximations déjà construites, avec ses multiplicateurs
+spatiaux et le terme de chaleur εΔφ/2 ; instancier ensuite le lemme de passage
+sur la sous-suite concrète. L'identification des compensateurs quadratiques
+et croisés des martingales coordonnées restera à faire. Le point 4 n'est
+pas déclaré fermé par le seul lemme `planar_borel_observation_limit`.
+
+Avancement du point 4 — coefficients boréliens et observations (27 novembre) :
+
+- **Fait : critère de martingale compatible avec les coefficients boréliens.**
+  `planarPath_martingale_of_measurable_past_tests` et
+  `planarPathPast_stronglyMeasurable_of_measurable` ne demandent plus la
+  continuité du processus sur l'espace des chemins. Les interfaces continues
+  antérieures sont conservées comme conséquences de ce critère mesurable.
+  `PlanarBorelGeneratorMartingale.lean` déduit mesurabilité, intégrabilité et
+  continuité temporelle presque sûre depuis le budget d'occupation.
+- **Fait : contrôle L1 des observations pondérées.**
+  `PlanarPathCoefficientL1Budget.lean` contrôle les primitives à chaque temps
+  et leur différence multipliée par n'importe quel test continu borné des
+  chemins. L'erreur est au plus la norme du test fois l'erreur sur l'occupation.
+- **Fait : approximation continue uniforme et disparition de sa moyenne gaussienne.**
+  `WholeSpaceGaussianContinuousCoefficientApproximation.lean` choisit un
+  approximant continu compact avant les paramètres de lissage et de sortie.
+  `SpatialGaussianContinuousError.lean` prouve la disparition du commutateur
+  gaussien par un couplage avec le même gaussien standard et convergence dominée.
+  `WholeSpaceGaussianContinuousCoefficientLimit.lean` l'intègre sur le temps.
+  Son énoncé `occupation_exists_continuous_diagonal_approximation` compare les
+  coefficients moyennés au même coefficient continu fixe sur toute famille
+  dominée assez fine, sans borne inférieure de densité ni moment du prix initial.
+- **Fait : conservation des martingales de tests de la famille choisie.**
+  La construction de la famille et la sélection diagonale conservent désormais
+  tous les tests lisses compacts comme conclusions dérivées de leur même
+  sous-suite d'Euler. `localizedGaussianEuler_diagonal_path_limit` conserve ces
+  martingales avec les lois approximantes, leur domination et leur convergence
+  vers la loi globale. La preuve ne les déduit pas de la seule EDS en prémisse.
+- **Fait : passage étroit des observations à coefficient continu fixe.**
+  `PlanarContinuousCoefficientObservation.lean` utilise la continuité bornée
+  jointe, sans imposer de constante de Lipschitz. Le champ original est défini
+  dans `OriginalPathCoefficientField.lean` et son générateur est identifié avec
+  le générateur non linéaire original de la même densité.
+
+La compilation complète `lake build LSV` a réussi après ces modifications.
+Les huit énoncés principaux contrôlés par `#print axioms` ne dépendent que
+de `propext`, `Classical.choice` et `Quot.sound`. Aucun `sorry`, `admit`,
+nouvel axiome, `unsafe` ou `native_decide` n'a été ajouté dans ces modules.
+
+**Le point 4 demeure partiel.** Le passage et le retrait des arrêts sont
+désormais assemblés dans le lemme mentionné en tête de ce fichier ; il reste
+à fournir son budget pour le générateur complet de la famille concrète.
+`original_generator_martingale_of_past_tests` conserve explicitement ces
+identités en prémisse : cet énoncé n'est pas la clôture du point 4.
+Il restera ensuite les martingales coordonnées localisées et leurs compensateurs
+quadratiques/croisés, avant la reconstruction brownienne globale.
+
+Clôture des points 1–3 du programme probabiliste (27 novembre) :
+
+1. **Fait : dérives arrêtées et lois initiales.**
+   `GaussianInitialPathTightness.lean` établit la tension des lois initiales
+   lissées et de leurs chemins constants, sans aucun moment supplémentaire.
+   `BoundedStoppedDriftTightness.lean` construit les primitives arrêtées
+   mesurables et traite la famille bornée. `StoppedDriftResidual.lean`
+   démontre la linéarité simultanée en temps et le contrôle de la distance
+   uniforme depuis l'occupation, pour des coefficients seulement intégrables.
+   `localizedGaussian_exists_tight_stopped_drifts` applique ces résultats aux
+   véritables champs localisés, avec un seuil choisi avant l'indice de la
+   famille. Les bornes individuelles peuvent diverger avec cet indice.
+2. **Fait : tension des trajectoires complètes.**
+   `localizedGaussian_exit_stopped_paths_isTight` assemble les conditions
+   initiales, les dérives et les intégrales stochastiques des mêmes EDS,
+   dans les deux coordonnées, sans supposer leur indépendance.
+   `TightnessVanishingExit.lean` retire les véritables premiers temps de
+   sortie à erreur tendant vers zéro ; la preuve conserve le préfixe fini.
+3. **Fait : loi globale et raccordement aux hypothèses analytiques originales.**
+   `localizedGaussianEuler_diagonal_path_limit` construit une sous-suite
+   et une probabilité sur les chemins continus, identifie toutes ses
+   marginales, sa loi initiale et sa densité d'occupation avec celles de la
+   même courbe C. Il conserve les lois approximantes, leurs EDS et leurs
+   dominations avant sortie pour le passage au problème de martingale.
+   `exists_global_path_law` choisit concrètement ε_m=1/(m+1) ; aucune suite
+   de lissage, convergence ou loi limite n'est fournie en prémisse.
+   `OriginalGlobalPathLaw.lean`, théorème
+   `original_whole_space_global_path_law`, construit d'abord C et H depuis
+   les mêmes hypothèses que `original_whole_space_generator_fluxes`, puis
+   applique cette extraction. Ni C ni H ni une loi de trajectoires ne sont
+   fournis en entrée à cet énoncé.
+
+Ces résultats ont été compilés. Le contrôle des axiomes de leurs énoncés
+principaux ne donne que `propext`, `Classical.choice`, `Quot.sound`.
+Le raccordement aux hypothèses originales est effectué pour la réalisation
+continue des marginales. Ce n'est pas encore un théorème final d'EDS : les
+identités de martingale originales ne sont pas conclues par ces énoncés.
+
+**Frontière actuelle : point 4.** La loi globale obtenue n'est pas encore
+identifiée comme solution du problème de martingale original. Il reste à
+passer aux identités pour les coefficients boréliens non bornés et aux
+compensateurs quadratiques/croisés, puis à effectuer les points 5–7
+(reconstruction brownienne globale, théorème principal et audit final).
+La seule identification des marginales ne remplace pas cette étape.
+`PlanarPathOccupationL1.lean` identifie l'occupation à l'image de la mesure
+temps × trajectoires, en déduit Fubini pour les coefficients boréliens
+intégrables et la continuité presque sûre de leurs primitives.
+`global_path_generator_coefficients_integrable` l'applique aux quatre
+coefficients originaux de la même loi globale, sans ajouter de borne ni
+d'intégrabilité en prémisse. C'est un raccordement préparatoire du point 4,
+pas encore le passage aux identités de martingale.
+
+Les paragraphes suivants sont historiques ; les frontières qu'ils
+mentionnent sont remplacées par l'état ci-dessus lorsqu'elles ont été fermées.
+
+Transfert de tension (27 novembre) :
+`TightnessUniformApproximation.lean` démontre le transfert par petite
+distance uniforme en probabilité dans un espace métrique complet. La
+preuve construit un compact par intersection de voisinages fermés de
+compacts approximants à rayons tendant vers zéro ; elle ne suppose pas
+compacts les voisinages individuels dans l'espace des chemins.
+`Classical/WholeSpaceGaussianStoppedMartingaleTightness.lean` l'applique
+aux intégrales originales arrêtées des EDS localisées dominées. Le
+théorème `localizedGaussian_exists_tight_stopped_integrals` extrait la
+famille mesurable depuis les EDS, conserve l'identité des coordonnées,
+et démontre la tension de ses lois arrêtées. L'intégrale originale est
+fixée avant les seuils de troncature ; les choix ultérieurs sont identifiés
+par l'identité de coordonnée, ce qui évite une extraction incohérente.
+Les modules ont été vérifiés par Lean.
+
+La frontière n'est donc plus la tension de la composante martingale
+arrêtée. Restent la tension de la dérive arrêtée, celle des conditions
+initiales, l'assemblage en trajectoires planes arrêtées, puis la suppression
+des sorties sur la famille diagonale. L'extraction de la loi globale et
+son problème de martingale original restent ouverts.
+
+Quatrièmes moments et tension de la partie tronquée :
+`continuous_bounded_speed_clock_fourth_bound` traite la vitesse générale
+L², et `BoundedStoppedEnergyClock.lean` construit les horloges d'énergie
+continues avec leur vitesse déterministe. Le théorème
+`clipped_diffusion_fourth_bound` fournit aux pièces réelles tronquées la
+borne 8(K+1)²(t-s)² pour ε≤1.
+`ScalarFiniteHorizonTightness.lean` transfère le critère déjà démontré sur
+l'intervalle unité à [0,T], sans moment initial supplémentaire.
+`ClippedIntegralPathTightness.lean` en déduit la tension des lois des
+pièces tronquées à seuil fixé, avec loi initiale nulle démontrée depuis
+leurs certificats. Les modules ont été vérifiés par Lean.
+
+Frontière suivante : transférer la tension par approximation uniforme en
+probabilité (le critère d'égalité hors d'un mauvais événement ne suffit
+pas pour une petite distance non nulle), puis ajouter la dérive et la loi
+initiale. La tension des trajectoires complètes LSV demeure ouverte.
+
+Contrôle uniforme du résidu :
+`Classical/WholeSpaceGaussianUniformStochasticResidual.lean` démontre
+`localizedGaussian_uniform_stochastic_residual`. Pour tout seuil a>0 et
+toute probabilité δ>0, un même K est choisi avant ε, n, la loi localisée
+dominée et la coordonnée i. La pièce tronquée est construite et la
+probabilité que sa distance uniforme à l'intégrale originale arrêtée
+dépasse a est <δ. Les identités de coordonnée et le certificat de la pièce
+sont conservés. Le contrôle du résidu demandé au point 2 est donc obtenu
+pour les lois localisées dominées de la famille ; aucune pièce n'est une
+prémisse de cet énoncé.
+
+Début du point 3 : `ContinuousMartingaleLipschitzClockFourth.lean` prouve
+la borne de quatrième moment 8(t-s)^2 pour un compensateur à vitesse au
+plus un, sans supposer la martingale bornée. La preuve construit les
+arrêts de niveau et les retire par Fatou. Ce lemme technique utilise une
+version initialement nulle partout ; la variante
+`continuous_lipschitz_clock_fourth_bound_ae_zero` traite également la
+version nulle presque sûrement par la réparation adaptée déjà construite.
+Il reste la vitesse générale, puis l'application aux
+pièces tronquées construites. Le contrôle complet des oscillations et la
+tension demeurent ouverts.
+
+Assemblage concret du résidu (27 novembre) :
+`PlanarOriginalStoppedPiece.lean` construit la pièce à coefficient brut et
+son égalité simultanée avec l'intégrale originale arrêtée, puis construit
+la pièce tronquée contre le même Brownien. La borne maximale concerne
+directement la distance à l'intégrale originale arrêtée.
+`Classical/WholeSpaceGaussianConstructedResidual.lean`, théorème
+`localizedGaussian_constructed_residual`, applique l'ensemble aux deux
+coordonnées des EDS gaussiennes localisées. Ses entrées sont la loi de
+l'EDS localisée et sa domination avant sortie (déjà fournies par la
+famille construite), les budgets originaux et le seuil. Aucune pièce
+d'intégrale, égalité de résidu ou convergence de résidu n'est supposée.
+Il conserve l'égalité de la coordonnée avec sa dérive et son intégrale
+originale, et contrôle la distance uniforme au carré par quatre fois
+le budget original de troncature. Le module a été vérifié par Lean.
+Restent la sélection d'un seuil commun aux deux coordonnées et la forme
+uniforme en probabilité, puis les oscillations de la partie tronquée.
+
+Égalité des coefficients sur l'occupation (27 novembre) :
+`PlanarKilledOccupationSupport.lean` démontre le support spatial strict
+de l'occupation avant sortie.
+`Classical/WholeSpaceGaussianKilledCoefficientEquality.lean` en déduit
+l'égalité presque partout des covariances localisées et moyennées sur
+cette même occupation, et non seulement l'égalité de leurs primitives.
+`localizedGaussian_diffusion_residual_occupation` contrôle directement
+les racines et troncatures des coefficients diagonaux réellement utilisés
+dans l'EDS localisée, avec la correction ε, par le budget original.
+Ces énoncés ont été vérifiés par Lean. Le transfert des certificats des
+intégrandes réparés (clip par la borne de l'approximation fixée) vers les
+coefficients bruts demande encore une congruence sur les sections
+temporelles exceptionnelles avant l'assemblage stochastique final.
+
+Le transfert complet d'une pièce sur un ensemble de temps négligeable est
+maintenant démontré dans `LocalizedPieceIntegrandCongruence.lean` : il
+préserve aussi le compensateur quadratique, et pas seulement le certificat
+d'intégrale. Ce module a été vérifié par Lean. L'application de cette
+congruence aux pièces choisies et leur assemblage avec le budget ci-dessus
+restent à effectuer.
+
+Identification de l'énergie :
+`bracketEnergyMeasure_square_integral_of_memLp` étend l'identité de la
+mesure d'énergie aux intégrandes de seule énergie finie.
+`PlanarStoppedEnergyOccupation.lean` identifie cette énergie à l'intégrale
+avant sortie puis à l'intégrale contre l'occupation tuée de la même loi.
+`planar_integral_pieces_residual_occupation` en déduit le contrôle maximal
+des deux vraies pièces, sans hypothèse supplémentaire de budget d'énergie.
+`Classical/WholeSpaceGaussianStochasticResidual.lean` raccorde ce contrôle
+aux racines des coefficients moyennés et tronqués : le membre droit est
+quatre fois le budget de troncature de l'occupation originale. Les
+certificats des deux pièces sont encore fournis en entrée à ce dernier
+énoncé ; il reste à l'instancier avec les pièces de la famille concrète,
+en justifiant l'égalité des coefficients localisés et moyennés avant
+sortie. Le contrôle uniforme complet de cette famille reste ouvert.
+
+Complément sur les approximations arrêtées :
+`unitClock_exists_stopped_piece` construit la pièce tronquée directement
+sur le même conducteur arrêté ; la preuve commune a été extraite de
+`stopped_bounded` pour éviter sa duplication.
+`LocalizedBracketResidualMaximal.lean` démontre la borne maximale L2 de la
+différence des pièces à partir de leur véritable isométrie de différence.
+`LocalizedStoppedIntegralApproximation.lean` construit la pièce approchée
+et transfère cette borne à la distance uniforme de l'intégrale locale
+originale arrêtée, par l'égalité simultanée avec sa pièce finie. Ces
+résultats compilent. Le membre droit est encore exprimé dans la mesure
+d'énergie du conducteur arrêté ; son identification avec le budget
+uniforme de l'occupation LSV reste à raccorder avant de déclarer le
+contrôle probabiliste uniforme fermé.
+
+Raccordement des intégrales arrêtées (27 novembre) :
+`LocalizedUnitClockIntegralUniqueness.lean` démontre l'unicité globale des
+certificats locaux malgré des suites de localisation différentes, puis
+`eq_stopped_piece` identifie une pièce finie construite à un arrêt arbitraire
+avec la version arrêtée de l'intégrale locale existante. `stopped_bounded`
+construit cette pièce depuis les deux identités de martingale du conducteur
+et la progressivité bornée, sans hypothèse d'identification.
+`PlanarStoppedDiffusionIntegral.lean` applique ce résultat aux deux
+coordonnées d'une véritable `HasPlanarBrownianPathSDE`, avec borne de
+covariance seulement presque partout en temps, et conserve l'égalité EDS
+simultanée à tous les temps arrêtés sur la même loi. Les modules compilent.
+La borne utilisée peut dépendre de l'approximation fixée. Restent le
+raccordement des intégrales tronquées au même conducteur arrêté, la borne
+maximale de leur différence à partir de l'énergie uniforme déjà démontrée,
+puis les oscillations de la partie tronquée. Le point 1 complet n'est donc
+pas encore déclaré fermé.
+
+`PlanarTruncatedDiffusionIntegral.lean` construit effectivement une version
+continue mesurable de l'intégrale de `sqrt(clip K f + c)` contre le même
+conducteur canonique, à partir des identités de martingale de ce conducteur
+et de sa continuité. La progressivité du champ borélien est démontrée sur
+la filtration naturelle augmentée ; aucune intégrale tronquée n'est donnée
+en prémisse. Le module compile. Il reste à arrêter ces intégrales et à
+identifier leur différence avec le résidu de l'intégrale locale fournie
+par l'EDS, puis à contrôler les oscillations de la partie bornée.
+
+Le module `Classical/WholeSpaceGaussianDiffusionResidual.lean` établit
+l'énergie du véritable résidu racine carrée après troncature, y compris
+une correction additive de covariance (donc la chaleur ε).
+`timeGaussianKilledOccupation_uniform_diffusion_residual` choisit un seuil
+avant ε, le rayon et la loi dominée ; la borne tend vers zéro par le budget
+de l'occupation originale. `timeGaussianKilledPath_diffusion_residual_energy`
+transfère ce budget aux primitives sur les trajectoires arrêtées avec leur
+intégrabilité. La construction des intégrales stochastiques tronquées et
+leur identification aux certificats locaux LSV restent nécessaires pour
+fermer le contrôle des oscillations.
+
+Avancement du contrôle des oscillations :
+`continuous_martingale_maximal_probability` dans `DoobL2Continuous.lean`
+déduit de Doob L2 la borne
+`ε² * μ.real {ω | ε ≤ ‖X ω‖} ≤ 4 * ∫ (X ω tend)² dμ`.
+Le module a été vérifié par Lean. Cette borne permet de contrôler un résidu
+martingale par son énergie terminale ; la décomposition concrète uniforme
+de la famille LSV en partie tronquée et résidu reste ouverte. Elle ne doit
+pas être remplacée par une hypothèse de quatrième moment uniforme.
+
+Correction du 27 novembre : le lemme historique
+`tight_of_stopped_tight_and_bad_event` utilise `planarStoppedPath` au temps
+terminal, donc l'identité sur les chemins. Sa compilation ne ferme pas le
+raccordement par arrêt au premier temps de sortie. Le nouveau critère
+`tight_of_tight_approximations` autorise de vrais opérateurs d'arrêt dépendant
+de la précision, et une erreur de probabilité tendant vers zéro. Son
+instanciation avec les lois LSV et le contrôle de leurs oscillations restent
+à démontrer. La description historique du raccordement ci-dessous doit être
+lue avec cette correction.
+
+Le fichier `LSV/Classical/WholeSpaceGaussianApproximationFamily.lean` contient
+maintenant le théorème `localizedGaussianEuler_family`, qui instancie
+`localizedGaussianEuler_family_of_defects` avec le lemme concret
+`localizedGaussianEuler_defects_tendsto_of_near_error`. La famille réelle
+construite ne reçoit donc plus la convergence des défauts positifs comme
+hypothèse externe. La comparaison des lois tuées, l'exhaustion des masses et
+la convergence des marginales bornées sont ainsi fermées pour chaque
+ε>0 dans la branche G0. Les paragraphes historiques ci-dessous qui
+décrivent encore cette convergence comme une prémisse doivent être lus comme
+des checkpoints antérieurs et ne constituent plus l'état courant.
+
+La frontière actuelle se situe après cette famille : il reste à obtenir une
+tension uniforme des lois de trajectoires lorsque ε et la localisation
+varient, puis à identifier une loi globale et ses identités de martingale.
+
+Un raccordement abstrait de cette tension est maintenant formalisé dans
+`LSV/PlanarTightnessFromStopped.lean`. Le théorème
+`tight_of_stopped_tight_and_bad_event` montre qu'une famille de lois sur les
+chemins est tendue dès que les lois des chemins arrêtés à un rayon fixé sont
+tendues et que l'événement de sortie a une probabilité uniformément petite.
+La preuve ne suppose aucune égalité de marginales et ne masque pas le terme
+de sortie : elle utilise l'inclusion explicite entre le complément d'un
+compact, l'événement de sortie et l'image inverse du complément par le chemin
+arrêté. Le raccordement restant à faire est son instanciation avec les
+bornes de quatrième moment locales de la famille LSV.
 
 Le théorème d'existence faible sur l'espace entier **n'est pas encore
 formalisé de bout en bout**. Ce document distingue les résultats effectivement
@@ -19,9 +633,172 @@ Validation du bloc gaussien et de son assemblage : **71 modules,
 Les 941 sources locales ont été contrôlées sans `sorry`, `admit`, `axiom`,
 `unsafe` ou `native_decide` hors commentaires et chaînes. Seuls `propext`,
 `Classical.choice` et `Quot.sound` apparaissent dans les dépendances.
-Rapport conservé : [SCALAR_NINE_STAGE_AUDIT.json](SCALAR_NINE_STAGE_AUDIT.json).
+Rapport conservé : [SCALAR_NINE_STAGE_AUDIT.json](docs/history/SCALAR_NINE_STAGE_AUDIT.json).
 
-## Raccordement actuel — lois avant sortie et identité de Dynkin
+## Comparaison avant la sortie et sélection diagonale
+
+Le développement de Taylor intégré du noyau d’Euler est identifié avec le
+polynôme des six moments. La somme des vrais résidus spatiaux est donc
+bornée par une constante fois `sqrt(h) + h`. La convergence temporelle
+déjà démontrée complète la convergence des défauts du noyau. Le théorème
+`localizedGaussianEuler_killed_comparison` en déduit la domination des
+lois avant la sortie, à régularisation et localisation fixées.
+
+`original_localized_diagonal_approximations` construit, à partir des
+données originales de la branche G0, une même courbe Fokker–Planck et une
+suite de vraies diffusions localisées. Pour chaque valeur positive de la
+régularisation dans une suite tendant vers zéro, la localisation est
+choisie pour que la probabilité de sortie avant ou à T soit au plus
+cette valeur. Les marginales de ces diffusions convergent étroitement
+vers celles de la courbe originale à tout temps.
+
+La contraction L1 du moyennage gaussien est maintenant établie entre
+l’occupation originale et l’occupation régularisée. L’erreur de
+troncature des coefficients moyennés, intégrée avant la sortie, est
+majorée par l’erreur de troncature d’un seul coefficient dans
+l’occupation originale. Ce majorant tend vers zéro, uniformément en
+epsilon et en localisation. Fubini identifie cet estimateur à un
+véritable coût le long des trajectoires, même pour des coefficients
+boréliens non bornés.
+
+`timeGaussianKilledGenerator_uniform_time_modulus` contrôle simultanément
+tous les incréments temporels de chaque caractéristique arrêtée hors d’un
+événement borélien de probabilité arbitrairement petite. La borne est
+`(K+1)*(t-s)+r`, avec K choisi avant epsilon dans (0,1] et le rayon de
+sortie. L’unité supplémentaire contrôle la covariance de chaleur.
+`localizedGaussianField_stopped_characteristics` identifie les mêmes
+primitives de dérive et de covariance pour les coefficients effectivement
+utilisés par les EDS localisées.
+
+Le passage à une loi sur les trajectoires demande encore de transférer
+le contrôle des caractéristiques arrêtées aux oscillations des
+martingales, puis d’extraire une loi limite. L’identification du générateur
+et la reconstruction brownienne pour la loi finale suivent ce passage.
+L’assemblage des branches du théorème unificateur reste ouvert.
+
+## Adjoint d’Euler — moments sur une cellule et reste intégré
+
+Les six moments bruts du profil normalisé réel sont identifiés. Le
+polynôme formé à partir de leurs dérivées donne la densité gelée plus
+l’adjoint des coefficients moyens multiplié par le pas, avec la correction
+exacte d’ordre deux due au produit extérieur de la dérive moyenne. Cette
+correction dispose d’une borne L1 uniforme sur la boule.
+
+L’adjoint de la cellule est raccordé à l’intégrale temporelle de la
+source borélienne gelée. Le reste de Taylor intégré du profil réel est
+borné dans L1 par une constante fois h sqrt(h), pour la régularisation
+et la coupure fixées. Le lemme de sommation transforme les bornes locales
+en h sqrt(h) et h² en une borne globale en sqrt(h) et h.
+
+La dérivation sous l’intégrale est vérifiée aux ordres un et deux pour chacun
+des six moments du même profil, avec un majorant gaussien intégrable.
+Le rapprochement avec le polynôme de Taylor intégré et la sommation du
+résidu réel sont établis par le raccordement ci-dessus.
+
+## Moyennes C3 et enveloppe du profil réel
+
+Le transfert C3 aux moyennes de cellule et l'enveloppe uniforme intégrable
+du profil réel sont désormais démontrés. Les points 14 et 15 du programme
+global restent ouverts ; le présent lot ne suppose pas leur conclusion.
+
+- `localizedGaussianEuler_averaged_uniform_C3` et
+  `localizedGaussianEuler_averaged_iteratedFDeriv_uniform` donnent les
+  véritables dérivées spatiales jusqu'à l'ordre trois des moyennes de
+  dérive et de covariance. Les dérivées des sections temporelles sont
+  mesurables par limites de quotients différentiels. Le passage de ces
+  dérivées sous l'intégrale utilise les budgets communs, sans continuité
+  ni dérivée des coefficients en temps.
+- `normalizedEulerGaussianParameter_profile_budget` contrôle ensemble les
+  cinq paramètres du même noyau réel : sqrt(h) fois les deux moyennes de
+  dérive, et les trois coefficients de Cholesky de la covariance moyenne.
+  Les constantes précèdent t, h et x ; 0<h<=T et les deux minorants
+  sqrt(epsilon) sont démontrés explicitement.
+- `normalizedEulerGaussianSource_uniform_derivative_envelope` fournit,
+  pour la source réelle chi_n*rho_epsilon(t) et k<=3, le majorant
+  B*(1+norm(z))^6*exp(-gamma*norm(z)^2), gamma>0, uniforme sur tout le
+  support spatial et en chaque cellule. Les inverses des pivots sont
+  dérivés sur leur intervalle compact positif, et non fournis en prémisse.
+  L'intégrabilité est prouvée pour la norme produit effective du plan.
+- La même enveloppe reste intégrable avec le poids norm(z)^3 du Taylor
+  fort. Les dérivées restent dans le support compact fixe de la source,
+  ce qui donne un majorant de leurs normes L1 spatiales.
+- `normalizedEulerGaussianSource_joint_C3` et les lemmes génériques de
+  continuité partielle justifient la mesurabilité conjointe réelle des
+  dérivées. `normalizedEulerGaussianSource_uniform_integrated_derivatives`
+  et `_uniform_product_derivatives` établissent ensuite un même budget
+  fini pour les intégrales pondérées en z et x. L'intégrabilité nécessaire
+  à Fubini est donc démontrée pour ces champs, pas présumée à partir d'une
+  intégrale totalisée.
+
+Les hypothèses originales G0 restent celles de la construction : v peut
+dépendre de (t,x,y), aucune dérivée rho_x ni b_y dans la branche ordinaire,
+aucun nouveau moment initial du prix. Les constantes peuvent dépendre de
+epsilon et de la localisation fixés. Ce lot ne traite pas les autres
+branches du théorème unificateur.
+
+Validation de ce lot : **21 modules, 80 déclarations publiques, 2 022 lignes**.
+Compilation complète réussie (5 479 tâches), 6 305 contrôles de signatures
+et 6 649 contrôles d'axiomes. Les 1 536 sources locales ne contiennent aucun
+`sorry`, `admit`, `axiom`, `unsafe` ou `native_decide` hors commentaires et
+chaînes. Seuls les trois axiomes standards apparaissent. Rapport :
+[GAUSSIAN_PROFILE_ENVELOPE_AUDIT.json](docs/history/GAUSSIAN_PROFILE_ENVELOPE_AUDIT.json).
+
+## Raccordement précédent — noyau adjoint réel et Taylor fort
+
+Les points 1–13 restent fermés pour la branche réelle G0. Le point 14
+reste ouvert : le présent lot ferme des préparatifs concrets de la
+comparaison, sans supposer leur conclusion.
+
+- Les vrais coefficients gaussiens ont maintenant des bornes C3 uniformes
+  sur chaque compact. La coupure existante donne un budget C3 global et
+  des Hessiennes globalement lipschitziennes pour le même champ localisé,
+  sur un ensemble commun de temps de mesure pleine. Les constantes
+  dépendent de epsilon et de la localisation fixés, sans nouveau moment
+  du prix ni nouvelle dérivée des coefficients originaux.
+- Le changement de variables x=y−sqrt(h)z identifie exactement la densité
+  adjointe du noyau d'Euler existant. Le jacobien en dimension deux est
+  traité et la covariance est intégrée AVANT sa factorisation. Les
+  paramètres normalisés sont les véritables moyennes de cellule ; leurs
+  bornes et leur ellipticité sont uniformes en pas, cellule et position.
+  Pour les moyennes gaussiennes sqrt(h)*b_moyen, la restriction h<=T est
+  explicite et donne le budget sqrt(T)*K.
+- La source réellement transportée est chi_n*rho_epsilon(t). Elle est C3,
+  de support compact et ses dérivées jusqu'à l'ordre trois sont L1.
+  Sa mesure, son adjoint borélien et sa densité transportée sont identifiés
+  aux objets déjà construits, y compris au bord du support de la coupure.
+- `localizedGaussianEuler_near_error_sum_le_spatial_freeze` réduit la
+  vraie somme d'erreurs intérieures à la somme du résidu spatial et à
+  l'erreur de gel temporel. La disparition de cette dernière est déduite
+  des mêmes données originales ; elle n'est pas une prémisse.
+- Les six moments du noyau triangulaire, avec leur intégrabilité, sont
+  démontrés depuis les innovations gaussiennes. La formule de Taylor
+  spatiale intégrale et une vraie estimation L1 du reste sont vérifiées.
+  Pour chaque z fixé, le reste est majoré par
+  |r|^3*norm(z)^3/2 fois l'intégrale spatiale de la norme de D3 du profil.
+  Dans le corollaire gaussien, cette intégrabilité spatiale est déduite
+  de C3 et du support compact, sans être supposée.
+
+**Frontière exacte après le nouveau lot.** Le passage C3 aux paramètres
+moyennés et l'enveloppe intégrable sont fermés. Il reste à justifier les
+dérivations des moments sous cette intégrale et à assembler l'identification
+des coefficients du développement adjoint. Ces éléments doivent démontrer
+`localizedGaussianEulerSpatialResidualSum -> 0`. Le terminal actuel
+`localizedGaussianEuler_near_error_tendsto_of_spatial_residual` garde
+explicitement cette convergence spatiale en prémisse. Aucune comparaison
+inconditionnelle ni EDS LSV originale n'est déclarée fermée.
+
+Les identités d'intégrales totalisées de changement de variables ne
+remplacent pas l'intégrabilité : celle du transport réel vient des
+théorèmes de densité et de la source finie déjà vérifiés.
+
+Validation du lot : **18 modules, 102 déclarations publiques, 2046 lignes**.
+Compilation complète : 5458 tâches ; 6225 signatures et
+6569 contrôles d’axiomes, tous réussis. Les 1515 sources
+locales ont été contrôlées sans preuve admise ni axiome ajouté ; seules
+les dépendances standard propext, Classical.choice et Quot.sound apparaissent.
+Rapport central : [ADJOINT_EULER_PREPARATION_AUDIT.json](docs/history/ADJOINT_EULER_PREPARATION_AUDIT.json).
+
+## Checkpoint précédent — lois avant sortie et identité de Dynkin
 
 `original_localized_killed_approximations` part des mêmes données originales
 G0 et construit, pour chaque régularisation et localisation, la vraie loi P,
@@ -149,7 +926,7 @@ contrôlées sans preuve admise ni axiome ajouté. Seuls `propext`,
 `Classical.choice` et `Quot.sound` apparaissent dans les dépendances.
 Le contrôle valide ces énoncés, sans fermer la comparaison continue ou les
 processus LSV finaux. Rapport :
-[PLANAR_EULER_PATH_AUDIT.json](PLANAR_EULER_PATH_AUDIT.json).
+[PLANAR_EULER_PATH_AUDIT.json](docs/history/PLANAR_EULER_PATH_AUDIT.json).
 
 ## Checkpoint précédent — lois régularisées et construction plane
 
@@ -192,7 +969,7 @@ Validation centrale : **5 310 tâches de compilation, 5 463 signatures et
 93 déclarations et 1 665 lignes. Les 1 370 sources locales contrôlées ne
 contiennent aucune preuve admise ni axiome ajouté ; seules les dépendances
 standard `propext`, `Classical.choice` et `Quot.sound` apparaissent.
-Rapport : [REGULARIZED_LAW_PLANAR_AUDIT.json](REGULARIZED_LAW_PLANAR_AUDIT.json).
+Rapport : [REGULARIZED_LAW_PLANAR_AUDIT.json](docs/history/REGULARIZED_LAW_PLANAR_AUDIT.json).
 Ce contrôle valide les énoncés avec leurs prémisses explicites, et ne ferme
 ni la comparaison des lois tuées ni la construction des processus.
 
@@ -233,7 +1010,7 @@ d'axiomes**, tous réussis. Le checkpoint enregistre **74 modules,
 277 déclarations, 6 436 lignes** supplémentaires depuis le précédent registre.
 Les **1 353 sources locales** ont été examinées sans preuve admise ni axiome
 ajouté. Axiomes de dépendance : `propext`, `Classical.choice`, `Quot.sound`.
-Rapport : [BROWNIAN_GAUSSIAN_CONDITIONING_AUDIT.json](BROWNIAN_GAUSSIAN_CONDITIONING_AUDIT.json).
+Rapport : [BROWNIAN_GAUSSIAN_CONDITIONING_AUDIT.json](docs/history/BROWNIAN_GAUSSIAN_CONDITIONING_AUDIT.json).
 
 Prochain verrou : empaqueter la courbe régularisée et ses convergences,
 construire ses diffusions sans circularité de non-explosion, puis passer
@@ -280,7 +1057,7 @@ comprend 24 modules et 93 déclarations publiques. Le contrôle de tokens
 porte sur 1 283 sources locales ; aucune preuve admise ni axiome ajouté
 n'a été trouvé. Seuls `propext`, `Classical.choice` et `Quot.sound`
 apparaissent dans les dépendances vérifiées. Rapport :
-[STOCHASTIC_RECONSTRUCTION_FOUNDATIONS_AUDIT.json](STOCHASTIC_RECONSTRUCTION_FOUNDATIONS_AUDIT.json).
+[STOCHASTIC_RECONSTRUCTION_FOUNDATIONS_AUDIT.json](docs/history/STOCHASTIC_RECONSTRUCTION_FOUNDATIONS_AUDIT.json).
 Ce rapport valide les énoncés formalisés, pas les conclusions encore ouvertes.
 
 ## Checkpoint précédent — solution globale de Fokker–Planck et racines faibles
@@ -368,7 +1145,7 @@ Les 1 258 sources locales contrôlées ne contiennent aucune preuve admise ni
 axiome ajouté ; seuls `propext`, `Classical.choice` et `Quot.sound`
 apparaissent. Les hypothèses des terminaux analytique et régulier ont été
 relues : leurs objets C, dérivées, flux et équations sont des conclusions.
-Rapport : [GLOBAL_FOKKER_PLANCK_ROOTS_AUDIT.json](GLOBAL_FOKKER_PLANCK_ROOTS_AUDIT.json).
+Rapport : [GLOBAL_FOKKER_PLANCK_ROOTS_AUDIT.json](docs/history/GLOBAL_FOKKER_PLANCK_ROOTS_AUDIT.json).
 La validation concerne les énoncés formalisés ; elle ne ferme ni la
 superposition ni les applications du théorème unificateur encore ouvertes.
 
@@ -412,7 +1189,7 @@ signatures et 4 940 contrôles d'axiomes, tous réussis. Le bloc porte sur 53
 modules et 201 déclarations publiques. Les 1 111 sources locales contrôlées
 ne contiennent aucune preuve admise ni axiome ajouté ; seules les dépendances
 standard `propext`, `Classical.choice` et `Quot.sound` sont rapportées.
-Rapport : [GLOBAL_COMPACTNESS_FOUNDATIONS_AUDIT.json](GLOBAL_COMPACTNESS_FOUNDATIONS_AUDIT.json).
+Rapport : [GLOBAL_COMPACTNESS_FOUNDATIONS_AUDIT.json](docs/history/GLOBAL_COMPACTNESS_FOUNDATIONS_AUDIT.json).
 Ce checkpoint ne valide pas le théorème global encore incomplet.
 
 ## Checkpoint précédent — points 9 et 10 fermés pour la branche réelle G0
@@ -449,7 +1226,7 @@ Validation de ce checkpoint : compilation complète réussie (**4 994 tâches**)
 Les 1 066 sources locales contrôlées ne contiennent aucun `sorry`, `admit`,
 `axiom`, `unsafe` ou `native_decide` hors commentaires et chaînes ; seuls
 `propext`, `Classical.choice` et `Quot.sound` apparaissent dans les dépendances.
-Rapport : [UNIFORM_ENTROPY_CLOSED_AUDIT.json](UNIFORM_ENTROPY_CLOSED_AUDIT.json).
+Rapport : [UNIFORM_ENTROPY_CLOSED_AUDIT.json](docs/history/UNIFORM_ENTROPY_CLOSED_AUDIT.json).
 
 Avancées compilées séparément depuis ce checkpoint : la règle de chaîne faible
 facteur et son estimation quantitative (`Classical/ActualWeakFactorRoot`),
@@ -509,7 +1286,7 @@ Validation de ce checkpoint : compilation complète réussie (**4 972 tâches**)
 Les 1 034 sources contrôlées ne contiennent aucun `sorry`, `admit`, `axiom`,
 `unsafe` ou `native_decide` hors commentaires et chaînes ; les dépendances
 rapportées ne contiennent que `propext`, `Classical.choice` et `Quot.sound`.
-Rapport : [UNIFORM_MOMENTS_ENTROPY_AUDIT.json](UNIFORM_MOMENTS_ENTROPY_AUDIT.json).
+Rapport : [UNIFORM_MOMENTS_ENTROPY_AUDIT.json](docs/history/UNIFORM_MOMENTS_ENTROPY_AUDIT.json).
 Cela ne constitue pas une validation du théorème global encore incomplet.
 
 ## Checkpoint précédent — point 8 raccordé (4 novembre 2026)

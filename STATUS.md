@@ -1,46 +1,38 @@
 # Formalization status
 
-Status as of **4 November 2026**. This is a research project in progress,
-not a completed formal verification of the book or the global LSV theorem.
+Status as of **28 November 2026**, public checkpoint **0.2.0**.
 
-| Programme | Current status |
+| Area | Current scope |
 | --- | --- |
-| Points 1–13: real-valued factor branch G0 | Completed under the branch's stated hypotheses. This includes the scalar model, concrete approximations, periodic construction, entropy and moment estimates, global compactness, nonlinear flux identification, Sobolev regularity and the global Fokker–Planck solution. |
-| Point 14: global stochastic reconstruction | Open. Regularized, localized SDEs, their Brownian drivers, killed laws and occupations, and stopped Dynkin identities are constructed. The original unlocalized, unregularized LSV process is not yet obtained. |
-| Point 15: unified theorem and applications | Open. The restricted budgets and applications, including Heston, E2 and singular variance, still require complete instantiation and assembly. |
+| Real-valued factor G0 branch, point initial state | Assembled: concrete approximations, scalar target, periodic construction, uniform estimates, whole-space density and fluxes, path law, martingale problem, Brownian reconstruction, original weak SDE, calibration and true price martingale. |
+| General initial law | A separate terminal retains its stated Gaussian factor budget and the exponential price integrability needed for the true martingale conclusion. |
+| Reusable results | 55 selected families, 71 representative statements audited; see the catalogue. |
+| Coupled strong existence or uniqueness | Not concluded by the G0 theorem. The strong-existence and uniqueness results in the scalar modules concern the target scalar equation. |
+| Heston, positive factors, E2, singular variance, finite growth budgets | Auxiliary results may exist, but these applications are not certified end to end by the present terminal. |
+| Denominator regularization and numerical results | Not certified in full by the present terminal. |
 
-## Immediate obstacle
+## Statements to inspect
 
-The missing estimate is convergence to zero of the **sum of the actual
-interior adjoint Euler residuals in L1**. Small weak errors against smooth
-tests alone do not establish this estimate.
+- [Main G0 theorem](LSV/Classical/OriginalCalibratedWeakExistence.lean).
+- [G0 axiom audit](LSV/OriginalCalibratedWeakExistenceAudit.lean).
+- [Final G0 scope and assumptions](FINAL_G0_AUDIT.md).
+- [Reusable results and hypotheses](FORMALIZED_RESULTS_CATALOG.md).
+- [Inventory axiom audit](LSV/FormalizedResultsInventoryAudit.lean).
 
-The Gaussian reference curve already has a strong L1 time equation,
-W2,1 continuity, actual spatial jets and an identified adjoint source.
-Temporal freezing and the exterior-entry error are controlled. The interior
-spatial consistency estimate remains open.
+The main point-state terminal constructs the solution from coefficient values,
+weak derivative fields and their bounds, rather than receiving a solution or
+martingale problem as a premise. Its Brownian drivers and inverse stochastic
+integrals concern the same limiting construction. The price-dependent variance
+is retained; no price derivative of the correlation or derivative of the drift
+is introduced in the branch that does not assume them.
 
-The passage from the discrete killed chain to continuous killed-law
-comparison is proved **conditional on the positive-defect sums tending to
-zero**. This condition remains an explicit intermediate premise; it is not
-an additional hypothesis of the intended theorem.
+## Verification boundary
 
-## What follows
+Current logs and source hashes are in [verification/current](verification/current/).
+The reusable-results inventory predates the publication audit module itself;
+its declaration count is a navigation snapshot, not an exhaustive semantic audit.
 
-1. Establish that consistency estimate and discharge the comparison premise.
-2. Prove tightness while removing localization and regularization, construct
-   the global path law, and identify its marginals and martingale problem.
-3. Assemble the original LSV SDE, conditional expectation, calibration and
-   true price martingale for those same processes.
-4. Supply the exact M1–M5 budgets for the unified branches, preserving their
-   hypotheses and exponent ranges, then audit the final assembled theorems.
-
-The generic Lr duality and weak root-chain tools are available. Their
-existence does not by itself complete the applications. In particular,
-Heston under ν > 1 and its stated regularity range are not yet fully
-formalized end to end.
-
-The [detailed programme](WHOLE_SPACE_COMPLETION_STATUS.md) records the
-statement-level boundaries. Historical checkpoints describe earlier states;
-they should not be read as the current status. Audit reports certify their
-listed statements and snapshots, not the completion of the remaining work.
+The [reference programme](WHOLE_SPACE_COMPLETION_STATUS.md) contains historical
+checkpoints below its current summary. Earlier notes and audits are archived in
+[docs/history](docs/history/README.md). Statements in those records about missing
+steps describe their own dates and must not override this status.

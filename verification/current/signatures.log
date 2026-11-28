@@ -35704,3 +35704,1083 @@ LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianStrongSource
     ∀ (z : ℝ × ℝ),
       C.timeGaussianStrongSource ε (t, z) =
         ∑ i, C.timeGaussianAdjointJetCoefficients ε i (t, z) * C.timeGaussianDensityJet ε i (t, z)
+LSV.gaussianPDFReal_parabolic_rescale (x z b a r : ℝ) (hr : 0 < r) :
+  ProbabilityTheory.gaussianPDFReal (x + r ^ 2 * b) ((r * a) ^ 2).toNNReal (x + r * z) =
+    r⁻¹ * ProbabilityTheory.gaussianPDFReal (r * b) (a ^ 2).toNNReal z
+LSV.planarTriangularGaussianDensity_parabolic_rescale (x z : ℝ × ℝ) (bx byy a b c r : ℝ) (hr : 0 < r) :
+  LSV.planarTriangularGaussianDensity (x.1 + r ^ 2 * bx) (x.2 + r ^ 2 * byy) (r * a) (r * b) (r * c)
+      (x.1 + r * z.1, x.2 + r * z.2) =
+    (r ^ 2)⁻¹ * LSV.planarTriangularGaussianDensity (r * bx) (r * byy) a b c z
+LSV.planar_integral_comp_sub_smul (f : ℝ × ℝ → ℝ) (y : ℝ × ℝ) (r : ℝ) (hr : 0 < r) :
+  ∫ (z : ℝ × ℝ), f (y - r • z) = (r ^ 2)⁻¹ * ∫ (x : ℝ × ℝ), f x
+LSV.planarAdjointSourcePoint (y z : ℝ × ℝ) (r : ℝ) : ℝ × ℝ
+LSV.planarParabolicAdjointProfile (ρ bx byy a b c : ℝ × ℝ → ℝ) (r : ℝ) (y z : ℝ × ℝ) : ℝ
+LSV.planarParabolicAdjointProfile_integral (ρ bx byy a b c : ℝ × ℝ → ℝ) (r : ℝ) (hr : 0 < r) (y : ℝ × ℝ) :
+  ∫ (x : ℝ × ℝ),
+      ρ x *
+        LSV.planarTriangularGaussianDensity (x.1 + r ^ 2 * bx x) (x.2 + r ^ 2 * byy x) (r * a x) (r * b x) (r * c x) y =
+    ∫ (z : ℝ × ℝ), LSV.planarParabolicAdjointProfile ρ bx byy a b c r y z
+LSV.PlanarGaussianStep.adjointParabolicProfile (d : LSV.PlanarGaussianStep) (ρ : ℝ × ℝ → ℝ) (r : ℝ) (y z : ℝ × ℝ) : ℝ
+LSV.PlanarGaussianStep.integral_density_eq_adjointParabolicProfile (d : LSV.PlanarGaussianStep) (ρ : ℝ × ℝ → ℝ) (r : ℝ)
+  (hr : 0 < r) (y : ℝ × ℝ) : ∫ (x : ℝ × ℝ), ρ x * d.density x y = ∫ (z : ℝ × ℝ), d.adjointParabolicProfile ρ r y z
+LSV.PlanarCoefficientField.eulerAdjointDensity_eq_normalized_profile (d : LSV.PlanarCoefficientField) (t h : ℝ)
+  (hh : 0 < h) (ρ : ℝ × ℝ → ℝ) (hρ : Measurable ρ) (hρ₀ : ∀ (x : ℝ × ℝ), 0 ≤ ρ x) (y : ℝ × ℝ) :
+  d.eulerAdjointDensity t h (MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (ρ x)) y =
+    ∫ (z : ℝ × ℝ), (d.eulerStep t h).adjointParabolicProfile ρ (√h) y z
+LSV.planarCholesky_parabolic_scale (A C E r : ℝ) (hr : 0 < r) (i : Fin 3) :
+  LSV.planarCholesky (r ^ 2 * A) (r ^ 2 * C) (r ^ 2 * E) i = r * LSV.planarCholesky A C E i
+LSV.planarCholesky_normalized (A C E h : ℝ) (hh : 0 < h) (i : Fin 3) :
+  LSV.planarCholesky A C E i / √h = LSV.planarCholesky (A / h) (C / h) (E / h) i
+LSV.PlanarCoefficientField.eulerAveragedDrift (d : LSV.PlanarCoefficientField) (t h : ℝ) (i : Fin 2) (x : ℝ × ℝ) : ℝ
+LSV.PlanarCoefficientField.eulerAveragedCovariance (d : LSV.PlanarCoefficientField) (t h : ℝ) (i : Fin 3) (x : ℝ × ℝ) :
+  ℝ
+LSV.PlanarCoefficientField.eulerAveragedDrift_measurable (d : LSV.PlanarCoefficientField) (t h : ℝ) (i : Fin 2) :
+  Measurable (d.eulerAveragedDrift t h i)
+LSV.PlanarCoefficientField.eulerAveragedCovariance_measurable (d : LSV.PlanarCoefficientField) (t h : ℝ) (i : Fin 3) :
+  Measurable (d.eulerAveragedCovariance t h i)
+LSV.PlanarCoefficientField.eulerAveragedDrift_bound (d : LSV.PlanarCoefficientField) (t h K : ℝ) (hh : 0 < h)
+  (hb :
+    ∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioc t (t + h)), ∀ (i : Fin 2) (x : ℝ × ℝ), ‖d.drift i (s, x)‖ ≤ K)
+  (i : Fin 2) (x : ℝ × ℝ) : ‖d.eulerAveragedDrift t h i x‖ ≤ K
+LSV.PlanarCoefficientField.eulerAveragedCovariance_bound (d : LSV.PlanarCoefficientField) (t h K : ℝ) (hh : 0 < h)
+  (hb :
+    ∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioc t (t + h)),
+      ∀ (i : Fin 3) (x : ℝ × ℝ), ‖d.covariance i (s, x)‖ ≤ K)
+  (i : Fin 3) (x : ℝ × ℝ) : ‖d.eulerAveragedCovariance t h i x‖ ≤ K
+LSV.PlanarCoefficientField.eulerAveragedCovariance_elliptic (d : LSV.PlanarCoefficientField) (t h ε K : ℝ) (hh : 0 < h)
+  (hb :
+    ∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioc t (t + h)),
+      ∀ (i : Fin 3) (x : ℝ × ℝ), ‖d.covariance i (s, x)‖ ≤ K)
+  (hell :
+    ∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioc t (t + h)),
+      ∀ (x : ℝ × ℝ) (u v : ℝ),
+        ε * (u ^ 2 + v ^ 2) ≤
+          d.covariance 0 (s, x) * u ^ 2 + 2 * d.covariance 1 (s, x) * u * v + d.covariance 2 (s, x) * v ^ 2)
+  (x : ℝ × ℝ) (u v : ℝ) :
+  ε * (u ^ 2 + v ^ 2) ≤
+    d.eulerAveragedCovariance t h 0 x * u ^ 2 + 2 * d.eulerAveragedCovariance t h 1 x * u * v +
+      d.eulerAveragedCovariance t h 2 x * v ^ 2
+LSV.PlanarCoefficientField.eulerStep_adjointProfile_eq_cell_averages (d : LSV.PlanarCoefficientField) (t h : ℝ)
+  (hh : 0 < h) (ρ : ℝ × ℝ → ℝ) :
+  (d.eulerStep t h).adjointParabolicProfile ρ √h =
+    LSV.planarParabolicAdjointProfile ρ (d.eulerAveragedDrift t h 0) (d.eulerAveragedDrift t h 1)
+      (fun x =>
+        LSV.planarCholesky (d.eulerAveragedCovariance t h 0 x) (d.eulerAveragedCovariance t h 1 x)
+          (d.eulerAveragedCovariance t h 2 x) 0)
+      (fun x =>
+        LSV.planarCholesky (d.eulerAveragedCovariance t h 0 x) (d.eulerAveragedCovariance t h 1 x)
+          (d.eulerAveragedCovariance t h 2 x) 1)
+      (fun x =>
+        LSV.planarCholesky (d.eulerAveragedCovariance t h 0 x) (d.eulerAveragedCovariance t h 1 x)
+          (d.eulerAveragedCovariance t h 2 x) 2)
+      √h
+LSV.planarCholesky_uniform_parameter_bounds (A C E ε K : ℝ) (hε : 0 < ε) (hK : 0 ≤ K) (hA : ‖A‖ ≤ K) (hC : ‖C‖ ≤ K)
+  (hE : ‖E‖ ≤ K) (hell : ∀ (u v : ℝ), ε * (u ^ 2 + v ^ 2) ≤ A * u ^ 2 + 2 * C * u * v + E * v ^ 2) :
+  √ε ≤ LSV.planarCholesky A C E 0 ∧
+    LSV.planarCholesky A C E 0 ≤ √K ∧
+      ‖LSV.planarCholesky A C E 1‖ ≤ K / √ε ∧ √ε ≤ LSV.planarCholesky A C E 2 ∧ LSV.planarCholesky A C E 2 ≤ √K
+LSV.PlanarCoefficientField.eulerAveragedCovariance_parameter_bounds (d : LSV.PlanarCoefficientField) (t h ε K : ℝ)
+  (hh : 0 < h) (hε : 0 < ε) (hK : 0 ≤ K)
+  (hb :
+    ∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioc t (t + h)),
+      ∀ (i : Fin 3) (x : ℝ × ℝ), ‖d.covariance i (s, x)‖ ≤ K)
+  (hell :
+    ∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioc t (t + h)),
+      ∀ (x : ℝ × ℝ) (u v : ℝ),
+        ε * (u ^ 2 + v ^ 2) ≤
+          d.covariance 0 (s, x) * u ^ 2 + 2 * d.covariance 1 (s, x) * u * v + d.covariance 2 (s, x) * v ^ 2)
+  (x : ℝ × ℝ) :
+  have L :=
+    LSV.planarCholesky (d.eulerAveragedCovariance t h 0 x) (d.eulerAveragedCovariance t h 1 x)
+      (d.eulerAveragedCovariance t h 2 x);
+  √ε ≤ L 0 ∧ L 0 ≤ √K ∧ ‖L 1‖ ≤ K / √ε ∧ √ε ≤ L 2 ∧ L 2 ≤ √K
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_normalized_parameters_uniform
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (m : ℕ) :
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (t h : ℝ),
+        0 < h →
+          ∀ (x : ℝ × ℝ),
+            have F := C.localizedGaussianField H ε m;
+            have L :=
+              LSV.planarCholesky (F.eulerAveragedCovariance t h 0 x) (F.eulerAveragedCovariance t h 1 x)
+                (F.eulerAveragedCovariance t h 2 x);
+            (∀ (i : Fin 2), ‖F.eulerAveragedDrift t h i x‖ ≤ K) ∧
+              (∀ (i : Fin 3), ‖F.eulerAveragedCovariance t h i x‖ ≤ K) ∧
+                √ε ≤ L 0 ∧ L 0 ≤ √K ∧ ‖L 1‖ ≤ K / √ε ∧ √ε ≤ L 2 ∧ L 2 ≤ √K
+LSV.SpatialC1BoundAt (f : ℝ × ℝ → ℝ) (z : ℝ × ℝ) (B : ℝ) : Prop
+LSV.SpatialC1BoundAt.nonnegative {f : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {B : ℝ} (h : LSV.SpatialC1BoundAt f z B) : 0 ≤ B
+LSV.SpatialC1BoundAt.mono {f : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {B D : ℝ} (h : LSV.SpatialC1BoundAt f z B) (hBD : B ≤ D) :
+  LSV.SpatialC1BoundAt f z D
+LSV.SpatialC1BoundAt.sub {f g : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {B D : ℝ} (hf : LSV.SpatialC1BoundAt f z B)
+  (hg : LSV.SpatialC1BoundAt g z D) : LSV.SpatialC1BoundAt (fun x => f x - g x) z (B + D)
+LSV.SpatialC1BoundAt.mul {f g : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {B D : ℝ} (hf : LSV.SpatialC1BoundAt f z B)
+  (hg : LSV.SpatialC1BoundAt g z D) : LSV.SpatialC1BoundAt (fun x => f x * g x) z (2 * B * D)
+LSV.SpatialC1BoundAt.div {f g : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {B D : ℝ} (hf : LSV.SpatialC1BoundAt f z B)
+  (hg : LSV.SpatialC1BoundAt g z D) (c : ℝ) (hc : 0 < c) (hgc : c ≤ g z) :
+  LSV.SpatialC1BoundAt (fun x => f x / g x) z (B * D / c ^ 2 + B / c)
+LSV.spatialQuotientJet_C1_bound (c B : ℝ) (hc : 0 < c) (hB : 0 ≤ B) :
+  ∃ U,
+    0 ≤ U ∧
+      ∀ (N D : Fin 6 → ℝ × ℝ → ℝ) (z : ℝ × ℝ) (M : ℝ),
+        0 ≤ M →
+          c ≤ D 0 z →
+            (∀ (i : Fin 6), LSV.SpatialC1BoundAt (N i) z (B * M)) →
+              (∀ (i : Fin 6), LSV.SpatialC1BoundAt (D i) z B) →
+                ∀ (i : Fin 6),
+                  LSV.SpatialC1BoundAt (fun y => LSV.spatialQuotientJet (fun j => N j y) (fun j => D j y) i) z (U * M)
+LSV.spatialGaussianConditionalWeight_uniform_C3_bound (lo hi : ℝ) (hlo : 0 < lo) (c : ℝ) (hc : 0 < c) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (μ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)),
+        ∀ A ∈ Set.Icc lo hi,
+          ∀ (f : ℝ × ℝ → ℝ),
+            Measurable f →
+              MeasureTheory.Integrable f ↑μ →
+                ∀ (z : ℝ × ℝ),
+                  c ≤ LSV.spatialGaussianLawDensity μ A z →
+                    ∀ (i : Fin 6),
+                      ‖LSV.spatialTestJet (LSV.spatialGaussianConditionalWeight μ A f) i z‖ ≤
+                          B * ∫ (y : ℝ × ℝ), ‖f y‖ ∂↑μ ∧
+                        ‖fderiv ℝ (LSV.spatialTestJet (LSV.spatialGaussianConditionalWeight μ A f) i) z‖ ≤
+                          B * ∫ (y : ℝ × ℝ), ‖f y‖ ∂↑μ
+LSV.spatialTestJet_contDiff_one_of_contDiff_three (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 3 f) (i : Fin 6) :
+  ContDiff ℝ 1 (LSV.spatialTestJet f i)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCoefficient_local_C3_budget
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (S : Set (ℝ × ℝ)) (hS : IsCompact S) (f : ℝ × ℝ × ℝ → ℝ) (hf : Measurable f)
+  (hi : MeasureTheory.Integrable f ((LSV.compactTimeMeasure d.T).compProd (LSV.narrowContinuousKernel C.law ⋯))) :
+  MeasureTheory.Integrable (C.coefficientLawNorm f) (LSV.compactTimeMeasure d.T) ∧
+    ∃ B,
+      0 ≤ B ∧
+        ∀ᵐ (t : ℝ) ∂LSV.compactTimeMeasure d.T,
+          ∀ (j : Fin 6),
+            ∀ z ∈ S,
+              ‖LSV.spatialTestJet (fun y => C.timeGaussianCoefficient ε f (t, y)) j z‖ ≤ B * C.coefficientLawNorm f t ∧
+                ‖fderiv ℝ (LSV.spatialTestJet (fun y => C.timeGaussianCoefficient ε f (t, y)) j) z‖ ≤
+                  B * C.coefficientLawNorm f t
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCoefficients_uniform_local_C3_budget
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (S : Set (ℝ × ℝ))
+  (hS : IsCompact S) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ᵐ (t : ℝ) ∂LSV.compactTimeMeasure d.T,
+        ∀ (i : Fin 4) (j : Fin 6),
+          ∀ z ∈ S,
+            ‖LSV.spatialTestJet (fun y => C.timeGaussianCoefficient ε (C.generatorCoefficientVector i) (t, y)) j z‖ ≤
+                B ∧
+              ‖fderiv ℝ
+                    (LSV.spatialTestJet (fun y => C.timeGaussianCoefficient ε (C.generatorCoefficientVector i) (t, y))
+                      j)
+                    z‖ ≤
+                B
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCoefficients_uniform_local_jet_lipschitz
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (S : Set (ℝ × ℝ))
+  (hS : IsCompact S) (hSc : Convex ℝ S) :
+  ∃ B,
+    ∀ᵐ (t : ℝ) ∂LSV.compactTimeMeasure d.T,
+      ∀ (i : Fin 4) (j : Fin 6),
+        LipschitzOnWith B
+          (LSV.spatialTestJet (fun y => C.timeGaussianCoefficient ε (C.generatorCoefficientVector i) (t, y)) j) S
+LSV.spatialTestJet_eq_of_eventuallyEq {f g : ℝ × ℝ → ℝ} {z : ℝ × ℝ} (h : f =ᶠ[nhds z] g) (i : Fin 6) :
+  LSV.spatialTestJet f i z = LSV.spatialTestJet g i z
+LSV.spatialDirectionalPartial_continuous (v : ℝ × ℝ) (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 1 f) :
+  Continuous (LSV.spatialDirectionalPartial v f)
+LSV.spatialTestJet_c2_continuous (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 2 f) (i : Fin 6) : Continuous (LSV.spatialTestJet f i)
+LSV.spatialTestJet_c2_integrable (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) (i : Fin 6) :
+  MeasureTheory.Integrable (LSV.spatialTestJet f i) MeasureTheory.volume
+LSV.spatialTestJet_tsupport_subset (f : ℝ × ℝ → ℝ) (i : Fin 6) : tsupport (LSV.spatialTestJet f i) ⊆ tsupport f
+LSV.spatialAdjointDensity_eq_of_eventuallyEq (b : Fin 2 → ℝ × ℝ → ℝ) (a : Fin 3 → ℝ × ℝ → ℝ) {p q : ℝ × ℝ → ℝ}
+  {z : ℝ × ℝ} (h : p =ᶠ[nhds z] q) : LSV.spatialAdjointDensity b a p z = LSV.spatialAdjointDensity b a q z
+LSV.spatialAdjointDensity_c2_integrable (b : Fin 2 → ℝ × ℝ → ℝ) (a : Fin 3 → ℝ × ℝ → ℝ) (p : ℝ × ℝ → ℝ)
+  (hb : ∀ (i : Fin 2), ContDiff ℝ 2 (b i)) (ha : ∀ (i : Fin 3), ContDiff ℝ 2 (a i)) (hp : ContDiff ℝ 2 p)
+  (hc : HasCompactSupport p) : MeasureTheory.Integrable (LSV.spatialAdjointDensity b a p) MeasureTheory.volume
+LSV.spatialAdjointBufferCutoff_eventually_one (n : ℕ) (z : ℝ × ℝ) (hz : ‖z‖ ≤ 2 * (↑n + 1)) :
+  LSV.spatialAdjointBufferCutoff n =ᶠ[nhds z] fun x => 1
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity {d : LSV.OriginalLSVCoefficientValues}
+  {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam} {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)}
+  (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (n : ℕ) (r : ℝ) (z : ℝ × ℝ) : ℝ
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_contDiff_two
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (n : ℕ) (r : ℝ) (hr : 0 ≤ r) : ContDiff ℝ 2 (C.timeGaussianCutoffDensity ε n r)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_compact
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (n : ℕ)
+  (r : ℝ) : HasCompactSupport (C.timeGaussianCutoffDensity ε n r)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_nonnegative
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (n : ℕ) (r : ℝ) (hr : 0 ≤ r) (z : ℝ × ℝ) : 0 ≤ C.timeGaussianCutoffDensity ε n r z
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_jet_integrable
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (n : ℕ) (r : ℝ) (hr : 0 ≤ r) (i : Fin 6) :
+  MeasureTheory.Integrable (LSV.spatialTestJet (C.timeGaussianCutoffDensity ε n r) i) MeasureTheory.volume
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_jet_tsupport
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (n : ℕ) (r : ℝ)
+  (i : Fin 6) : tsupport (LSV.spatialTestJet (C.timeGaussianCutoffDensity ε n r) i) ⊆ Metric.closedBall 0 (4 * (↑n + 1))
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_eventuallyEq
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (n : ℕ) (r : ℝ)
+  (z : ℝ × ℝ) (hz : ‖z‖ ≤ 2 * (↑n + 1)) :
+  C.timeGaussianCutoffDensity ε n r =ᶠ[nhds z] fun y => C.timeGaussianDensity ε (r, y)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_jet_eq
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (n : ℕ) (r : ℝ)
+  (z : ℝ × ℝ) (hz : ‖z‖ ≤ 2 * (↑n + 1)) (i : Fin 6) :
+  LSV.spatialTestJet (C.timeGaussianCutoffDensity ε n r) i z =
+    LSV.spatialTestJet (fun y => C.timeGaussianDensity ε (r, y)) i z
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource {d : LSV.OriginalLSVCoefficientValues}
+  {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam} {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)}
+  (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (n : ℕ) (r : ℝ) (w : ℝ × ℝ × ℝ) : ℝ
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_measurable
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
+  Measurable (C.timeGaussianCutoffSource ε n r)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_eq_adjoint
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
+  ∀ᵐ (t : ℝ) ∂LSV.compactTimeMeasure d.T,
+    ∀ (z : ℝ × ℝ),
+      C.timeGaussianCutoffSource ε n r (t, z) =
+        LSV.spatialAdjointDensity (fun i y => C.timeGaussianDrift ε i (t, y))
+          (fun i y => C.timeGaussianCovariance ε i (t, y)) (C.timeGaussianCutoffDensity ε n r) z
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_eq_strongSource
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n : ℕ) :
+  ∀ᵐ (t : ℝ) ∂LSV.compactTimeMeasure d.T,
+    ∀ (z : ℝ × ℝ), ‖z‖ ≤ 2 * (↑n + 1) → C.timeGaussianCutoffSource ε n t (t, z) = C.timeGaussianStrongSource ε (t, z)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_integrable_slices
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
+  ∀ᵐ (t : ℝ) ∂LSV.compactTimeMeasure d.T,
+    MeasureTheory.Integrable (fun z => C.timeGaussianCutoffSource ε n r (t, z)) MeasureTheory.volume
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_integrable
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (r : ℝ)
+  (hr : 0 ≤ r) :
+  MeasureTheory.Integrable (C.timeGaussianCutoffSource ε n r) ((LSV.compactTimeMeasure d.T).prod MeasureTheory.volume)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_freeze_identity
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
+  ∀ᵐ (t : ℝ) ∂LSV.compactTimeMeasure d.T,
+    ∀ (z : ℝ × ℝ),
+      ‖z‖ ≤ 2 * (↑n + 1) →
+        C.timeGaussianStrongSource ε (t, z) - C.timeGaussianCutoffSource ε n r (t, z) =
+          C.timeGaussianJetFreeze ε (C.timeGaussianRestrictedAdjoint ε (Metric.closedBall 0 (2 * (↑n + 1)))) r (t, z)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_localized_adjoint_eq
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (n : ℕ) (r t : ℝ) (ht : t ∈ Set.Icc 0 d.T)
+  (z : ℝ × ℝ) :
+  LSV.spatialAdjointDensity (fun i y => (C.localizedGaussianField H ε (4 * n + 3)).drift i (t, y))
+      (fun i y => (C.localizedGaussianField H ε (4 * n + 3)).covariance i (t, y)) (C.timeGaussianCutoffDensity ε n r)
+      z =
+    LSV.spatialAdjointDensity (fun i y => C.timeGaussianDrift ε i (t, y))
+      (fun i y => C.timeGaussianCovariance ε i (t, y)) (C.timeGaussianCutoffDensity ε n r) z
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_eq_localized_adjoint
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
+  ∀ᵐ (t : ℝ) ∂LSV.compactTimeMeasure d.T,
+    ∀ (z : ℝ × ℝ),
+      C.timeGaussianCutoffSource ε n r (t, z) =
+        LSV.spatialAdjointDensity (fun i y => (C.localizedGaussianField H ε (4 * n + 3)).drift i (t, y))
+          (fun i y => (C.localizedGaussianField H ε (4 * n + 3)).covariance i (t, y))
+          (C.timeGaussianCutoffDensity ε n r) z
+LSV.integrated_source_difference_bound (μ : MeasureTheory.Measure ℝ) [MeasureTheory.SFinite μ] (D : Set (ℝ × ℝ))
+  (hD : MeasurableSet D) (A G F : ℝ × ℝ × ℝ → ℝ) (hA : MeasureTheory.Integrable A (μ.prod MeasureTheory.volume))
+  (hG : MeasureTheory.Integrable G (μ.prod MeasureTheory.volume))
+  (hF : MeasureTheory.Integrable F (μ.prod MeasureTheory.volume))
+  (he : ∀ᵐ (s : ℝ) ∂μ, ∀ z ∈ D, G (s, z) - A (s, z) = F (s, z)) :
+  ∫ (z : ℝ × ℝ) in D, |∫ (s : ℝ), A (s, z) ∂μ - ∫ (s : ℝ), G (s, z) ∂μ| ≤ ∫ (s : ℝ), ∫ (z : ℝ × ℝ), |F (s, z)| ∂μ
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerSpatialResidual
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (n j k : ℕ) : ℝ
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerSpatialResidualSum
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (n j : ℕ) : ℝ
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerSpatialResidual_nonnegative
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (n j k : ℕ) :
+  0 ≤ C.localizedGaussianEulerSpatialResidual H ε n j k
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_integrable
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n j k : ℕ) :
+  MeasureTheory.Integrable (C.localizedGaussianEulerNearDensity H ε n j k) MeasureTheory.volume
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_near_error_le_spatial_freeze
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n j k : ℕ)
+  (hk : k ≤ j) :
+  C.localizedGaussianEulerNearError H ε n j k ≤
+    C.localizedGaussianEulerSpatialResidual H ε n j k +
+      ∫ (s : ℝ) in Set.Ioc (↑k * LSV.planarEulerMesh d.T j) ((↑k + 1) * LSV.planarEulerMesh d.T j),
+        ∫ (z : ℝ × ℝ),
+          |C.timeGaussianJetFreeze ε (C.timeGaussianRestrictedAdjoint ε (Metric.closedBall 0 (2 * (↑n + 1))))
+              (↑k * LSV.planarEulerMesh d.T j) (s, z)|
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_near_error_sum_le_spatial_freeze
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n j : ℕ) :
+  C.localizedGaussianEulerNearErrorSum H ε n j ≤
+    C.localizedGaussianEulerSpatialResidualSum H ε n j +
+      C.timeGaussianJetFreezeError ε (C.timeGaussianRestrictedAdjoint ε (Metric.closedBall 0 (2 * (↑n + 1)))) j
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_near_error_tendsto_of_spatial_residual
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ)
+  (hsp : Filter.Tendsto (C.localizedGaussianEulerSpatialResidualSum H ε n) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (C.localizedGaussianEulerNearErrorSum H ε n) Filter.atTop (nhds 0)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianDensity_contDiff_three
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (r : ℝ) (hr : 0 ≤ r) : ContDiff ℝ 3 fun z => C.timeGaussianDensity ε (r, z)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_contDiff_three
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (n : ℕ) (r : ℝ) (hr : 0 ≤ r) : ContDiff ℝ 3 (C.timeGaussianCutoffDensity ε n r)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_iteratedFDeriv_integrable
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (n : ℕ) (r : ℝ) (hr : 0 ≤ r) (m : ℕ) (hm : m ≤ 3) :
+  MeasureTheory.Integrable (iteratedFDeriv ℝ m (C.timeGaussianCutoffDensity ε n r)) MeasureTheory.volume
+LSV.planarAdjointMomentMonomial : Fin 6 → ℝ × ℝ → ℝ
+LSV.planarAdjointMomentValues (mx my a b c : ℝ) : Fin 6 → ℝ
+LSV.PlanarGaussianStep.density_mul_integrable_iff (d : LSV.PlanarGaussianStep) (x : ℝ × ℝ) (ha : d.lowerXX x ≠ 0)
+  (hc : d.lowerYY x ≠ 0) (f : ℝ × ℝ → ℝ) :
+  MeasureTheory.Integrable (fun z => d.density x z * f z) MeasureTheory.volume ↔ MeasureTheory.Integrable f (d.kernel x)
+LSV.planarTriangularGaussianDensity_moments (mx my a b c : ℝ) (ha : a ≠ 0) (hc : c ≠ 0) (i : Fin 6) :
+  MeasureTheory.Integrable
+      (fun z => LSV.planarTriangularGaussianDensity mx my a b c z * LSV.planarAdjointMomentMonomial i z)
+      MeasureTheory.volume ∧
+    ∫ (z : ℝ × ℝ), LSV.planarTriangularGaussianDensity mx my a b c z * LSV.planarAdjointMomentMonomial i z =
+      LSV.planarAdjointMomentValues mx my a b c i
+LSV.planarAdjointGaussianSource (ρ mx my a b c : ℝ × ℝ → ℝ) (x z : ℝ × ℝ) : ℝ
+LSV.planarAdjointGaussianSource_moments (ρ mx my a b c : ℝ × ℝ → ℝ) (x : ℝ × ℝ) (ha : a x ≠ 0) (hc : c x ≠ 0)
+  (i : Fin 6) :
+  MeasureTheory.Integrable
+      (fun z => LSV.planarAdjointGaussianSource ρ mx my a b c x z * LSV.planarAdjointMomentMonomial i z)
+      MeasureTheory.volume ∧
+    ∫ (z : ℝ × ℝ), LSV.planarAdjointGaussianSource ρ mx my a b c x z * LSV.planarAdjointMomentMonomial i z =
+      ρ x * LSV.planarAdjointMomentValues (mx x) (my x) (a x) (b x) (c x) i
+LSV.gaussianPDFReal_contDiff_mean_scale.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : WithTop ℕ∞}
+  (m a u : E → ℝ) (hm : ContDiff ℝ n m) (ha : ContDiff ℝ n a) (hu : ContDiff ℝ n u) (ha0 : ∀ (x : E), a x ≠ 0) :
+  ContDiff ℝ n fun x => ProbabilityTheory.gaussianPDFReal (m x) (a x ^ 2).toNNReal (u x)
+LSV.planarTriangularGaussianDensity_contDiff_parameters.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {n : WithTop ℕ∞} (mx my a b c u v : E → ℝ) (hmx : ContDiff ℝ n mx) (hmy : ContDiff ℝ n my) (ha : ContDiff ℝ n a)
+  (hb : ContDiff ℝ n b) (hc : ContDiff ℝ n c) (hu : ContDiff ℝ n u) (hv : ContDiff ℝ n v) (ha0 : ∀ (x : E), a x ≠ 0)
+  (hc0 : ∀ (x : E), c x ≠ 0) :
+  ContDiff ℝ n fun x => LSV.planarTriangularGaussianDensity (mx x) (my x) (a x) (b x) (c x) (u x, v x)
+LSV.planarAdjointGaussianSource_contDiff {n : WithTop ℕ∞} (ρ mx my a b c : ℝ × ℝ → ℝ) (hρ : ContDiff ℝ n ρ)
+  (hmx : ContDiff ℝ n mx) (hmy : ContDiff ℝ n my) (ha : ContDiff ℝ n a) (hb : ContDiff ℝ n b) (hc : ContDiff ℝ n c)
+  (ha0 : ∀ (x : ℝ × ℝ), a x ≠ 0) (hc0 : ∀ (x : ℝ × ℝ), c x ≠ 0) (z : ℝ × ℝ) :
+  ContDiff ℝ n fun x => LSV.planarAdjointGaussianSource ρ mx my a b c x z
+LSV.planarAdjointGaussianSource_hasCompactSupport (ρ mx my a b c : ℝ × ℝ → ℝ) (hρ : HasCompactSupport ρ) (z : ℝ × ℝ) :
+  HasCompactSupport fun x => LSV.planarAdjointGaussianSource ρ mx my a b c x z
+LSV.planarAdjointSourceRemainder (F : ℝ × ℝ → ℝ × ℝ → ℝ) (r : ℝ) (y z : ℝ × ℝ) : ℝ
+LSV.planarAdjointSourceRemainder_eq_integral (F : ℝ × ℝ → ℝ × ℝ → ℝ) (hF : ∀ (z : ℝ × ℝ), ContDiff ℝ 3 fun x => F x z)
+  (r : ℝ) (y z : ℝ × ℝ) :
+  LSV.planarAdjointSourceRemainder F r y z =
+    (∫ (u : ℝ) in 0..1, (1 - u) ^ 2 * (iteratedFDeriv ℝ 3 (fun x => F x z) (y - u • r • z)) fun x => -r • z) / 2
+LSV.planarAdjointGaussianSource_taylor (ρ mx my a b c : ℝ × ℝ → ℝ) (hρ : ContDiff ℝ 3 ρ) (hmx : ContDiff ℝ 3 mx)
+  (hmy : ContDiff ℝ 3 my) (ha : ContDiff ℝ 3 a) (hb : ContDiff ℝ 3 b) (hc : ContDiff ℝ 3 c)
+  (ha0 : ∀ (x : ℝ × ℝ), a x ≠ 0) (hc0 : ∀ (x : ℝ × ℝ), c x ≠ 0) (r : ℝ) (y z : ℝ × ℝ) :
+  LSV.planarAdjointSourceRemainder (LSV.planarAdjointGaussianSource ρ mx my a b c) r y z =
+    (∫ (u : ℝ) in 0..1,
+        (1 - u) ^ 2 *
+          (iteratedFDeriv ℝ 3 (fun x => LSV.planarAdjointGaussianSource ρ mx my a b c x z) (y - u • r • z)) fun x =>
+            -r • z) /
+      2
+LSV.planarTaylorTranslationRemainder (f : ℝ × ℝ → ℝ) (v x : ℝ × ℝ) : ℝ
+LSV.planarTaylorTranslationRemainder_integral (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 3 f) (v x : ℝ × ℝ) :
+  LSV.planarTaylorTranslationRemainder f v x =
+    (∫ (u : ℝ) in 0..1, (1 - u) ^ 2 * (iteratedFDeriv ℝ 3 f (x + u • v)) fun x => v) / 2
+LSV.planarTaylorTranslationRemainder_L1 (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 3 f)
+  (hi : MeasureTheory.Integrable (iteratedFDeriv ℝ 3 f) MeasureTheory.volume) (v : ℝ × ℝ) :
+  MeasureTheory.Integrable (LSV.planarTaylorTranslationRemainder f v) MeasureTheory.volume ∧
+    ∫ (x : ℝ × ℝ), |LSV.planarTaylorTranslationRemainder f v x| ≤ ‖v‖ ^ 3 / 2 * ∫ (x : ℝ × ℝ), ‖iteratedFDeriv ℝ 3 f x‖
+LSV.planarAdjointGaussianSource_remainder_L1 (ρ mx my a b c : ℝ × ℝ → ℝ) (hρ : ContDiff ℝ 3 ρ)
+  (hρc : HasCompactSupport ρ) (hmx : ContDiff ℝ 3 mx) (hmy : ContDiff ℝ 3 my) (ha : ContDiff ℝ 3 a)
+  (hb : ContDiff ℝ 3 b) (hc : ContDiff ℝ 3 c) (ha0 : ∀ (x : ℝ × ℝ), a x ≠ 0) (hc0 : ∀ (x : ℝ × ℝ), c x ≠ 0) (r : ℝ)
+  (z : ℝ × ℝ) :
+  MeasureTheory.Integrable
+      (fun y => LSV.planarAdjointSourceRemainder (LSV.planarAdjointGaussianSource ρ mx my a b c) r y z)
+      MeasureTheory.volume ∧
+    ∫ (y : ℝ × ℝ), |LSV.planarAdjointSourceRemainder (LSV.planarAdjointGaussianSource ρ mx my a b c) r y z| ≤
+      |r| ^ 3 * ‖z‖ ^ 3 / 2 *
+        ∫ (x : ℝ × ℝ), ‖iteratedFDeriv ℝ 3 (fun w => LSV.planarAdjointGaussianSource ρ mx my a b c w z) x‖
+LSV.PlanarCoefficientField.eulerAveragedDrift_gaussian_mean_bound (d : LSV.PlanarCoefficientField) (t h T K : ℝ)
+  (hh : 0 < h) (hhT : h ≤ T) (hK : 0 ≤ K)
+  (hb :
+    ∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioc t (t + h)), ∀ (i : Fin 2) (x : ℝ × ℝ), ‖d.drift i (s, x)‖ ≤ K)
+  (i : Fin 2) (x : ℝ × ℝ) : ‖√h * d.eulerAveragedDrift t h i x‖ ≤ √T * K
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_normalized_means_uniform
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (m : ℕ) :
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (t h : ℝ),
+        0 < h →
+          h ≤ d.T →
+            ∀ (i : Fin 2) (x : ℝ × ℝ), ‖√h * (C.localizedGaussianField H ε m).eulerAveragedDrift t h i x‖ ≤ √d.T * K
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianLaw_cutoff_density
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
+  ((↑(C.timeGaussianLaw ε r)).withDensity fun z => ENNReal.ofReal (LSV.spatialAdjointBufferCutoff n z)) =
+    MeasureTheory.volume.withDensity fun z => ENNReal.ofReal (C.timeGaussianCutoffDensity ε n r z)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_eq_source_integral
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n j k : ℕ) (y : ℝ × ℝ) :
+  C.localizedGaussianEulerNearDensity H ε n j k y =
+    ∫ (x : ℝ × ℝ),
+      C.timeGaussianCutoffDensity ε n (↑k * LSV.planarEulerMesh d.T j) x *
+        ((C.localizedGaussianField H ε (4 * n + 3)).eulerStep (↑k * LSV.planarEulerMesh d.T j)
+              (LSV.planarEulerMesh d.T j)).density
+          x y
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_eq_normalized_profile
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n j k : ℕ) (y : ℝ × ℝ) :
+  C.localizedGaussianEulerNearDensity H ε n j k y =
+    ∫ (z : ℝ × ℝ),
+      ((C.localizedGaussianField H ε (4 * n + 3)).eulerStep (↑k * LSV.planarEulerMesh d.T j)
+            (LSV.planarEulerMesh d.T j)).adjointParabolicProfile
+        (C.timeGaussianCutoffDensity ε n (↑k * LSV.planarEulerMesh d.T j)) (√(LSV.planarEulerMesh d.T j)) y z
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_eq_normalized_source
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n j k : ℕ) (y : ℝ × ℝ) :
+  have F := C.localizedGaussianField H ε (4 * n + 3);
+  have t := ↑k * LSV.planarEulerMesh d.T j;
+  have h := LSV.planarEulerMesh d.T j;
+  have L := fun i x =>
+    LSV.planarCholesky (F.eulerAveragedCovariance t h 0 x) (F.eulerAveragedCovariance t h 1 x)
+      (F.eulerAveragedCovariance t h 2 x) i;
+  C.localizedGaussianEulerNearDensity H ε n j k y =
+    ∫ (z : ℝ × ℝ),
+      LSV.planarAdjointGaussianSource (C.timeGaussianCutoffDensity ε n t) (fun x => √h * F.eulerAveragedDrift t h 0 x)
+        (fun x => √h * F.eulerAveragedDrift t h 1 x) (L 0) (L 1) (L 2) (y - √h • z) z
+LSV.SpatialC1BoundAt.add {f g : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {B D : ℝ} (hf : LSV.SpatialC1BoundAt f z B)
+  (hg : LSV.SpatialC1BoundAt g z D) : LSV.SpatialC1BoundAt (fun x => f x + g x) z (B + D)
+LSV.SpatialC1BoundAt.const_mul {f : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {B : ℝ} (hf : LSV.SpatialC1BoundAt f z B) (a : ℝ) :
+  LSV.SpatialC1BoundAt (fun x => a * f x) z (|a| * B)
+LSV.SpatialC1BoundAt.const (a : ℝ) (z : ℝ × ℝ) : LSV.SpatialC1BoundAt (fun x => a) z |a|
+LSV.spatialTestJet_product_C1_bound (f g : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g) (z : ℝ × ℝ) (A B : ℝ)
+  (hfj : ∀ (j : Fin 6), LSV.SpatialC1BoundAt (LSV.spatialTestJet f j) z A)
+  (hgj : ∀ (j : Fin 6), LSV.SpatialC1BoundAt (LSV.spatialTestJet g j) z B) (j : Fin 6) :
+  LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun x => f x * g x) j) z (8 * A * B)
+LSV.spatialSmoothCutoff_uniform_C3_bound (m : ℕ) :
+  ∃ A, 0 ≤ A ∧ ∀ (j : Fin 6) (z : ℝ × ℝ), LSV.SpatialC1BoundAt (LSV.spatialTestJet (LSV.spatialSmoothCutoff m) j) z A
+LSV.spatialSmoothCutoff_product_uniform_C3_budget (m : ℕ) (B : ℝ) (hB : 0 ≤ B) :
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (f : ℝ × ℝ → ℝ),
+        ContDiff ℝ 3 f →
+          (∀ (j : Fin 6),
+              ∀ z ∈ tsupport (LSV.spatialSmoothCutoff m),
+                ‖LSV.spatialTestJet f j z‖ ≤ B ∧ ‖fderiv ℝ (LSV.spatialTestJet f j) z‖ ≤ B) →
+            ∀ (j : Fin 6) (z : ℝ × ℝ),
+              LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun y => LSV.spatialSmoothCutoff m y * f y) j) z K
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianCoefficient_uniform_global_C3_budget
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (m : ℕ) :
+  ∃ K,
+    0 ≤ K ∧
+      ∀ᵐ (t : ℝ),
+        ∀ (i : Fin 4),
+          (ContDiff ℝ 3 fun z => C.localizedGaussianCoefficient ε m i (t, z)) ∧
+            ∀ (j : Fin 6) (z : ℝ × ℝ),
+              LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun y => C.localizedGaussianCoefficient ε m i (t, y)) j) z K
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianField_uniform_global_C3_budget
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (m : ℕ) :
+  ∃ K,
+    0 ≤ K ∧
+      ∀ᵐ (t : ℝ),
+        (∀ (i : Fin 2),
+            (ContDiff ℝ 3 fun z => (C.localizedGaussianField H ε m).drift i (t, z)) ∧
+              ∀ (j : Fin 6) (z : ℝ × ℝ),
+                LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun y => (C.localizedGaussianField H ε m).drift i (t, y)) j) z
+                  K) ∧
+          ∀ (i : Fin 3),
+            (ContDiff ℝ 3 fun z => (C.localizedGaussianField H ε m).covariance i (t, z)) ∧
+              ∀ (j : Fin 6) (z : ℝ × ℝ),
+                LSV.SpatialC1BoundAt
+                  (LSV.spatialTestJet (fun y => (C.localizedGaussianField H ε m).covariance i (t, y)) j) z K
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianField_uniform_global_jet_lipschitz
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (m : ℕ) :
+  ∃ K,
+    ∀ᵐ (t : ℝ),
+      (∀ (i : Fin 2) (j : Fin 6),
+          LipschitzWith K (LSV.spatialTestJet (fun z => (C.localizedGaussianField H ε m).drift i (t, z)) j)) ∧
+        ∀ (i : Fin 3) (j : Fin 6),
+          LipschitzWith K (LSV.spatialTestJet (fun z => (C.localizedGaussianField H ε m).covariance i (t, z)) j)
+LSV.spatialDirectionalPartial_time_aestronglyMeasurable (μ : MeasureTheory.Measure ℝ) (f : ℝ → ℝ × ℝ → ℝ)
+  (hm : ∀ (z : ℝ × ℝ), MeasureTheory.AEStronglyMeasurable (fun t => f t z) μ)
+  (hd : ∀ᵐ (t : ℝ) ∂μ, Differentiable ℝ (f t)) (v z : ℝ × ℝ) :
+  MeasureTheory.AEStronglyMeasurable (fun t => LSV.spatialDirectionalPartial v (f t) z) μ
+LSV.spatialFDeriv_time_aestronglyMeasurable (μ : MeasureTheory.Measure ℝ) (f : ℝ → ℝ × ℝ → ℝ)
+  (hm : ∀ (z : ℝ × ℝ), MeasureTheory.AEStronglyMeasurable (fun t => f t z) μ)
+  (hd : ∀ᵐ (t : ℝ) ∂μ, Differentiable ℝ (f t)) (z : ℝ × ℝ) :
+  MeasureTheory.AEStronglyMeasurable (fun t => fderiv ℝ (f t) z) μ
+LSV.spatialIntegral_contDiff_one (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] (f : ℝ → ℝ × ℝ → ℝ)
+  (hm : ∀ (z : ℝ × ℝ), MeasureTheory.AEStronglyMeasurable (fun t => f t z) μ) (B : ℝ)
+  (hb : ∀ᵐ (t : ℝ) ∂μ, ContDiff ℝ 1 (f t) ∧ ∀ (z : ℝ × ℝ), ‖f t z‖ ≤ B ∧ ‖fderiv ℝ (f t) z‖ ≤ B) :
+  (ContDiff ℝ 1 fun z => ∫ (t : ℝ), f t z ∂μ) ∧
+    ∀ (z : ℝ × ℝ),
+      fderiv ℝ (fun y => ∫ (t : ℝ), f t y ∂μ) z = ∫ (t : ℝ), fderiv ℝ (f t) z ∂μ ∧
+        LSV.SpatialC1BoundAt (fun y => ∫ (t : ℝ), f t y ∂μ) z (μ.real Set.univ * B)
+LSV.spatialTestJet_time_aestronglyMeasurable (μ : MeasureTheory.Measure ℝ) (f : ℝ → ℝ × ℝ → ℝ)
+  (hm : ∀ (z : ℝ × ℝ), MeasureTheory.AEStronglyMeasurable (fun t => f t z) μ) (hr : ∀ᵐ (t : ℝ) ∂μ, ContDiff ℝ 3 (f t))
+  (j : Fin 6) (z : ℝ × ℝ) : MeasureTheory.AEStronglyMeasurable (fun t => LSV.spatialTestJet (f t) j z) μ
+LSV.spatialTestJet_fderiv_time_aestronglyMeasurable (μ : MeasureTheory.Measure ℝ) (f : ℝ → ℝ × ℝ → ℝ)
+  (hm : ∀ (z : ℝ × ℝ), MeasureTheory.AEStronglyMeasurable (fun t => f t z) μ) (hr : ∀ᵐ (t : ℝ) ∂μ, ContDiff ℝ 3 (f t))
+  (j : Fin 6) (z : ℝ × ℝ) : MeasureTheory.AEStronglyMeasurable (fun t => fderiv ℝ (LSV.spatialTestJet (f t) j) z) μ
+LSV.spatialIntegral_directional_eq (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] (f : ℝ → ℝ × ℝ → ℝ)
+  (hm : ∀ (z : ℝ × ℝ), MeasureTheory.AEStronglyMeasurable (fun t => f t z) μ) (B : ℝ)
+  (hb : ∀ᵐ (t : ℝ) ∂μ, ContDiff ℝ 1 (f t) ∧ ∀ (z : ℝ × ℝ), ‖f t z‖ ≤ B ∧ ‖fderiv ℝ (f t) z‖ ≤ B) (v z : ℝ × ℝ) :
+  LSV.spatialDirectionalPartial v (fun y => ∫ (t : ℝ), f t y ∂μ) z =
+    ∫ (t : ℝ), LSV.spatialDirectionalPartial v (f t) z ∂μ
+LSV.spatialIntegral_contDiff_three (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] (f : ℝ → ℝ × ℝ → ℝ)
+  (hm : ∀ (z : ℝ × ℝ), MeasureTheory.AEStronglyMeasurable (fun t => f t z) μ) (K : ℝ)
+  (hb :
+    ∀ᵐ (t : ℝ) ∂μ,
+      ContDiff ℝ 3 (f t) ∧ ∀ (j : Fin 6) (z : ℝ × ℝ), LSV.SpatialC1BoundAt (LSV.spatialTestJet (f t) j) z K) :
+  (ContDiff ℝ 3 fun z => ∫ (t : ℝ), f t z ∂μ) ∧
+    (∀ (j : Fin 6),
+        LSV.spatialTestJet (fun z => ∫ (t : ℝ), f t z ∂μ) j = fun z => ∫ (t : ℝ), LSV.spatialTestJet (f t) j z ∂μ) ∧
+      ∀ (j : Fin 6) (z : ℝ × ℝ),
+        fderiv ℝ (LSV.spatialTestJet (fun y => ∫ (t : ℝ), f t y ∂μ) j) z =
+            ∫ (t : ℝ), fderiv ℝ (LSV.spatialTestJet (f t) j) z ∂μ ∧
+          LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun y => ∫ (t : ℝ), f t y ∂μ) j) z (μ.real Set.univ * K)
+LSV.planarCellAverage_contDiff_three (f : ℝ × ℝ × ℝ → ℝ) (hf : Measurable f) (K : ℝ)
+  (hb :
+    ∀ᵐ (s : ℝ),
+      (ContDiff ℝ 3 fun z => f (s, z)) ∧
+        ∀ (j : Fin 6) (z : ℝ × ℝ), LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun y => f (s, y)) j) z K)
+  (t h : ℝ) (hh : 0 < h) :
+  (ContDiff ℝ 3 fun z => LSV.planarCellIntegral f t h z / h) ∧
+    (∀ (j : Fin 6) (z : ℝ × ℝ),
+        LSV.spatialTestJet (fun y => LSV.planarCellIntegral f t h y / h) j z =
+          (∫ (s : ℝ) in Set.Ioc t (t + h), LSV.spatialTestJet (fun y => f (s, y)) j z) / h) ∧
+      ∀ (j : Fin 6) (z : ℝ × ℝ),
+        fderiv ℝ (LSV.spatialTestJet (fun y => LSV.planarCellIntegral f t h y / h) j) z =
+            h⁻¹ • ∫ (s : ℝ) in Set.Ioc t (t + h), fderiv ℝ (LSV.spatialTestJet (fun y => f (s, y)) j) z ∧
+          LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun y => LSV.planarCellIntegral f t h y / h) j) z K
+LSV.PlanarCoefficientField.eulerAveragedCoefficients_uniform_C3 (d : LSV.PlanarCoefficientField) (K : ℝ)
+  (hb :
+    ∀ᵐ (s : ℝ),
+      (∀ (i : Fin 2),
+          (ContDiff ℝ 3 fun z => d.drift i (s, z)) ∧
+            ∀ (j : Fin 6) (z : ℝ × ℝ), LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun y => d.drift i (s, y)) j) z K) ∧
+        ∀ (i : Fin 3),
+          (ContDiff ℝ 3 fun z => d.covariance i (s, z)) ∧
+            ∀ (j : Fin 6) (z : ℝ × ℝ), LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun y => d.covariance i (s, y)) j) z K)
+  (t h : ℝ) :
+  0 < h →
+    (∀ (i : Fin 2),
+        ContDiff ℝ 3 (d.eulerAveragedDrift t h i) ∧
+          ∀ (j : Fin 6) (z : ℝ × ℝ), LSV.SpatialC1BoundAt (LSV.spatialTestJet (d.eulerAveragedDrift t h i) j) z K) ∧
+      ∀ (i : Fin 3),
+        ContDiff ℝ 3 (d.eulerAveragedCovariance t h i) ∧
+          ∀ (j : Fin 6) (z : ℝ × ℝ), LSV.SpatialC1BoundAt (LSV.spatialTestJet (d.eulerAveragedCovariance t h i) j) z K
+LSV.planar_linear_norm_le.{u_1} {F : Type u_1} [NormedAddCommGroup F] [NormedSpace ℝ F] (L : ℝ × ℝ →L[ℝ] F) (B : ℝ)
+  (hB : 0 ≤ B) (hx : ‖L (1, 0)‖ ≤ B) (hy : ‖L (0, 1)‖ ≤ B) : ‖L‖ ≤ 2 * B
+LSV.planar_fderiv_clm_norm_le.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] (g : E → ℝ × ℝ →L[ℝ] F) (x : E) (hg : DifferentiableAt ℝ g x) (B : ℝ)
+  (hB : 0 ≤ B) (hx : ‖fderiv ℝ (fun y => (g y) (1, 0)) x‖ ≤ B) (hy : ‖fderiv ℝ (fun y => (g y) (0, 1)) x‖ ≤ B) :
+  ‖fderiv ℝ g x‖ ≤ 2 * B
+LSV.spatial_norm_iteratedFDeriv_two (f : ℝ × ℝ → ℝ) (x : ℝ × ℝ) : ‖iteratedFDeriv ℝ 2 f x‖ = ‖fderiv ℝ (fderiv ℝ f) x‖
+LSV.spatial_iteratedFDeriv_le_of_jet_C1 (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ 3 f) (x : ℝ × ℝ) (B : ℝ)
+  (hb : ∀ (i : Fin 6), LSV.SpatialC1BoundAt (LSV.spatialTestJet f i) x B) (n : ℕ) (hn : n ≤ 3) :
+  ‖iteratedFDeriv ℝ n f x‖ ≤ 4 * B
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_averaged_uniform_C3
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (m : ℕ) :
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (t h : ℝ),
+        0 < h →
+          (∀ (i : Fin 2),
+              ContDiff ℝ 3 ((C.localizedGaussianField H ε m).eulerAveragedDrift t h i) ∧
+                ∀ (j : Fin 6) (z : ℝ × ℝ),
+                  LSV.SpatialC1BoundAt
+                    (LSV.spatialTestJet ((C.localizedGaussianField H ε m).eulerAveragedDrift t h i) j) z K) ∧
+            ∀ (i : Fin 3),
+              ContDiff ℝ 3 ((C.localizedGaussianField H ε m).eulerAveragedCovariance t h i) ∧
+                ∀ (j : Fin 6) (z : ℝ × ℝ),
+                  LSV.SpatialC1BoundAt
+                    (LSV.spatialTestJet ((C.localizedGaussianField H ε m).eulerAveragedCovariance t h i) j) z K
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_averaged_iteratedFDeriv_uniform
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (m : ℕ) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (t h : ℝ),
+        0 < h →
+          (∀ (i : Fin 2),
+              ContDiff ℝ 3 ((C.localizedGaussianField H ε m).eulerAveragedDrift t h i) ∧
+                ∀ n ≤ 3,
+                  ∀ (z : ℝ × ℝ),
+                    ‖iteratedFDeriv ℝ n ((C.localizedGaussianField H ε m).eulerAveragedDrift t h i) z‖ ≤ B) ∧
+            ∀ (i : Fin 3),
+              ContDiff ℝ 3 ((C.localizedGaussianField H ε m).eulerAveragedCovariance t h i) ∧
+                ∀ n ≤ 3,
+                  ∀ (z : ℝ × ℝ),
+                    ‖iteratedFDeriv ℝ n ((C.localizedGaussianField H ε m).eulerAveragedCovariance t h i) z‖ ≤ B
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianParameter
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (n : ℕ) (t h : ℝ) : Fin 5 → ℝ × ℝ → ℝ
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (n : ℕ) (t h : ℝ) (x z : ℝ × ℝ) : ℝ
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_eq_profile_source
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (hε : 0 < ε) (n j k : ℕ) (y : ℝ × ℝ) :
+  C.localizedGaussianEulerNearDensity H ε n j k y =
+    ∫ (z : ℝ × ℝ),
+      C.normalizedEulerGaussianSource H ε n (↑k * LSV.planarEulerMesh d.T j) (LSV.planarEulerMesh d.T j)
+        (y - √(LSV.planarEulerMesh d.T j) • z) z
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianParameter_pivots
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (t h : ℝ)
+  (hh : 0 < h) (x : ℝ × ℝ) :
+  √ε ≤ C.normalizedEulerGaussianParameter H ε n t h 2 x ∧ √ε ≤ C.normalizedEulerGaussianParameter H ε n t h 4 x
+LSV.scalar_C3_add_budget.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (f g : X → ℝ)
+  (hf : ContDiff ℝ 3 f) (hg : ContDiff ℝ 3 g) (B D : ℝ) (hfb : ∀ i ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ i f x‖ ≤ B)
+  (hgb : ∀ i ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ i g x‖ ≤ D) (i : ℕ) :
+  i ≤ 3 → ∀ (x : X), ‖iteratedFDeriv ℝ i (fun y => f y + g y) x‖ ≤ B + D
+LSV.scalar_C3_sub_budget.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (f g : X → ℝ)
+  (hf : ContDiff ℝ 3 f) (hg : ContDiff ℝ 3 g) (B D : ℝ) (hfb : ∀ i ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ i f x‖ ≤ B)
+  (hgb : ∀ i ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ i g x‖ ≤ D) (i : ℕ) :
+  i ≤ 3 → ∀ (x : X), ‖iteratedFDeriv ℝ i (fun y => f y - g y) x‖ ≤ B + D
+LSV.scalar_C3_mul_budget.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (f g : X → ℝ)
+  (hf : ContDiff ℝ 3 f) (hg : ContDiff ℝ 3 g) (B D : ℝ) (hB : 0 ≤ B) (hD : 0 ≤ D)
+  (hfb : ∀ i ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ i f x‖ ≤ B) (hgb : ∀ i ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ i g x‖ ≤ D)
+  (i : ℕ) : i ≤ 3 → ∀ (x : X), ‖iteratedFDeriv ℝ i (fun y => f y * g y) x‖ ≤ 8 * B * D
+LSV.scalar_C3_const_mul_budget.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (c : ℝ) (f : X → ℝ)
+  (hf : ContDiff ℝ 3 f) (B : ℝ) (hfb : ∀ i ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ i f x‖ ≤ B) (i : ℕ) :
+  i ≤ 3 → ∀ (x : X), ‖iteratedFDeriv ℝ i (fun y => c * f y) x‖ ≤ |c| * B
+LSV.scalar_compact_iteratedFDerivWithin_bound (g : ℝ → ℝ) (U S : Set ℝ) (hU : IsOpen U) (hS : IsCompact S) (hSU : S ⊆ U)
+  (hg : ContDiffOn ℝ 3 g U) : ∃ B, 0 ≤ B ∧ ∀ i ≤ 3, ∀ y ∈ S, ‖iteratedFDerivWithin ℝ i g U y‖ ≤ B
+LSV.scalar_compact_C3_composition_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : ℝ → ℝ)
+  (U S : Set ℝ) (hU : IsOpen U) (hS : IsCompact S) (hSU : S ⊆ U) (hg : ContDiffOn ℝ 3 g U) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (f : E → ℝ),
+        ContDiff ℝ 3 f →
+          Set.range f ⊆ S →
+            ∀ (K : ℝ),
+              0 ≤ K →
+                (∀ i ≤ 3, ∀ (x : E), ‖iteratedFDeriv ℝ i f x‖ ≤ K) →
+                  ContDiff ℝ 3 (g ∘ f) ∧ ∀ i ≤ 3, ∀ (x : E), ‖iteratedFDeriv ℝ i (g ∘ f) x‖ ≤ B * (K + 1) ^ 3
+LSV.planarCholesky_pivots_mem_Icc (A C E ε K : ℝ) (hε : 0 < ε) (hA : ‖A‖ ≤ K) (hE : ‖E‖ ≤ K)
+  (hell : ∀ (u v : ℝ), ε * (u ^ 2 + v ^ 2) ≤ A * u ^ 2 + 2 * C * u * v + E * v ^ 2) :
+  A ∈ Set.Icc ε K ∧ E - C ^ 2 / A ∈ Set.Icc ε K
+LSV.planarCholesky_uniform_C3_bound.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (ε K : ℝ) (hε : 0 < ε)
+  (hK : 0 ≤ K) :
+  ∃ L,
+    0 ≤ L ∧
+      ∀ (A C E : X → ℝ),
+        ContDiff ℝ 3 A →
+          ContDiff ℝ 3 C →
+            ContDiff ℝ 3 E →
+              (∀ m ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ m A x‖ ≤ K) →
+                (∀ m ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ m C x‖ ≤ K) →
+                  (∀ m ≤ 3, ∀ (x : X), ‖iteratedFDeriv ℝ m E x‖ ≤ K) →
+                    (∀ (x : X) (u v : ℝ), ε * (u ^ 2 + v ^ 2) ≤ A x * u ^ 2 + 2 * C x * u * v + E x * v ^ 2) →
+                      ∀ (i : Fin 3),
+                        (ContDiff ℝ 3 fun x => LSV.planarCholesky (A x) (C x) (E x) i) ∧
+                          ∀ m ≤ 3,
+                            ∀ (x : X), ‖iteratedFDeriv ℝ m (fun y => LSV.planarCholesky (A y) (C y) (E y) i) x‖ ≤ L
+LSV.GaussianProfileC3Bound (f : ℝ × ℝ → ℝ) (B : ℝ) : Prop
+LSV.GaussianProfileC3Bound.nonnegative {f : ℝ × ℝ → ℝ} {B : ℝ} (h : LSV.GaussianProfileC3Bound f B) : 0 ≤ B
+LSV.GaussianProfileC3Bound.mono {f : ℝ × ℝ → ℝ} {B D : ℝ} (h : LSV.GaussianProfileC3Bound f B) (hBD : B ≤ D) :
+  LSV.GaussianProfileC3Bound f D
+LSV.GaussianProfileC3Bound.const (a : ℝ) : LSV.GaussianProfileC3Bound (fun x => a) |a|
+LSV.GaussianProfileC3Bound.add {f g : ℝ × ℝ → ℝ} {B D : ℝ} (hf : LSV.GaussianProfileC3Bound f B)
+  (hg : LSV.GaussianProfileC3Bound g D) : LSV.GaussianProfileC3Bound (fun x => f x + g x) (B + D)
+LSV.GaussianProfileC3Bound.neg {f : ℝ × ℝ → ℝ} {B : ℝ} (hf : LSV.GaussianProfileC3Bound f B) :
+  LSV.GaussianProfileC3Bound (fun x => -f x) B
+LSV.GaussianProfileC3Bound.sub {f g : ℝ × ℝ → ℝ} {B D : ℝ} (hf : LSV.GaussianProfileC3Bound f B)
+  (hg : LSV.GaussianProfileC3Bound g D) : LSV.GaussianProfileC3Bound (fun x => f x - g x) (B + D)
+LSV.GaussianProfileC3Bound.mul {f g : ℝ × ℝ → ℝ} {B D : ℝ} (hf : LSV.GaussianProfileC3Bound f B)
+  (hg : LSV.GaussianProfileC3Bound g D) : LSV.GaussianProfileC3Bound (fun x => f x * g x) (8 * B * D)
+LSV.GaussianProfileC3Bound.const_mul {f : ℝ × ℝ → ℝ} {B : ℝ} (hf : LSV.GaussianProfileC3Bound f B) (a : ℝ) :
+  LSV.GaussianProfileC3Bound (fun x => a * f x) (|a| * B)
+LSV.GaussianProfileC3Bound.finite_sum.{u_1} {B : ℝ} {ι : Type u_1} [Fintype ι] (F : ι → ℝ × ℝ → ℝ)
+  (hF : ∀ (i : ι), LSV.GaussianProfileC3Bound (F i) B) :
+  LSV.GaussianProfileC3Bound (fun x => ∑ i, F i x) (↑(Fintype.card ι) * B)
+LSV.gaussianProfile_exp_iterated_norm (n : ℕ) (u : ℝ) : ‖iteratedFDeriv ℝ n Real.exp u‖ = Real.exp u
+LSV.gaussianProfileC3_exp_bound (q : ℝ × ℝ → ℝ) (B : ℝ) (hq : LSV.GaussianProfileC3Bound q B) (x : ℝ × ℝ) (n : ℕ)
+  (hn : n ≤ 3) : ‖iteratedFDeriv ℝ n (fun y => Real.exp (q y)) x‖ ≤ 6 * (1 + B) ^ 3 * Real.exp (q x)
+LSV.gaussianProfileC3_mul_exp_bound (p q : ℝ × ℝ → ℝ) (P B : ℝ) (hp : LSV.GaussianProfileC3Bound p P)
+  (hq : LSV.GaussianProfileC3Bound q B) (x : ℝ × ℝ) (n : ℕ) (hn : n ≤ 3) :
+  ‖iteratedFDeriv ℝ n (fun y => p y * Real.exp (q y)) x‖ ≤ 48 * P * (1 + B) ^ 3 * Real.exp (q x)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianCovariance_elliptic
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (t h : ℝ)
+  (hh : 0 < h) :
+  have F := C.localizedGaussianField H ε (4 * n + 3);
+  ∀ (x : ℝ × ℝ) (u v : ℝ),
+    ε * (u ^ 2 + v ^ 2) ≤
+      F.eulerAveragedCovariance t h 0 x * u ^ 2 + 2 * F.eulerAveragedCovariance t h 1 x * u * v +
+        F.eulerAveragedCovariance t h 2 x * v ^ 2
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianMeans_uniform_C3
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (t h : ℝ),
+        0 < h →
+          h ≤ d.T →
+            ∀ (i : Fin 2),
+              (ContDiff ℝ 3 fun x => √h * (C.localizedGaussianField H ε (4 * n + 3)).eulerAveragedDrift t h i x) ∧
+                ∀ k ≤ 3,
+                  ∀ (x : ℝ × ℝ),
+                    ‖iteratedFDeriv ℝ k
+                          (fun y => √h * (C.localizedGaussianField H ε (4 * n + 3)).eulerAveragedDrift t h i y) x‖ ≤
+                      B
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianParameter_profile_budget
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (t h : ℝ),
+        0 < h →
+          h ≤ d.T →
+            (∀ (i : Fin 5), LSV.GaussianProfileC3Bound (C.normalizedEulerGaussianParameter H ε n t h i) B) ∧
+              ∀ (x : ℝ × ℝ),
+                √ε ≤ C.normalizedEulerGaussianParameter H ε n t h 2 x ∧
+                  √ε ≤ C.normalizedEulerGaussianParameter H ε n t h 4 x
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianParameter_uniform_C3
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (t h : ℝ),
+        0 < h →
+          h ≤ d.T →
+            ∀ (i : Fin 5),
+              ContDiff ℝ 3 (C.normalizedEulerGaussianParameter H ε n t h i) ∧
+                ∀ k ≤ 3, ∀ (x : ℝ × ℝ), ‖iteratedFDeriv ℝ k (C.normalizedEulerGaussianParameter H ε n t h i) x‖ ≤ B
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_C3_compact
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (t h : ℝ)
+  (ht : 0 ≤ t) (hh : 0 < h) (hhT : h ≤ d.T) (z : ℝ × ℝ) :
+  (ContDiff ℝ 3 fun x => C.normalizedEulerGaussianSource H ε n t h x z) ∧
+    (HasCompactSupport fun x => C.normalizedEulerGaussianSource H ε n t h x z) ∧
+      ∀ k ≤ 3,
+        MeasureTheory.Integrable (iteratedFDeriv ℝ k fun x => C.normalizedEulerGaussianSource H ε n t h x z)
+          MeasureTheory.volume
+LSV.spatialAdjointBufferCutoff_uniform_jet_C1 (n : ℕ) :
+  ∃ A,
+    0 ≤ A ∧
+      ∀ (i : Fin 6) (z : ℝ × ℝ), LSV.SpatialC1BoundAt (LSV.spatialTestJet (LSV.spatialAdjointBufferCutoff n) i) z A
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianDensity_uniform_jet_C1
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ r ∈ Set.Icc 0 d.T,
+        ∀ (i : Fin 6) (z : ℝ × ℝ),
+          LSV.SpatialC1BoundAt (LSV.spatialTestJet (fun y => C.timeGaussianDensity ε (r, y)) i) z B
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_uniform_jet_C1
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (n : ℕ) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ r ∈ Set.Icc 0 d.T,
+        ∀ (i : Fin 6) (z : ℝ × ℝ), LSV.SpatialC1BoundAt (LSV.spatialTestJet (C.timeGaussianCutoffDensity ε n r) i) z B
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_uniform_iteratedFDeriv_bound
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (n : ℕ) :
+  ∃ B,
+    0 ≤ B ∧ ∀ r ∈ Set.Icc 0 d.T, ∀ m ≤ 3, ∀ (z : ℝ × ℝ), ‖iteratedFDeriv ℝ m (C.timeGaussianCutoffDensity ε n r) z‖ ≤ B
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_iteratedFDeriv_tsupport
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (n : ℕ) (r : ℝ)
+  (m : ℕ) : tsupport (iteratedFDeriv ℝ m (C.timeGaussianCutoffDensity ε n r)) ⊆ Metric.closedBall 0 (4 * (↑n + 1))
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_uniform_iteratedFDeriv_L1
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀) (ε : ℝ) (hε : 0 < ε)
+  (n : ℕ) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ r ∈ Set.Icc 0 d.T,
+        ∀ m ≤ 3,
+          MeasureTheory.Integrable (iteratedFDeriv ℝ m (C.timeGaussianCutoffDensity ε n r)) MeasureTheory.volume ∧
+            ∫ (z : ℝ × ℝ), ‖iteratedFDeriv ℝ m (C.timeGaussianCutoffDensity ε n r) z‖ ≤ B
+LSV.planarGaussianQuadratic (mx my a b c : ℝ) (z : ℝ × ℝ) : ℝ
+LSV.planarTriangularGaussianDensity_eq_quadratic (mx my a b c : ℝ) (ha : 0 < a) (hc : 0 < c) (z : ℝ × ℝ) :
+  LSV.planarTriangularGaussianDensity mx my a b c z =
+    (2 * Real.pi)⁻¹ * a⁻¹ * c⁻¹ * Real.exp (-LSV.planarGaussianQuadratic mx my a b c z / 2)
+LSV.planarGaussianQuadratic_coercive (mx my a b c M : ℝ) (ha : 0 < a) (hc : 0 < c) (hM : 0 ≤ M) (hmx : |mx| ≤ M)
+  (hmy : |my| ≤ M) (haM : |a| ≤ M) (hbM : |b| ≤ M) (hcM : |c| ≤ M) (z : ℝ × ℝ) :
+  ‖z‖ ^ 2 ≤ 3 * (1 + M) ^ 2 * (1 + LSV.planarGaussianQuadratic mx my a b c z)
+LSV.planarGaussianQuadratic_exp_envelope (mx my a b c M : ℝ) (ha : 0 < a) (hc : 0 < c) (hM : 0 ≤ M) (hmx : |mx| ≤ M)
+  (hmy : |my| ≤ M) (haM : |a| ≤ M) (hbM : |b| ≤ M) (hcM : |c| ≤ M) (z : ℝ × ℝ) :
+  Real.exp (-LSV.planarGaussianQuadratic mx my a b c z / 2) ≤
+    Real.exp (1 / 2) * Real.exp (-(1 / (6 * (1 + M) ^ 2)) * ‖z‖ ^ 2)
+LSV.planarGaussianQuadraticC3Budget (K I : ℝ) : ℝ
+LSV.planarGaussianEnvelopeConstant (K I : ℝ) : ℝ
+LSV.planarGaussianQuadratic_uniform_C3_bound (mx my a b c : ℝ × ℝ → ℝ) (K I : ℝ) (hmx : LSV.GaussianProfileC3Bound mx K)
+  (hmy : LSV.GaussianProfileC3Bound my K) (hb : LSV.GaussianProfileC3Bound b K)
+  (hia : LSV.GaussianProfileC3Bound (fun x => (a x)⁻¹) I) (hic : LSV.GaussianProfileC3Bound (fun x => (c x)⁻¹) I)
+  (z : ℝ × ℝ) :
+  LSV.GaussianProfileC3Bound (fun x => -LSV.planarGaussianQuadratic (mx x) (my x) (a x) (b x) (c x) z / 2)
+    (LSV.planarGaussianQuadraticC3Budget K I * (1 + ‖z‖) ^ 2)
+LSV.planarTriangularGaussianDensity_derivative_envelope_of_inverse_bounds (mx my a b c : ℝ × ℝ → ℝ) (K I M : ℝ)
+  (hmx : LSV.GaussianProfileC3Bound mx K) (hmy : LSV.GaussianProfileC3Bound my K) (hb : LSV.GaussianProfileC3Bound b K)
+  (hia : LSV.GaussianProfileC3Bound (fun x => (a x)⁻¹) I) (hic : LSV.GaussianProfileC3Bound (fun x => (c x)⁻¹) I)
+  (ha : ∀ (x : ℝ × ℝ), 0 < a x) (hc : ∀ (x : ℝ × ℝ), 0 < c x) (hM : 0 ≤ M)
+  (hvalues : ∀ (x : ℝ × ℝ), |mx x| ≤ M ∧ |my x| ≤ M ∧ |a x| ≤ M ∧ |b x| ≤ M ∧ |c x| ≤ M) (z x : ℝ × ℝ) (n : ℕ) :
+  n ≤ 3 →
+    ‖iteratedFDeriv ℝ n (fun y => LSV.planarTriangularGaussianDensity (mx y) (my y) (a y) (b y) (c y) z) x‖ ≤
+      LSV.planarGaussianEnvelopeConstant K I * (1 + ‖z‖) ^ 6 * Real.exp (-(1 / (6 * (1 + M) ^ 2)) * ‖z‖ ^ 2)
+LSV.gaussianProfileC3_inverse_uniform_bound (δ M K : ℝ) (hδ : 0 < δ) (hK : 0 ≤ K) :
+  ∃ I,
+    0 ≤ I ∧
+      ∀ (f : ℝ × ℝ → ℝ),
+        LSV.GaussianProfileC3Bound f K →
+          (∀ (x : ℝ × ℝ), δ ≤ f x ∧ f x ≤ M) → LSV.GaussianProfileC3Bound (fun x => (f x)⁻¹) I
+LSV.planarTriangularGaussianDensity_uniform_derivative_envelope (δ M K : ℝ) (hδ : 0 < δ) (hM : 0 ≤ M) (hK : 0 ≤ K) :
+  ∃ C γ,
+    0 < C ∧
+      0 < γ ∧
+        ∀ (mx my a b c : ℝ × ℝ → ℝ),
+          LSV.GaussianProfileC3Bound mx K →
+            LSV.GaussianProfileC3Bound my K →
+              LSV.GaussianProfileC3Bound a K →
+                LSV.GaussianProfileC3Bound b K →
+                  LSV.GaussianProfileC3Bound c K →
+                    (∀ (x : ℝ × ℝ), δ ≤ a x ∧ δ ≤ c x) →
+                      (∀ (x : ℝ × ℝ), |mx x| ≤ M ∧ |my x| ≤ M ∧ |a x| ≤ M ∧ |b x| ≤ M ∧ |c x| ≤ M) →
+                        ∀ (z x : ℝ × ℝ),
+                          ∀ n ≤ 3,
+                            ‖iteratedFDeriv ℝ n
+                                  (fun y => LSV.planarTriangularGaussianDensity (mx y) (my y) (a y) (b y) (c y) z) x‖ ≤
+                              C * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)
+LSV.one_add_nonnegative_pow_le (u : ℝ) (hu : 0 ≤ u) (N : ℕ) : (1 + u) ^ N ≤ 2 ^ N * (1 + u ^ N)
+LSV.real_one_add_abs_polynomial_gaussian_integrable (N : ℕ) (c : ℝ) (hc : 0 < c) :
+  MeasureTheory.Integrable (fun x => (1 + |x|) ^ N * Real.exp (-c * x ^ 2)) MeasureTheory.volume
+LSV.planar_polynomial_gaussian_product_bound (N : ℕ) (c : ℝ) (hc : 0 ≤ c) (z : ℝ × ℝ) :
+  (1 + ‖z‖) ^ N * Real.exp (-c * ‖z‖ ^ 2) ≤
+    (1 + |z.1|) ^ N * Real.exp (-(c / 2) * z.1 ^ 2) * ((1 + |z.2|) ^ N * Real.exp (-(c / 2) * z.2 ^ 2))
+LSV.planar_polynomial_gaussian_integrable (N : ℕ) (c : ℝ) (hc : 0 < c) :
+  MeasureTheory.Integrable (fun z => (1 + ‖z‖) ^ N * Real.exp (-c * ‖z‖ ^ 2)) MeasureTheory.volume
+LSV.planar_polynomial_gaussian_const_integrable (C : ℝ) (N : ℕ) (c : ℝ) (hc : 0 < c) :
+  MeasureTheory.Integrable (fun z => C * (1 + ‖z‖) ^ N * Real.exp (-c * ‖z‖ ^ 2)) MeasureTheory.volume
+LSV.planar_polynomial_gaussian_weighted_integrable (m N : ℕ) (c : ℝ) (hc : 0 < c) :
+  MeasureTheory.Integrable (fun z => ‖z‖ ^ m * (1 + ‖z‖) ^ N * Real.exp (-c * ‖z‖ ^ 2)) MeasureTheory.volume
+LSV.planar_polynomial_gaussian_cubic_integrable (C : ℝ) (N : ℕ) (c : ℝ) (hc : 0 < c) :
+  MeasureTheory.Integrable (fun z => ‖z‖ ^ 3 * (C * (1 + ‖z‖) ^ N * Real.exp (-c * ‖z‖ ^ 2))) MeasureTheory.volume
+LSV.planarAdjointGaussianSource_uniform_derivative_envelope (δ M K R : ℝ) (hδ : 0 < δ) (hM : 0 ≤ M) (hK : 0 ≤ K)
+  (hR : 0 ≤ R) :
+  ∃ B γ,
+    0 < B ∧
+      0 < γ ∧
+        MeasureTheory.Integrable (fun z => B * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)) MeasureTheory.volume ∧
+          MeasureTheory.Integrable (fun z => ‖z‖ ^ 3 * (B * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)))
+              MeasureTheory.volume ∧
+            ∀ (ρ mx my a b c : ℝ × ℝ → ℝ),
+              LSV.GaussianProfileC3Bound ρ R →
+                LSV.GaussianProfileC3Bound mx K →
+                  LSV.GaussianProfileC3Bound my K →
+                    LSV.GaussianProfileC3Bound a K →
+                      LSV.GaussianProfileC3Bound b K →
+                        LSV.GaussianProfileC3Bound c K →
+                          (∀ (x : ℝ × ℝ), δ ≤ a x ∧ δ ≤ c x) →
+                            (∀ (x : ℝ × ℝ), |mx x| ≤ M ∧ |my x| ≤ M ∧ |a x| ≤ M ∧ |b x| ≤ M ∧ |c x| ≤ M) →
+                              ∀ (z x : ℝ × ℝ),
+                                ∀ n ≤ 3,
+                                  ‖iteratedFDeriv ℝ n (fun y => LSV.planarAdjointGaussianSource ρ mx my a b c y z) x‖ ≤
+                                    B * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_derivative_envelope
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) :
+  ∃ B γ,
+    0 < B ∧
+      0 < γ ∧
+        MeasureTheory.Integrable (fun z => B * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)) MeasureTheory.volume ∧
+          MeasureTheory.Integrable (fun z => ‖z‖ ^ 3 * (B * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)))
+              MeasureTheory.volume ∧
+            ∀ t ∈ Set.Icc 0 d.T,
+              ∀ (h : ℝ),
+                0 < h →
+                  h ≤ d.T →
+                    ∀ (z x : ℝ × ℝ),
+                      ∀ k ≤ 3,
+                        ‖iteratedFDeriv ℝ k (fun y => C.normalizedEulerGaussianSource H ε n t h y z) x‖ ≤
+                          B * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_derivative_tsupport
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (ε : ℝ) (n : ℕ) (t h : ℝ) (z : ℝ × ℝ) (k : ℕ) :
+  tsupport (iteratedFDeriv ℝ k fun x => C.normalizedEulerGaussianSource H ε n t h x z) ⊆
+    Metric.closedBall 0 (4 * (↑n + 1))
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_spatial_L1_envelope
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) :
+  ∃ B γ,
+    0 ≤ B ∧
+      0 < γ ∧
+        MeasureTheory.Integrable (fun z => B * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)) MeasureTheory.volume ∧
+          MeasureTheory.Integrable (fun z => ‖z‖ ^ 3 * (B * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)))
+              MeasureTheory.volume ∧
+            ∀ t ∈ Set.Icc 0 d.T,
+              ∀ (h : ℝ),
+                0 < h →
+                  h ≤ d.T →
+                    ∀ (z : ℝ × ℝ),
+                      ∀ k ≤ 3,
+                        MeasureTheory.Integrable
+                            (iteratedFDeriv ℝ k fun y => C.normalizedEulerGaussianSource H ε n t h y z)
+                            MeasureTheory.volume ∧
+                          ∫ (x : ℝ × ℝ),
+                              ‖iteratedFDeriv ℝ k (fun y => C.normalizedEulerGaussianSource H ε n t h y z) x‖ ≤
+                            B * (1 + ‖z‖) ^ 6 * Real.exp (-γ * ‖z‖ ^ 2)
+LSV.contDiff_partial_iteratedFDeriv.{u_1, u_2, u_3} {X : Type u_1} {Z : Type u_2} {Y : Type u_3} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (F : X × Z → Y)
+  (k m : ℕ) (hF : ContDiff ℝ (↑m + ↑k) F) : ContDiff ℝ ↑m fun p => iteratedFDeriv ℝ k (fun x => F (x, p.2)) p.1
+LSV.continuous_partial_iteratedFDeriv.{u_1, u_2, u_3} {X : Type u_1} {Z : Type u_2} {Y : Type u_3}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup Y]
+  [NormedSpace ℝ Y] (F : X × Z → Y) (n k : ℕ) (hF : ContDiff ℝ (↑n) F) (hk : k ≤ n) :
+  Continuous fun p => iteratedFDeriv ℝ k (fun x => F (x, p.2)) p.1
+LSV.continuous_norm_partial_iteratedFDeriv.{u_1, u_2, u_3} {X : Type u_1} {Z : Type u_2} {Y : Type u_3}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup Y]
+  [NormedSpace ℝ Y] (F : X × Z → Y) (n k : ℕ) (hF : ContDiff ℝ (↑n) F) (hk : k ≤ n) :
+  Continuous fun p => ‖iteratedFDeriv ℝ k (fun x => F (x, p.2)) p.1‖
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_joint_C3
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) (t h : ℝ)
+  (ht : 0 ≤ t) (hh : 0 < h) (hhT : h ≤ d.T) : ContDiff ℝ 3 fun w => C.normalizedEulerGaussianSource H ε n t h w.1 w.2
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_integrated_derivatives
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) :
+  ∃ Q,
+    0 ≤ Q ∧
+      ∀ t ∈ Set.Icc 0 d.T,
+        ∀ (h : ℝ),
+          0 < h →
+            h ≤ d.T →
+              ∀ k ≤ 3,
+                MeasureTheory.Integrable
+                    (fun z =>
+                      ∫ (x : ℝ × ℝ), ‖iteratedFDeriv ℝ k (fun y => C.normalizedEulerGaussianSource H ε n t h y z) x‖)
+                    MeasureTheory.volume ∧
+                  MeasureTheory.Integrable
+                      (fun z =>
+                        ‖z‖ ^ 3 *
+                          ∫ (x : ℝ × ℝ),
+                            ‖iteratedFDeriv ℝ k (fun y => C.normalizedEulerGaussianSource H ε n t h y z) x‖)
+                      MeasureTheory.volume ∧
+                    ∫ (z : ℝ × ℝ),
+                        ‖z‖ ^ 3 *
+                          ∫ (x : ℝ × ℝ),
+                            ‖iteratedFDeriv ℝ k (fun y => C.normalizedEulerGaussianSource H ε n t h y z) x‖ ≤
+                      Q
+LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_product_derivatives
+  {d : LSV.OriginalLSVCoefficientValues} {hT : 0 < d.T} {lam : ℝ} {hlam : 0 ≤ lam}
+  {μ₀ : MeasureTheory.ProbabilityMeasure (ℝ × ℝ)} (C : d.WholeSpaceDensityCurve hT lam hlam μ₀)
+  (H : LSV.OriginalLSVCoefficientValues.WholeSpaceGeneratorFluxes C) (hlampos : 0 < lam)
+  (hi₀ : MeasureTheory.Integrable (fun z => Real.exp (2 * lam * z.2 ^ 2)) ↑μ₀) (ε : ℝ) (hε : 0 < ε) (n : ℕ) :
+  ∃ Q,
+    0 ≤ Q ∧
+      ∀ t ∈ Set.Icc 0 d.T,
+        ∀ (h : ℝ),
+          0 < h →
+            h ≤ d.T →
+              ∀ k ≤ 3,
+                MeasureTheory.Integrable
+                    (fun w =>
+                      ‖w.1‖ ^ 3 * ‖iteratedFDeriv ℝ k (fun y => C.normalizedEulerGaussianSource H ε n t h y w.1) w.2‖)
+                    (MeasureTheory.volume.prod MeasureTheory.volume) ∧
+                  ∫ (w : (ℝ × ℝ) × ℝ × ℝ),
+                      ‖w.1‖ ^ 3 *
+                        ‖iteratedFDeriv ℝ k (fun y => C.normalizedEulerGaussianSource H ε n t h y w.1)
+                            w.2‖ ∂MeasureTheory.volume.prod MeasureTheory.volume ≤
+                    Q
+LSV.partial_iteratedFDeriv_cubic_product_integrable (F : (ℝ × ℝ) × ℝ × ℝ → ℝ) (k : ℕ) (hF : ContDiff ℝ 3 F) (hk : k ≤ 3)
+  (hspatial : ∀ (z : ℝ × ℝ), MeasureTheory.Integrable (iteratedFDeriv ℝ k fun x => F (x, z)) MeasureTheory.volume)
+  (houter :
+    MeasureTheory.Integrable (fun z => ‖z‖ ^ 3 * ∫ (x : ℝ × ℝ), ‖iteratedFDeriv ℝ k (fun y => F (y, z)) x‖)
+      MeasureTheory.volume) :
+  MeasureTheory.Integrable (fun w => ‖w.1‖ ^ 3 * ‖iteratedFDeriv ℝ k (fun y => F (y, w.1)) w.2‖)
+    (MeasureTheory.volume.prod MeasureTheory.volume)
+LSV.partial_iteratedFDeriv_cubic_product_integral (F : (ℝ × ℝ) × ℝ × ℝ → ℝ) (k : ℕ) (hF : ContDiff ℝ 3 F) (hk : k ≤ 3)
+  (hspatial : ∀ (z : ℝ × ℝ), MeasureTheory.Integrable (iteratedFDeriv ℝ k fun x => F (x, z)) MeasureTheory.volume)
+  (houter :
+    MeasureTheory.Integrable (fun z => ‖z‖ ^ 3 * ∫ (x : ℝ × ℝ), ‖iteratedFDeriv ℝ k (fun y => F (y, z)) x‖)
+      MeasureTheory.volume) :
+  ∫ (w : (ℝ × ℝ) × ℝ × ℝ),
+      ‖w.1‖ ^ 3 * ‖iteratedFDeriv ℝ k (fun y => F (y, w.1)) w.2‖ ∂MeasureTheory.volume.prod MeasureTheory.volume =
+    ∫ (z : ℝ × ℝ), ‖z‖ ^ 3 * ∫ (x : ℝ × ℝ), ‖iteratedFDeriv ℝ k (fun y => F (y, z)) x‖

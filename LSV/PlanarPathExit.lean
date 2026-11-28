@@ -160,6 +160,28 @@ theorem planarPathExit_boundary_of_not_alive (T : ℝ) (hT : 0≤T) (R : ℝ)
     have hs : planarPathExit T hT R f≤u := sInf_le (hn.trans hb)
     exact (not_le.mpr he) hs
 
+/-- A path which has left the ball by time `t` either starts far from the
+origin or has made a large displacement by its exit time.  This elementary
+decomposition is useful when applying fourth-moment estimates to stopped
+ martingales: those estimates control increments, not the initial position. -/
+theorem planarPathExit_bad_event_subset (T : ℝ) (hT : 0≤T) (R : ℝ)
+    (t : Icc (0:ℝ) T) (f : C(Icc (0:ℝ) T,ℝ×ℝ))
+    (ha : ¬PlanarPathAlive R t f) :
+    R/2 ≤ ‖f ⟨0,⟨le_rfl,hT⟩⟩‖ ∨
+      R/2 ≤ ‖f (planarPathExit T hT R f)-f ⟨0,⟨le_rfl,hT⟩⟩‖ := by
+  have hb := planarPathExit_boundary_of_not_alive T hT R t f ha
+  by_cases h0 : R/2 ≤ ‖f ⟨0,⟨le_rfl,hT⟩⟩‖
+  · exact Or.inl h0
+  · right
+    have h0' : ‖f ⟨0,⟨le_rfl,hT⟩⟩‖ < R/2 := lt_of_not_ge h0
+    have htri : ‖f (planarPathExit T hT R f)‖ ≤
+        ‖f (planarPathExit T hT R f)-f ⟨0,⟨le_rfl,hT⟩⟩‖ +
+          ‖f ⟨0,⟨le_rfl,hT⟩⟩‖ := by
+      simpa only [sub_add_cancel] using
+        (norm_add_le (f (planarPathExit T hT R f)-f ⟨0,⟨le_rfl,hT⟩⟩)
+          (f ⟨0,⟨le_rfl,hT⟩⟩))
+    linarith
+
 theorem planarPathAlive_iff_lt_exit (T : ℝ) (hT : 0≤T) (R : ℝ)
     (t : Icc (0:ℝ) T) (ht : t.1<T) (f : C(Icc (0:ℝ) T,ℝ×ℝ)) :
     PlanarPathAlive R t f ↔ t<planarPathExit T hT R f := by

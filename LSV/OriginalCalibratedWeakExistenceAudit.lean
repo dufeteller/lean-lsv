@@ -1,0 +1,18 @@
+import LSV.Classical.OriginalCalibratedWeakExistence
+
+/- Audit of the assembled G0 terminal. These commands inspect the actual
+transitive proof dependencies, not merely the absence of placeholders in
+the last source file. They must report only the standard logical axioms. -/
+#print axioms LSV.OriginalLSVCoefficientValues.local_martingale_congr_indistinguishable
+#print axioms LSV.OriginalLSVCoefficientValues.exists_regular_progressive_primitive
+#print axioms LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.exists_original_positive_bracket_drivers
+#print axioms LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.exists_original_global_brownian_reconstruction
+#print axioms LSV.OriginalLSVCoefficientValues.original_whole_space_sde
+#print axioms LSV.local_martingale_add_initial
+#print axioms LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.OriginalSDEPathLaw.price_local_martingale
+#print axioms LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.OriginalSDEPathLaw.price_martingale
+#print axioms LSV.OriginalLSVCoefficientValues.original_calibrated_weak_existence
+#print axioms LSV.OriginalLSVCoefficientValues.original_calibrated_weak_existence_point
+
+#check LSV.OriginalLSVCoefficientValues.original_calibrated_weak_existence_point
+#check LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.CalibratedSDEConclusions

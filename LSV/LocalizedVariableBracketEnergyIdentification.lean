@@ -28,6 +28,29 @@ theorem bracketEnergy_memLp_integrable_square
   filter_upwards [hθn] with w hw
   simp only [ENNReal.toReal_ofReal hw,smul_eq_mul,mul_comm]
 
+/-- Identify the Hilbert energy with the actual time-law integral for every
+finite-energy measurable integrand, without a pointwise boundedness premise. -/
+theorem bracketEnergyMeasure_square_integral_of_memLp
+    (d : OriginalLSVCoefficientValues) {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [SFinite μ] (θ F : ℝ→Ω→ℝ)
+    (hθm : Measurable (fun w:ℝ×Ω=>θ w.1 w.2))
+    (hn : ∀ᵐw∂μ.prod (volume.restrict (Ioc 0 d.T)),0≤θ w.2 w.1)
+    (hF : MemLp (fun w:Ω×ℝ=>F w.2 w.1) 2 (d.bracketEnergyMeasure μ θ)) :
+    (∫w, (F w.2 w.1)^2 ∂d.bracketEnergyMeasure μ θ) =
+      ∫ω, (∫s in Ioc 0 d.T, (F s ω)^2*θ s ω) ∂μ := by
+  have hi := d.bracketEnergy_memLp_integrable_square μ θ F hθm hn hF
+  unfold bracketEnergyMeasure
+  have hm : Measurable (fun w:Ω×ℝ=>ENNReal.ofReal (θ w.2 w.1)) :=
+    (hθm.comp measurable_swap).ennreal_ofReal
+  rw [integral_withDensity_eq_integral_toReal_smul hm
+    (ae_of_all _ (fun _=>ENNReal.ofReal_lt_top))]
+  calc
+    _ = ∫w, (F w.2 w.1)^2*θ w.2 w.1 ∂μ.prod (volume.restrict (Ioc 0 d.T)) := by
+      apply integral_congr_ae
+      filter_upwards [hn] with w hw
+      simp only [ENNReal.toReal_ofReal hw,smul_eq_mul,mul_comm]
+    _ = _ := integral_prod _ hi
+
 end OriginalLSVCoefficientValues
 
 /-- The genuine cumulative energies of the explicit clips converge in L1.

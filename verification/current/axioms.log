@@ -10811,3 +10811,325 @@
 'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianStrongSource_eq_borel_adjoint_sum' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LSV.gaussianPDFReal_parabolic_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarTriangularGaussianDensity_parabolic_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planar_integral_comp_sub_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointSourcePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarParabolicAdjointProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarParabolicAdjointProfile_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarGaussianStep.adjointParabolicProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarGaussianStep.integral_density_eq_adjointParabolicProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.PlanarCoefficientField.eulerAdjointDensity_eq_normalized_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.planarCholesky_parabolic_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarCholesky_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedDrift_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedCovariance_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedDrift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedCovariance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedCovariance_elliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerStep_adjointProfile_eq_cell_averages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.planarCholesky_uniform_parameter_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedCovariance_parameter_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_normalized_parameters_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.SpatialC1BoundAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.SpatialC1BoundAt.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.SpatialC1BoundAt.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.SpatialC1BoundAt.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.SpatialC1BoundAt.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.SpatialC1BoundAt.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialQuotientJet_C1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialGaussianConditionalWeight_uniform_C3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialTestJet_contDiff_one_of_contDiff_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCoefficient_local_C3_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCoefficients_uniform_local_C3_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCoefficients_uniform_local_jet_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.spatialTestJet_eq_of_eventuallyEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialDirectionalPartial_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialTestJet_c2_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialTestJet_c2_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialTestJet_tsupport_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialAdjointDensity_eq_of_eventuallyEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialAdjointDensity_c2_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialAdjointBufferCutoff_eventually_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_contDiff_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_jet_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_jet_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_eq_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_eq_strongSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_integrable_slices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_freeze_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_localized_adjoint_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffSource_eq_localized_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.integrated_source_difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerSpatialResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerSpatialResidualSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerSpatialResidual_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_near_error_le_spatial_freeze' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_near_error_sum_le_spatial_freeze' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_near_error_tendsto_of_spatial_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianDensity_contDiff_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_contDiff_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_iteratedFDeriv_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.planarAdjointMomentMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointMomentValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarGaussianStep.density_mul_integrable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarTriangularGaussianDensity_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointGaussianSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointGaussianSource_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.gaussianPDFReal_contDiff_mean_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarTriangularGaussianDensity_contDiff_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointGaussianSource_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointGaussianSource_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointSourceRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointSourceRemainder_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointGaussianSource_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarTaylorTranslationRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarTaylorTranslationRemainder_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarTaylorTranslationRemainder_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointGaussianSource_remainder_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedDrift_gaussian_mean_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_normalized_means_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianLaw_cutoff_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_eq_source_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_eq_normalized_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_eq_normalized_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.SpatialC1BoundAt.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.SpatialC1BoundAt.const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.SpatialC1BoundAt.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialTestJet_product_C1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialSmoothCutoff_uniform_C3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialSmoothCutoff_product_uniform_C3_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianCoefficient_uniform_global_C3_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianField_uniform_global_C3_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianField_uniform_global_jet_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.spatialDirectionalPartial_time_aestronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialFDeriv_time_aestronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialIntegral_contDiff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialTestJet_time_aestronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialTestJet_fderiv_time_aestronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialIntegral_directional_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatialIntegral_contDiff_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarCellAverage_contDiff_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.PlanarCoefficientField.eulerAveragedCoefficients_uniform_C3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.planar_linear_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planar_fderiv_clm_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatial_norm_iteratedFDeriv_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.spatial_iteratedFDeriv_le_of_jet_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_averaged_uniform_C3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEuler_averaged_iteratedFDeriv_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianParameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.localizedGaussianEulerNearDensity_eq_profile_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianParameter_pivots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.scalar_C3_add_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.scalar_C3_sub_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.scalar_C3_mul_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.scalar_C3_const_mul_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.scalar_compact_iteratedFDerivWithin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.scalar_compact_C3_composition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarCholesky_pivots_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarCholesky_uniform_C3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound.const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.GaussianProfileC3Bound.finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.gaussianProfile_exp_iterated_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.gaussianProfileC3_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.gaussianProfileC3_mul_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianCovariance_elliptic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianMeans_uniform_C3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianParameter_profile_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianParameter_uniform_C3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_C3_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.spatialAdjointBufferCutoff_uniform_jet_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianDensity_uniform_jet_C1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_uniform_jet_C1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_uniform_iteratedFDeriv_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_iteratedFDeriv_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.timeGaussianCutoffDensity_uniform_iteratedFDeriv_L1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.planarGaussianQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarTriangularGaussianDensity_eq_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarGaussianQuadratic_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarGaussianQuadratic_exp_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarGaussianQuadraticC3Budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarGaussianEnvelopeConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarGaussianQuadratic_uniform_C3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarTriangularGaussianDensity_derivative_envelope_of_inverse_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.gaussianProfileC3_inverse_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarTriangularGaussianDensity_uniform_derivative_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.one_add_nonnegative_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.real_one_add_abs_polynomial_gaussian_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planar_polynomial_gaussian_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planar_polynomial_gaussian_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planar_polynomial_gaussian_const_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planar_polynomial_gaussian_weighted_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planar_polynomial_gaussian_cubic_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.planarAdjointGaussianSource_uniform_derivative_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_derivative_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_derivative_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_spatial_L1_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.contDiff_partial_iteratedFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.continuous_partial_iteratedFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.continuous_norm_partial_iteratedFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_joint_C3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_integrated_derivatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.OriginalLSVCoefficientValues.WholeSpaceDensityCurve.normalizedEulerGaussianSource_uniform_product_derivatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LSV.partial_iteratedFDeriv_cubic_product_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LSV.partial_iteratedFDeriv_cubic_product_integral' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+*.lean text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.sh text eol=lf
+# Generated statement excerpts and compiler logs preserve their original spacing.
+*.csv text eol=lf -whitespace
+verification/**/*.log -whitespace
+verification/**/*.txt -whitespace

@@ -1,6 +1,7 @@
 {
-  "lean_source_files": 1497,
-  "lsv_module_files": 1487,
-  "lsv_module_lines": 146164,
-  "lean_lines_including_checks_and_vendor": 164475
+  "date": "2026-11-28",
+  "module_count": 1620,
+  "lean_files": 1630,
+  "lean_source_lines": 178905,
+  "inventory_note": "The 6098-declaration CSV is the earlier catalogue snapshot; these source counts include its new audit module."
 }

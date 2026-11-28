@@ -12,7 +12,7 @@ for command_name in lean lake python3; do
     exit 1
   }
 done
-for required_file in lean-toolchain LSV.lean Inspect.lean Verify.lean VendorAudit.lean; do
+for required_file in lean-toolchain LSV.lean Inspect.lean Verify.lean VendorAudit.lean LSV/OriginalCalibratedWeakExistenceAudit.lean LSV/FormalizedResultsInventoryAudit.lean; do
   [[ -f "$required_file" ]] || {
     printf 'verify: missing project file: %s\n' "$required_file" >&2
     exit 1
@@ -43,10 +43,12 @@ run_logged() {
   fi
 }
 
-run_logged build lake build
+run_logged build lake build LSV LSV.OriginalCalibratedWeakExistenceAudit LSV.FormalizedResultsInventoryAudit
 run_logged signatures lake env lean Inspect.lean
 run_logged axioms lake env lean Verify.lean
 run_logged vendor-axioms lake env lean VendorAudit.lean
+run_logged main-theorem-axioms lake env lean LSV/OriginalCalibratedWeakExistenceAudit.lean
+run_logged inventory-axioms lake env lean LSV/FormalizedResultsInventoryAudit.lean
 
 python3 - "$project_root" "$log_dir" <<'PY'
 import json
@@ -58,12 +60,17 @@ root, logs = map(Path, sys.argv[1:])
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 issues, axiom_names, counts = [], set(), {}
 
-for name in ("build", "signatures", "axioms", "vendor-axioms"):
+for name in ("build", "signatures", "axioms", "vendor-axioms", "main-theorem-axioms", "inventory-axioms"):
     text = (logs / (name + ".txt")).read_text(encoding="utf-8")
     if "PANIC" in text:
         issues.append(name + ": compiler PANIC reported despite a zero exit status")
 
-for source_name, log_name in (("Verify.lean", "axioms"), ("VendorAudit.lean", "vendor-axioms")):
+for source_name, log_name in (
+    ("Verify.lean", "axioms"),
+    ("VendorAudit.lean", "vendor-axioms"),
+    ("LSV/OriginalCalibratedWeakExistenceAudit.lean", "main-theorem-axioms"),
+    ("LSV/FormalizedResultsInventoryAudit.lean", "inventory-axioms"),
+):
     source = (root / source_name).read_text(encoding="utf-8")
     output = (logs / (log_name + ".txt")).read_text(encoding="utf-8")
     expected = len(re.findall(r"^\s*#print\s+axioms\s+", source, re.MULTILINE))
@@ -82,7 +89,7 @@ if unexpected:
 summary = {
     "status": "passed" if not issues else "failed",
     "scope": "Compilation, registered signature checks and registered kernel axiom reports.",
-    "limitations": "These checks concern the registered declarations. They do not establish completion of the LSV theorem, matching of hypotheses with the book, or a complete code-security audit.",
+    "limitations": "These checks concern registered statements, including the G0 terminal and selected reusable results. They do not certify every branch of the book, matching of all hypotheses, mathematical novelty, or a complete code-security audit.",
     "axiom_report_counts": counts,
     "axioms": sorted(axiom_names),
     "unexpected_axioms": unexpected,

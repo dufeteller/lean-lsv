@@ -95,5 +95,39 @@ theorem continuous_martingale_square_maximal {Ω ι : Type*} [MeasurableSpace Ω
     | succ k ih => simp only [nonnegativeRunningMax,ih]
   simpa only [he] using (continuousPath_grid_max_tendsto (X ω) τ N ha).pow 2
 
+/-- A small terminal square budget controls the entire continuous path in
+probability. This is the residual estimate needed after truncating the
+characteristics; no moment of the initial spatial coordinate occurs. -/
+theorem continuous_martingale_maximal_probability
+    {Ω ι : Type*} [MeasurableSpace Ω]
+    [Preorder ι] [TopologicalSpace ι] [CompactSpace ι] [Nonempty ι]
+    [MeasurableSpace C(ι,ℝ)] [BorelSpace C(ι,ℝ)]
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ℱ : Filtration ι (inferInstance : MeasurableSpace Ω))
+    (X : Ω → C(ι,ℝ)) (hXm : Measurable X)
+    (hX : Martingale (fun t ω => X ω t) ℱ μ)
+    (hX2 : ∀ t, MemLp (fun ω => X ω t) 2 μ)
+    (tend : ι) (τ : ℕ → ℕ → ι) (N : ℕ → ℕ)
+    (hτ : ∀ n, Monotone (τ n)) (hend : ∀ n, τ n (N n)=tend)
+    (ha : ∀ t, ∃ k : ℕ → ℕ, (∀ n, k n≤N n) ∧
+      Tendsto (fun n => τ n (k n)) atTop (𝓝 t))
+    (ε : ℝ) (hε : 0 < ε) :
+    ε^2 * μ.real {ω | ε ≤ ‖X ω‖} ≤
+      4 * (∫ ω, (X ω tend)^2 ∂μ) := by
+  obtain ⟨hi, hb⟩ := continuous_martingale_square_maximal μ ℱ X hXm
+    hX hX2 tend τ N hτ hend ha
+  have hm := mul_meas_ge_le_integral_of_nonneg
+    (ae_of_all μ (fun ω => sq_nonneg ‖X ω‖)) hi (ε^2)
+  have he : {ω | ε^2 ≤ ‖X ω‖^2} = {ω | ε ≤ ‖X ω‖} := by
+    ext ω
+    simp only [Set.mem_setOf_eq]
+    constructor
+    · intro h
+      nlinarith [norm_nonneg (X ω)]
+    · intro h
+      exact pow_le_pow_left₀ hε.le h 2
+  rw [he] at hm
+  exact hm.trans hb
+
 end
 end LSV

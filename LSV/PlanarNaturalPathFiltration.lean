@@ -53,10 +53,10 @@ theorem planarNaturalPathFiltration_eq_comap (T : ℝ) (s : Icc (0:ℝ) T) :
     apply Measurable.mono (comap_measurable (fun z:C(Icc (0:ℝ) T,ℝ×ℝ)=>z (min u s))) _ le_rfl
     exact le_iSup_of_le (min u s) (le_iSup_of_le (min_le_right u s) le_rfl)
 
-/-- A continuous observable depending only on the past is strongly measurable
-for the actual natural filtration. -/
-theorem planarPathPast_stronglyMeasurable {T : ℝ} (s : Icc (0:ℝ) T)
-    (F : C(Icc (0:ℝ) T,ℝ×ℝ) → ℝ) (hF : Continuous F) (hp : PlanarPathPast s F) :
+/-- A Borel observable depending only on the past is strongly measurable
+for the actual natural filtration. Spatial continuity is not needed. -/
+theorem planarPathPast_stronglyMeasurable_of_measurable {T : ℝ} (s : Icc (0:ℝ) T)
+    (F : C(Icc (0:ℝ) T,ℝ×ℝ) → ℝ) (hF : Measurable F) (hp : PlanarPathPast s F) :
     StronglyMeasurable[planarNaturalPathFiltration T s] F := by
   rw [planarNaturalPathFiltration_eq_comap]
   have he : F=(fun z=>F (planarStoppedPath s z)) := by
@@ -66,7 +66,13 @@ theorem planarPathPast_stronglyMeasurable {T : ℝ} (s : Icc (0:ℝ) T)
     change z u=z (min u s)
     rw [min_eq_left (show u≤s from hu)]
   rw [he]
-  exact (hF.measurable.comp (comap_measurable _)).stronglyMeasurable
+  exact (hF.comp (comap_measurable _)).stronglyMeasurable
+
+/-- Compatibility with the continuous-observable interface. -/
+theorem planarPathPast_stronglyMeasurable {T : ℝ} (s : Icc (0:ℝ) T)
+    (F : C(Icc (0:ℝ) T,ℝ×ℝ) → ℝ) (hF : Continuous F) (hp : PlanarPathPast s F) :
+    StronglyMeasurable[planarNaturalPathFiltration T s] F :=
+  planarPathPast_stronglyMeasurable_of_measurable s F hF.measurable hp
 
 end
 end LSV

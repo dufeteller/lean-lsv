@@ -85,6 +85,40 @@ theorem IsUniformGridItoIntegral.difference_maximal_energy
   exact (hJ.sub hK hW2).maximal_energy (hT:=hT)
     (J:=fun ω => J ω-K ω) (hJm.sub hKm) (hJa.sub hKa) hW hQ hW2 t
 
+/-- The stochastic-integral residual is small uniformly in time whenever
+the integrand difference has small energy. Both integrals use the same driver. -/
+theorem IsUniformGridItoIntegral.difference_maximal_probability
+    {d : OriginalLSVCoefficientValues} {hT : 0<d.T}
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {ℱ : Filtration (Icc (0:ℝ) d.T) (inferInstance : MeasurableSpace Ω)}
+    {W : Icc (0:ℝ) d.T → Ω → ℝ} {F G : ℝ → Ω → ℝ}
+    {J K : Ω → C(Icc (0:ℝ) d.T,ℝ)}
+    (hJ : d.IsUniformGridItoIntegral hT.le μ ℱ W F (fun t ω => J ω t))
+    (hK : d.IsUniformGridItoIntegral hT.le μ ℱ W G (fun t ω => K ω t))
+    (hJm : Measurable J) (hKm : Measurable K)
+    (hJa : StronglyAdapted ℱ (fun t ω => J ω t))
+    (hKa : StronglyAdapted ℱ (fun t ω => K ω t))
+    (hW : Martingale W ℱ μ) (hQ : Martingale (fun t ω => (W t ω)^2-t.1) ℱ μ)
+    (hW2 : ∀ t,MemLp (W t) 2 μ) (t : Icc (0:ℝ) d.T)
+    (ε : ℝ) (hε : 0 < ε) :
+    ε^2 * μ.real {ω | ε ≤ ‖scalarStoppedPath t (J ω-K ω)‖} ≤
+      4*(∫ ω,(∫ s in Ioc 0 t.1,(F s ω-G s ω)^2) ∂μ) := by
+  obtain ⟨hi, hb⟩ := hJ.difference_maximal_energy (hT:=hT) hK
+    hJm hKm hJa hKa hW hQ hW2 t
+  have hm := mul_meas_ge_le_integral_of_nonneg
+    (ae_of_all μ (fun ω => sq_nonneg ‖scalarStoppedPath t (J ω-K ω)‖)) hi (ε^2)
+  have he : {ω | ε^2 ≤ ‖scalarStoppedPath t (J ω-K ω)‖^2} =
+      {ω | ε ≤ ‖scalarStoppedPath t (J ω-K ω)‖} := by
+    ext ω
+    simp only [Set.mem_setOf_eq]
+    constructor
+    · intro h
+      nlinarith [norm_nonneg (scalarStoppedPath t (J ω-K ω))]
+    · intro h
+      exact pow_le_pow_left₀ hε.le h 2
+  rw [he] at hm
+  exact hm.trans hb
+
 end OriginalLSVCoefficientValues
 end
 end LSV
