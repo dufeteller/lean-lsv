@@ -82,7 +82,7 @@ claim in the companion book.
 | [LSV/Classical/](LSV/Classical/) | Constructions from the original coefficient data. |
 | [docs/](docs/README.md) | Reading routes and documentation index. |
 | [STATUS.md](STATUS.md) | Current verified scope and remaining branches. |
-| [FORMALIZED_RESULTS_CATALOG.md](FORMALIZED_RESULTS_CATALOG.md) | Reusable results and precise limitations, in French. |
+| [FORMALIZED_RESULTS_CATALOG.md](FORMALIZED_RESULTS_CATALOG.md) | Mathematical statements in LaTeX, hypotheses and precise limitations. |
 | [verification/](verification/README.md) | Current verification records and archived checkpoints. |
 | [docs/history/](docs/history/README.md) | Historical working notes and audit reports. |
 | [scripts/](scripts/) | Reproducible dependency setup and verification. |

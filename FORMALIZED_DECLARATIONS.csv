@@ -1,4 +1,4 @@
-nom_qualifie,module,fichier,ligne,visibilite,import_direct_par_LSV,enonce_source
+qualified_name,module,file,line,visibility,direct_import_by_LSV,statement_excerpt
 LSV.ae_eq_prod_of_ae_fibres,LSV.AEProductEquality,LSV/AEProductEquality.lean,9,public,True,"theorem ae_eq_prod_of_ae_fibres {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     (μ : Measure X) (ν : Measure Y) [SFinite ν]
     {f g : X × Y → ℝ}

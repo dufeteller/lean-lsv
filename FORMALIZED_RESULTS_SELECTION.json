@@ -1,623 +1,733 @@
 [
   {
-    "group": "Analyse et calcul faible",
-    "title": "Produits pondérés non bornés",
+    "group": "Analysis and weak differentiation",
+    "title": "Unbounded weighted products",
     "file": "LSV/WeightedProducts.lean",
     "names": [
       "weighted_products_L1"
     ],
-    "result": "Si p_n converge fortement dans L1 et presque partout, h_n converge presque partout et un moment d'ordre s>1 de h_n sous p_n est uniformément borné, alors h_n p_n converge dans L1 vers h p.",
-    "limits": "Le moment pondéré s>1 est une hypothèse réelle ; la convergence L1 de p_n seule ne suffit pas.",
-    "scope": "général"
+    "result": "Let $p_n,p\\in L^1(\\mu)$, with $p_n\\ge0$, $p_n\\to p$ almost everywhere and in $L^1$. Let $h_n,h$ be a.e. strongly measurable, with $h_n\\to h$ a.e. Suppose, for some $s>1$, that $|h_n|^sp_n$ is integrable and its integral is uniformly bounded. Then $hp$ is integrable and the weighted products converge strongly:",
+    "limits": "The weighted moment assumption is essential to this statement; convergence of the densities alone is insufficient.",
+    "scope": "general",
+    "statement": "Let $p_n,p\\in L^1(\\mu)$, with $p_n\\ge0$, $p_n\\to p$ almost everywhere and in $L^1$. Let $h_n,h$ be a.e. strongly measurable, with $h_n\\to h$ a.e. Suppose, for some $s>1$, that $|h_n|^sp_n$ is integrable and its integral is uniformly bounded. Then $hp$ is integrable and the weighted products converge strongly:",
+    "math": "\\sup_n\\int |h_n|^s p_n\\,d\\mu<\\infty\n\\quad\\Longrightarrow\\quad\n\\|h_np_n-hp\\|_{L^1(\\mu)}\\longrightarrow0."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Convergence des entropies par Vitali",
+    "group": "Analysis and weak differentiation",
+    "title": "Entropy convergence by Vitali",
     "file": "LSV/EntropyVitali.lean",
     "names": [
       "entropy_vitali_Lp",
       "growth_uniformIntegrable"
     ],
-    "result": "Sur une mesure finie, une borne L^m uniforme, m>1, et la convergence presque partout donnent la convergence L1 de p_n log p_n. Un critère de croissance sous-linéaire par rapport à une fonction W fournit l'intégrabilité uniforme.",
-    "limits": "Le résultat est une spécialisation démontrée de mécanismes classiques de Vitali ; ce n'est pas une nouvelle version universelle de Vitali.",
-    "scope": "général"
+    "result": "On a finite measure space, let $p_n\\ge0$ be a.e. strongly measurable, converging a.e. to $p$, with a uniform integrable $L^m$ budget for some $m>1$. Then $p\\log p$ is integrable and the entropies converge in $L^1$, with $0\\log0=0$. The companion growth criterion proves uniform integrability of $\\Phi(p_n)$ whenever $\\Phi$ is continuous, $W(p_n)\\ge0$ has uniformly bounded integrals, and for every $\\varepsilon>0$ one has $|\\Phi(x)|\\le\\varepsilon W(x)+K_\\varepsilon$ on $x\\ge0$.",
+    "limits": "A proved specialization of classical Vitali arguments, rather than a new universal Vitali theorem.",
+    "scope": "general",
+    "statement": "On a finite measure space, let $p_n\\ge0$ be a.e. strongly measurable, converging a.e. to $p$, with a uniform integrable $L^m$ budget for some $m>1$. Then $p\\log p$ is integrable and the entropies converge in $L^1$, with $0\\log0=0$. The companion growth criterion proves uniform integrability of $\\Phi(p_n)$ whenever $\\Phi$ is continuous, $W(p_n)\\ge0$ has uniformly bounded integrals, and for every $\\varepsilon>0$ one has $|\\Phi(x)|\\le\\varepsilon W(x)+K_\\varepsilon$ on $x\\ge0$.",
+    "math": "\\sup_n\\int p_n^m\\,d\\mu<\\infty,qquad p_n\\to p\\ \\text{a.e.}\n\\quad\\Longrightarrow\\quad\n\\|p_n\\log p_n-p\\log p\\|_{L^1(\\mu)}\\to0."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Entropies sur un espace de mesure infinie",
+    "group": "Analysis and weak differentiation",
+    "title": "Entropy convergence on an infinite measure space",
     "file": "LSV/GlobalEntropyConvergence.lean",
     "names": [
       "global_entropy_L1"
     ],
-    "result": "Une fonction de confinement W, l'intégrabilité de exp(-W-1), une borne L^m et un moment uniforme de W^2 sous p_n contrôlent les queues des entropies et donnent leur convergence globale L1.",
-    "limits": "Les moments de confinement affichés sont indispensables à cet énoncé ; la seule tension ne prouve pas la convergence de l'entropie.",
-    "scope": "général"
+    "result": "Let $p_n,p\\in L^1(\\mu)$, with $p_n\\ge0$ and $p_n\\to p$ a.e. Let $W\\ge1$ be measurable, with finite-measure sublevel sets and $e^{-W-1}\\in L^1(\\mu)$. If $m>1$ and the following two budgets are finite, then the entropy convergence is global:",
+    "limits": "The confinement assumptions control entropy tails; tightness alone does not imply this conclusion.",
+    "scope": "general",
+    "statement": "Let $p_n,p\\in L^1(\\mu)$, with $p_n\\ge0$ and $p_n\\to p$ a.e. Let $W\\ge1$ be measurable, with finite-measure sublevel sets and $e^{-W-1}\\in L^1(\\mu)$. If $m>1$ and the following two budgets are finite, then the entropy convergence is global:",
+    "math": "\\sup_n\\int p_n^m\\,d\\mu<\\infty,qquad\n\\sup_n\\int W^2p_n\\,d\\mu<\\infty\n\\quad\\Longrightarrow\\quad\n\\|p_n\\log p_n-p\\log p\\|_1\\to0."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Convergence forte de toutes les racines",
+    "group": "Analysis and weak differentiation",
+    "title": "Strong convergence of all density roots",
     "file": "LSV/DensityRootStrongConvergence.lean",
     "names": [
       "density_root_strong_convergence",
       "same_density_all_root_limits"
     ],
-    "result": "Pour des densités non négatives, p_n vers p dans L1 entraîne p_n^(1/r) vers p^(1/r) dans L^r pour tout r>=1. La même limite et la même suite servent pour tous les exposants.",
-    "limits": "Ne donne aucune convergence de gradients sans budget supplémentaire.",
-    "scope": "général"
+    "result": "For nonnegative integrable $p_n,p$, strong $L^1$ convergence gives strong convergence of every root along the same sequence. The roots belong to the indicated $L^r$ spaces; no new extraction is needed for different exponents.",
+    "limits": "No gradient convergence follows without an additional gradient or dissipation budget.",
+    "scope": "general",
+    "statement": "For nonnegative integrable $p_n,p$, strong $L^1$ convergence gives strong convergence of every root along the same sequence. The roots belong to the indicated $L^r$ spaces; no new extraction is needed for different exponents.",
+    "math": "\\|p_n-p\\|_1\\to0\n\\quad\\Longrightarrow\\quad\n\\forall r\\ge1,\\qquad\n\\int |p_n^{1/r}-p^{1/r}|^r\\,d\\mu\\to0."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Règle de chaîne faible pour les racines",
+    "group": "Analysis and weak differentiation",
+    "title": "Weak chain rule for density roots",
     "file": "LSV/ClosedWeakRootChain.lean",
     "names": [
       "weak_density_root_chain_closed",
       "weighted_dissipation_root_chain"
     ],
-    "result": "La dérivée faible de p^(1/r) est identifiée à r^(-1)p^(1/r-1) Dp, avec traitement du zéro. Une dissipation pondérée et un moment inverse donnent son intégrabilité L^r.",
-    "limits": "Version codée sur R², dans une direction fixée, pour 1<r<2 et avec les intégrabilités explicites du théorème.",
-    "scope": "général en dimension deux"
+    "result": "On $\\mathbb R^2$, let $p,D\\in L^1$, $p\\ge0$, and $D_vp=D$ weakly in a fixed direction $v$. For $1<r<2$, set $G=r^{-1}p^{1/r-1}D$ on $\\{p>0\\}$ and $G=0$ on $\\{p=0\\}$. If $|G|^r$ is integrable, then $p^{1/r},G\\in L^r$ and $D_v(p^{1/r})=G$ weakly. The weighted version obtains the required integrability from a positive weight $w$:",
+    "limits": "The formula uses the zero-set convention above. The implemented result is directional and two-dimensional.",
+    "scope": "general in dimension two",
+    "statement": "On $\\mathbb R^2$, let $p,D\\in L^1$, $p\\ge0$, and $D_vp=D$ weakly in a fixed direction $v$. For $1<r<2$, set $G=r^{-1}p^{1/r-1}D$ on $\\{p>0\\}$ and $G=0$ on $\\{p=0\\}$. If $|G|^r$ is integrable, then $p^{1/r},G\\in L^r$ and $D_v(p^{1/r})=G$ weakly. The weighted version obtains the required integrability from a positive weight $w$:",
+    "math": "\\int \\frac{wD^2}{p}<\\infty,\\qquad\n\\int p\\,w^{-r/(2-r)}<\\infty\n\\quad\\Longrightarrow\\quad\nD_v(p^{1/r})=\\frac1r p^{1/r-1}D\\in L^r."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Annulation du gradient sur le zéro d'une densité",
+    "group": "Analysis and weak differentiation",
+    "title": "Weak derivatives vanish on the zero set",
     "file": "LSV/WeakDensityZeroSet.lean",
     "names": [
       "weak_nonnegative_derivative_zero_set"
     ],
-    "result": "La dérivée faible Dp d'une fonction non négative s'annule presque partout sur {p=0}. Cette propriété est déduite, et non supposée dans la règle de chaîne finale.",
-    "limits": "Énoncé directionnel sur R², pour p et Dp intégrables.",
-    "scope": "général en dimension deux"
+    "result": "Let $p,D\\in L^1(\\mathbb R^2)$, with $p\\ge0$ a.e. and $D_vp=D$ in distributions for a fixed direction $v$. Then the weak derivative vanishes a.e. wherever $p$ vanishes:",
+    "limits": "This property is derived and then used to close the root chain rule; it is not supplied as an extra zero-set hypothesis.",
+    "scope": "general in dimension two",
+    "statement": "Let $p,D\\in L^1(\\mathbb R^2)$, with $p\\ge0$ a.e. and $D_vp=D$ in distributions for a fixed direction $v$. Then the weak derivative vanishes a.e. wherever $p$ vanishes:",
+    "math": "D=0\\qquad\\text{a.e. on }\\{p=0\\}."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Produit et quotient en dérivées faibles",
+    "group": "Analysis and weak differentiation",
+    "title": "An integrable weak product rule",
     "file": "LSV/WeakProductRule.lean",
     "names": [
       "weak_product_integrable"
     ],
-    "result": "La dérivée faible de ub est U b + u B lorsque les fonctions, dérivées et produits croisés nécessaires sont intégrables.",
-    "limits": "La règle n'est pas affirmée pour des produits arbitraires de fonctions W^{1,1}. Le quotient positif est traité séparément dans WeakInverseQuotient.lean.",
-    "scope": "général en dimension deux"
+    "result": "Let $u,U,b,B\\in L^1(\\mathbb R^2)$, with $D_vu=U$ and $D_vb=B$ weakly. Assume in addition that $ub$, $uB$ and $Ub$ are integrable. Then:",
+    "limits": "The cross-product assumptions must be retained: the statement does not assert closure of arbitrary products in W^{1,1}.",
+    "scope": "general in dimension two",
+    "statement": "Let $u,U,b,B\\in L^1(\\mathbb R^2)$, with $D_vu=U$ and $D_vb=B$ weakly. Assume in addition that $ub$, $uB$ and $Ub$ are integrable. Then:",
+    "math": "D_v(ub)=Ub+uB\\qquad\\text{in distributions}."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Inverse régularisé et quotient faible",
+    "group": "Analysis and weak differentiation",
+    "title": "Regularized inverses and weak quotients",
     "file": "LSV/WeakInverseQuotient.lean",
     "names": [
       "weak_shifted_inverse",
       "weak_quotient_positive_background"
     ],
-    "result": "Règle de chaîne pour un inverse régularisé, puis dérivée faible de u/(p+c) pour c>0, avec les vrais termes U/(p+c)-u Dp/(p+c)^2.",
-    "limits": "Le passage à un dénominateur seulement localement positif utilise les modules de localisation ; ce théorème garde c>0.",
-    "scope": "général en dimension deux"
+    "result": "Let $p,D,u,U\\in L^1(\\mathbb R^2)$, $p\\ge0$, $D_vp=D$ and $D_vu=U$ weakly, and let $c>0$. The shifted inverse $(p+c)^{-1}-c^{-1}$ is integrable and has the expected weak derivative. If also $uD\\in L^1$, the quotient rule holds:",
+    "limits": "The positive constant c is retained. Only locally positive denominators require the separate localization modules.",
+    "scope": "general in dimension two",
+    "statement": "Let $p,D,u,U\\in L^1(\\mathbb R^2)$, $p\\ge0$, $D_vp=D$ and $D_vu=U$ weakly, and let $c>0$. The shifted inverse $(p+c)^{-1}-c^{-1}$ is integrable and has the expected weak derivative. If also $uD\\in L^1$, the quotient rule holds:",
+    "math": "D_v\\!\\left(\\frac1{p+c}-\\frac1c\\right)\n=-\\frac{D}{(p+c)^2},\\qquad\nD_v\\!\\left(\\frac{u}{p+c}\\right)\n=\\frac{U}{p+c}-\\frac{uD}{(p+c)^2}."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Différentiation faible d'une marginale",
+    "group": "Analysis and weak differentiation",
+    "title": "Weak differentiation of a marginal",
     "file": "LSV/WeakMarginalDerivative.lean",
     "names": [
       "weak_marginal_derivative"
     ],
-    "result": "La dérivée en x de l'intégrale en y est l'intégrale en y de la dérivée faible, sous les budgets L1 requis.",
-    "limits": "Version à deux coordonnées ; ne suppose pas une différentiation classique point par point.",
-    "scope": "général en dimension deux"
+    "result": "For $F,D\\in L^1(\\mathbb R^2)$ satisfying $\\partial_xF=D$ weakly, integration in the second coordinate commutes with the weak derivative. Equivalently, for every $\\beta\\in C_c^\\infty(\\mathbb R)$:",
+    "limits": "The conclusion is distributional; no pointwise classical differentiation is assumed.",
+    "scope": "general in dimension two",
+    "statement": "For $F,D\\in L^1(\\mathbb R^2)$ satisfying $\\partial_xF=D$ weakly, integration in the second coordinate commutes with the weak derivative. Equivalently, for every $\\beta\\in C_c^\\infty(\\mathbb R)$:",
+    "math": "\\int_{\\mathbb R}\\!\\left(\\int_{\\mathbb R}D(x,y)\\,dy\\right)\\beta(x)\\,dx\n=-\\int_{\\mathbb R}\\!\\left(\\int_{\\mathbb R}F(x,y)\\,dy\\right)\\beta'(x)\\,dx."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Convolution et dérivée faible",
+    "group": "Analysis and weak differentiation",
+    "title": "Mollification and weak differentiation",
     "file": "LSV/WeakMollification.lean",
     "names": [
       "weak_derivative_mollify"
     ],
-    "result": "Le lissage d'une fonction à dérivée faible possède la dérivée classique attendue, égale au lissage de cette dérivée.",
-    "limits": "Mollificateur concret et espace R² ; une présentation abstraite pour Mathlib demanderait d'extraire cette infrastructure.",
-    "scope": "général en dimension deux"
+    "result": "Let $p\\in L^1(\\mathbb R^2)$ and let $D$ satisfy the module's distributional identity $D_vp=D$ against all smooth compact tests. For the concrete smooth compact mollifiers $\\varphi_n$ used in the project:",
+    "limits": "The exact theorem uses lsvMollify and its fixed test-function infrastructure; extracting a general Mathlib interface would be separate work.",
+    "scope": "general in dimension two",
+    "statement": "Let $p\\in L^1(\\mathbb R^2)$ and let $D$ satisfy the module's distributional identity $D_vp=D$ against all smooth compact tests. For the concrete smooth compact mollifiers $\\varphi_n$ used in the project:",
+    "math": "D_v(p*\\varphi_n)(z)=(D*\\varphi_n)(z)\n\\qquad(n\\in\\mathbb N,\\ z\\in\\mathbb R^2)."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Identification variationnelle d'une dissipation",
+    "group": "Analysis and weak differentiation",
+    "title": "Variational identification of quadratic dissipation",
     "file": "LSV/WeakDissipation.lean",
     "names": [
       "weak_dissipation_identification",
       "quadratic_bound_representation"
     ],
-    "result": "Dans un Hilbert réel, une forme linéaire dont le supremum quadratique 2l(u)-||u||² est fini admet un représentant de norme minimale ; sa norme au carré est exactement ce supremum.",
-    "limits": "Il s'agit d'une conséquence formalisée de représentation hilbertienne, utile à la semi-continuité et à l'identification des gradients.",
-    "scope": "général"
+    "result": "Let $S$ be a linear subspace of a real Hilbert space $H$ and let $\\ell:S\\to\\mathbb R$ be linear. If the quadratic supremum below is finite, there is a minimum-norm representer $g\\in H$. A uniform bound by $B$ on the quadratic expression yields $\\|g\\|^2\\le B$.",
+    "limits": "Completeness of H is required; density of S is not. This is a formal Hilbert representation argument used for weak gradients.",
+    "scope": "general",
+    "statement": "Let $S$ be a linear subspace of a real Hilbert space $H$ and let $\\ell:S\\to\\mathbb R$ be linear. If the quadratic supremum below is finite, there is a minimum-norm representer $g\\in H$. A uniform bound by $B$ on the quadratic expression yields $\\|g\\|^2\\le B$.",
+    "math": "Q=\\sup_{u\\in S}\\{2\\ell(u)-\\|u\\|^2\\}<\\infty\n\\quad\\Longrightarrow\\quad\n\\langle g,u\\rangle=\\ell(u),\\qquad \\|g\\|^2=Q,\n\\qquad\n\\|g\\|\\le\\|h\\|\\ \\text{for every other representer }h."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Représentation de formes linéaires sur Lp",
+    "group": "Analysis and weak differentiation",
+    "title": "Representing Lp functionals on a finite-measure exhaustion",
     "file": "LSV/LpFunctionalGlobalRepresentation.lean",
     "names": [
       "lpFunctional_exists_power_density_on_cover"
     ],
-    "result": "Sur un espace muni d'une exhaustion croissante de mesure finie, une forme linéaire continue sur L^s est représentée par une densité dans L^r, pour r et s conjugués, avec la borne de norme attendue.",
-    "limits": "L'égalité de représentation codée est formulée pour les tests mesurables bornés supportés dans un membre de l'exhaustion. Il ne faut pas la présenter comme un isomorphisme de dualité abstrait déjà empaqueté pour tous les espaces Lp.",
-    "scope": "général"
+    "result": "Let $A_n\\uparrow\\Omega$ be measurable sets of finite measure and let $r,s>1$ be conjugate exponents. Every continuous linear functional $\\Lambda:L^s(\\mu)\\to\\mathbb R$ has a measurable representing density $G\\in L^r(\\mu)$ with the norm bound below. The represented tests in this theorem are measurable, bounded functions supported in some $A_n$.",
+    "limits": "The statement does not package the full abstract isometric duality of arbitrary Lp spaces for all tests.",
+    "scope": "general",
+    "statement": "Let $A_n\\uparrow\\Omega$ be measurable sets of finite measure and let $r,s>1$ be conjugate exponents. Every continuous linear functional $\\Lambda:L^s(\\mu)\\to\\mathbb R$ has a measurable representing density $G\\in L^r(\\mu)$ with the norm bound below. The represented tests in this theorem are measurable, bounded functions supported in some $A_n$.",
+    "math": "\\int |G|^r\\,d\\mu\\le\\|\\Lambda\\|^r,\\qquad\n\\Lambda(f)=\\int Gf\\,d\\mu\n\\quad\\text{for bounded measurable }f,\\ \n\\operatorname{supp}f\\subset A_n\\text{ for some }n."
   },
   {
-    "group": "Analyse et calcul faible",
-    "title": "Reste de Taylor fort en norme L1",
+    "group": "Analysis and weak differentiation",
+    "title": "A strong L1 Taylor remainder estimate",
     "file": "LSV/PlanarAdjointTaylorL1.lean",
     "names": [
       "planarTaylorTranslationRemainder_L1"
     ],
-    "result": "Le reste après translation et développement spatial à l'ordre deux est intégrable et sa norme L1 est majorée par ||v||³/2 fois la norme L1 de la troisième dérivée de Fréchet.",
-    "limits": "Fonction C3 sur R² avec troisième dérivée intégrable ; la constante codée est non optimale. L'application aux profils gaussiens utilise des majorants supplémentaires.",
-    "scope": "général en dimension deux"
+    "result": "Let $f\\in C^3(\\mathbb R^2)$ with $D^3f\\in L^1$, and fix $v\\in\\mathbb R^2$. The translated second-order remainder is integrable and satisfies:",
+    "limits": "The constant is not claimed to be optimal. Gaussian-profile applications supply additional envelope estimates.",
+    "scope": "general in dimension two",
+    "statement": "Let $f\\in C^3(\\mathbb R^2)$ with $D^3f\\in L^1$, and fix $v\\in\\mathbb R^2$. The translated second-order remainder is integrable and satisfies:",
+    "math": "R_vf(x)=f(x+v)-f(x)-Df(x)[v]-\\tfrac12D^2f(x)[v,v],\n\\qquad\n\\|R_vf\\|_{L^1}\\le\\frac{\\|v\\|^3}{2}\\,\\|D^3f\\|_{L^1}."
   },
   {
-    "group": "Temps, BV et compacité",
-    "title": "Représentant BV d'une inégalité distributionnelle",
+    "group": "Time, BV and compactness",
+    "title": "A BV representative of a distributional inequality",
     "file": "LSV/GlobalDistributionBV.lean",
     "names": [
       "distribution_entropy_global_BV"
     ],
-    "result": "À partir de E'<=D au sens distributionnel et des intégrabilités locales, construction d'un représentant localement BV, continu à droite, avec H(t)-H(s)<=integrale_s^t D pour tous s<=t intérieurs.",
-    "limits": "Le représentant est localement BV sur l'intervalle ouvert ; aucune variation totale finie jusqu'à un bord singulier n'est affirmée.",
-    "scope": "général"
+    "result": "Let $E,D\\in L^1_{\\mathrm{loc}}((a,b))$ and suppose $-\\int E\\phi'\\le\\int D\\phi$ for every nonnegative $\\phi\\in C_c^\\infty((a,b))$. There is a right-continuous, locally BV representative $H$ of $E$ such that:",
+    "limits": "Local bounded variation on the open interval does not assert finite variation up to a singular endpoint.",
+    "scope": "general",
+    "statement": "Let $E,D\\in L^1_{\\mathrm{loc}}((a,b))$ and suppose $-\\int E\\phi'\\le\\int D\\phi$ for every nonnegative $\\phi\\in C_c^\\infty((a,b))$. There is a right-continuous, locally BV representative $H$ of $E$ such that:",
+    "math": "H=E\\ \\text{a.e.},\\qquad\nH(t)-H(s)\\le\\int_s^t D(u)\\,du\n\\quad(a<s\\le t<b)."
   },
   {
-    "group": "Temps, BV et compacité",
-    "title": "Entrée en entropie pour les fonctions BV",
+    "group": "Time, BV and compactness",
+    "title": "Entropy entry for BV functions",
     "file": "LSV/BVEntropyEnergyEntry.lean",
     "names": [
       "entropy_entry_from_energy_BV"
     ],
-    "result": "Une inégalité intégrée H(t)-H(s)+c integrale A<=integrale f et une coercivité exp(2H)<=QA donnent une borne logarithmique à temps positif, indépendante de l'entropie initiale.",
-    "limits": "Les sauts descendants et la partie singulière admissible sont traités ; la coercivité et le budget de forçage restent des hypothèses.",
-    "scope": "général"
+    "result": "Let $a<b$, $c,Q>0$, $H\\in BV([a,b])$, $A,f\\in L^1([a,b])$ and $f\\ge0$ a.e. Assume the integrated energy inequality for every $a\\le s\\le t\\le b$, and the coercivity inequality a.e. Then the terminal entropy has a bound independent of $H(a)$:",
+    "limits": "Descending jumps and the admissible singular BV part are included; coercivity and the forcing budget remain assumptions.",
+    "scope": "general",
+    "statement": "Let $a<b$, $c,Q>0$, $H\\in BV([a,b])$, $A,f\\in L^1([a,b])$ and $f\\ge0$ a.e. Assume the integrated energy inequality for every $a\\le s\\le t\\le b$, and the coercivity inequality a.e. Then the terminal entropy has a bound independent of $H(a)$:",
+    "math": "\\begin{gathered}\nH(t)-H(s)+c\\int_s^t A\\le\\int_s^t f,\n\\qquad e^{2H}\\le QA,\\\\\nH(b)\\le\\int_a^b f(u)\\,du\n-\\frac12\\log\\!\\left(\\frac{2c(b-a)}{Q}\\right).\n\\end{gathered}"
   },
   {
-    "group": "Temps, BV et compacité",
-    "title": "Traces BV aux extrémités",
+    "group": "Time, BV and compactness",
+    "title": "Endpoint traces of corrected BV entropies",
     "file": "LSV/BVEntropyEndpointTraces.lean",
     "names": [
       "entropy_terminal_finite_trace",
       "corrected_entropy_extended_traces"
     ],
-    "result": "Construction de traces pour les entropies corrigées par leur primitive de forçage, et identification d'une trace terminale finie sous les bornes affichées.",
-    "limits": "Une trace initiale infinie n'est pas exclue artificiellement. Ce n'est pas un théorème global BV sans budget au bord.",
-    "scope": "général"
+    "result": "An antitone $F$ on $(a,T)$ has one-sided endpoint limits in the extended real line. If $D\\in L^1([a,T])$, $H\\ge m$ on $(a,T)$ and $H(t)-H(s)\\le\\int_s^tD$ for all interior $s\\le t$, the terminal trace is finite and preserves the inequality:",
+    "limits": "The initial trace may be infinite. A finite terminal trace uses the lower bound and the endpoint forcing budget.",
+    "scope": "general",
+    "statement": "An antitone $F$ on $(a,T)$ has one-sided endpoint limits in the extended real line. If $D\\in L^1([a,T])$, $H\\ge m$ on $(a,T)$ and $H(t)-H(s)\\le\\int_s^tD$ for all interior $s\\le t$, the terminal trace is finite and preserves the inequality:",
+    "math": "\\exists h_T\\in\\mathbb R:\\quad\n\\lim_{t\\uparrow T}H(t)=h_T,\\qquad\nh_T-H(s)\\le\\int_s^T D(u)\\,du.\n\\quad\n\\lim_{t\\downarrow a}F(t),\\ \\lim_{t\\uparrow T}F(t)\\in[-\\infty,+\\infty]."
   },
   {
-    "group": "Temps, BV et compacité",
-    "title": "Compacité forte des approximations de Fourier",
+    "group": "Time, BV and compactness",
+    "title": "Strong compactness of the concrete Fourier densities",
     "file": "LSV/ActualDensityStrongCompactness.lean",
     "names": [
       "density_strong_subsequence",
       "exists_actual_density_strong_subsequence"
     ],
-    "result": "Construction d'une sous-suite convergente en L1 à partir du contrôle spatial, des moments de Fourier en temps et des approximations de rang fini.",
-    "limits": "Résultat concret pour la famille périodique construite ; ce n'est pas l'énoncé complet du théorème abstrait de Simon.",
-    "scope": "spécifique à la construction périodique"
+    "result": "For a selected finite-density sequence $p_n$ associated with the module's smooth periodic scalar curve and smooth factor-time profile, there are a strictly increasing extraction $\\sigma$ and an $L^1$ density $p$ on the time-space cylinder such that:",
+    "limits": "The Fourier time controls, spatial estimates and construction interfaces are part of the input framework. This is not a standalone formalization of the full abstract Simon theorem.",
+    "scope": "specific to the periodic construction",
+    "statement": "For a selected finite-density sequence $p_n$ associated with the module's smooth periodic scalar curve and smooth factor-time profile, there are a strictly increasing extraction $\\sigma$ and an $L^1$ density $p$ on the time-space cylinder such that:",
+    "math": "\\|p_{\\sigma(n)}-p\\|_{L^1(\\mathbb R\\times[0,L_x]\\times[0,L_y])}\\to0,\n\\qquad \\|p\\|_{L^1}=T."
   },
   {
-    "group": "Temps, BV et compacité",
-    "title": "Courbe de probabilités à partir des moments",
+    "group": "Time, BV and compactness",
+    "title": "A continuous probability curve from moment functionals",
     "file": "LSV/ConstructedTorusProbabilityCurve.lean",
     "names": [
       "torusMoment_riesz_probability",
       "torusLaw_continuous"
     ],
-    "result": "Représentation des fonctionnelles positives de moments par des probabilités sur le tore et continuité étroite de la courbe obtenue.",
-    "limits": "Les propriétés des moments sont déduites pour la construction choisie ; l'outil utilise Riesz et les objets de tore existants.",
-    "scope": "réutilisable après extraction des interfaces"
+    "result": "For the periodic construction, its strong density limit and its positive moment functionals, Riesz representation gives probability measures $\\mu_t$ on the torus. The resulting curve is narrowly continuous and represents all continuous-test moments:",
+    "limits": "The module constructs the positive moment functionals from its chosen approximations; an independent generic moment problem is not an input-free consequence.",
+    "scope": "reusable after extracting the interfaces",
+    "statement": "For the periodic construction, its strong density limit and its positive moment functionals, Riesz representation gives probability measures $\\mu_t$ on the torus. The resulting curve is narrowly continuous and represents all continuous-test moments:",
+    "math": "\\mu_t\\in\\mathcal P(\\mathbb T^2),\\qquad\n\\int_{\\mathbb T^2}\\phi\\,d\\mu_t=\\mathcal M_t(\\phi),\n\\qquad t\\longmapsto\\mu_t\\ \\text{is narrowly continuous}."
   },
   {
-    "group": "Temps, BV et compacité",
-    "title": "Entrée uniforme pour une inégalité de Riccati",
+    "group": "Time, BV and compactness",
+    "title": "Uniform entry for a Riccati differential inequality",
     "file": "LSV/RiccatiUniformEntry.lean",
     "names": [
       "riccati_uniform_entry"
     ],
-    "result": "Une sous-solution non négative de I'<=-c I²+C(1+I) satisfait une borne de type C'(1+1/t), indépendante de sa valeur initiale. Le résultat sert aux moments du score.",
-    "limits": "Énoncé différentiable à l'intérieur de l'intervalle ; la version BV pour l'entropie constitue une autre famille du catalogue.",
-    "scope": "général"
+    "result": "Suppose $c>0$, $C\\ge0$ and $I\\ge0$ is differentiable on $(0,T)$, with $I'\\le-cI^2+C(1+I)$. Then, independently of the initial value:",
+    "limits": "This statement is differentiable on the open interval. The BV entropy entry theorem is a separate result.",
+    "scope": "general",
+    "statement": "Suppose $c>0$, $C\\ge0$ and $I\\ge0$ is differentiable on $(0,T)$, with $I'\\le-cI^2+C(1+I)$. Then, independently of the initial value:",
+    "math": "I(t)\\le\\frac{2\\exp\\{2c(1+C/c)+C\\}}{c}\n\\left(1+\\frac1t\\right),\\qquad 0<t<T."
   },
   {
-    "group": "Conditionnement et flux",
-    "title": "Transport de l'espérance conditionnelle par la loi",
+    "group": "Conditioning and fluxes",
+    "title": "Transporting conditional expectations through equality in law",
     "file": "LSV/ConditionalExpectationLawTransport.lean",
     "names": [
       "conditionalExpectation_of_pair_law"
     ],
-    "result": "Une formule de conditionnement établie sous une loi jointe se transporte à toute paire aléatoire ayant exactement cette loi.",
-    "limits": "Égalité des lois, mesurabilité et intégrabilité sont requises ; aucune densité du nouvel espace probabilisé n'est nécessaire.",
-    "scope": "général"
+    "result": "Let $(X,Y)$ have joint law $\\kappa$ on a finite measure space, and let $Z=(Z_1,Z_2)$ on another finite measure space $\\mu$ have that same joint law. If $V$ and $M\\circ\\pi_1$ are measurable and integrable, a conditional-expectation identity under $\\kappa$ transports to $\\mu$:",
+    "limits": "Equality of the joint laws and the stated integrability are required; the second probability space need not have a density.",
+    "scope": "general",
+    "statement": "Let $(X,Y)$ have joint law $\\kappa$ on a finite measure space, and let $Z=(Z_1,Z_2)$ on another finite measure space $\\mu$ have that same joint law. If $V$ and $M\\circ\\pi_1$ are measurable and integrable, a conditional-expectation identity under $\\kappa$ transports to $\\mu$:",
+    "math": "\\mathbb E_\\kappa[V\\mid\\pi_1]=M\\circ\\pi_1\n\\quad\\Longrightarrow\\quad\n\\mathbb E_\\mu[V(Z)\\mid Z_1]=M(Z_1)\\quad\\mu\\text{-a.e.}"
   },
   {
-    "group": "Conditionnement et flux",
-    "title": "Moments positifs et inverses d'un rapport normalisé",
+    "group": "Conditioning and fluxes",
+    "title": "Positive and inverse moments of a normalized ratio",
     "file": "LSV/ProbabilityCalibratedRatioMoments.lean",
     "names": [
       "probability_calibrated_ratio_moments"
     ],
-    "result": "Les moments de v/E[v] et de son inverse sont bornés par le produit des moments positifs et inverses de v. Les versions conditionnelles intègrent ensuite ces estimations fibre par fibre.",
-    "limits": "Les moments des poids sont supposés à l'ordre indiqué ; le résultat ne fournit pas leur existence sans budget.",
-    "scope": "général"
+    "result": "On a probability space, let $v>0$ a.e., $v\\in L^1$ and $v^\\beta,v^{-\\beta}\\in L^1$ for $\\beta\\ge1$. Put $w=v/\\mathbb E[v]$. Both normalized moments are integrable and satisfy:",
+    "limits": "The moments on the right are genuine hypotheses. Conditional versions apply this estimate fibre by fibre.",
+    "scope": "general",
+    "statement": "On a probability space, let $v>0$ a.e., $v\\in L^1$ and $v^\\beta,v^{-\\beta}\\in L^1$ for $\\beta\\ge1$. Put $w=v/\\mathbb E[v]$. Both normalized moments are integrable and satisfy:",
+    "math": "\\max\\{\\mathbb E[w^\\beta],\\mathbb E[w^{-\\beta}]\\}\n\\le\\mathbb E[v^\\beta]\\,\\mathbb E[v^{-\\beta}]."
   },
   {
-    "group": "Conditionnement et flux",
-    "title": "Invariance par multiplicateur de la variable conditionnante",
+    "group": "Conditioning and fluxes",
+    "title": "Invariance under a multiplier of the conditioning variable",
     "file": "LSV/ConditionalVarianceMultiplier.lean",
     "names": [
       "conditional_variance_bounded_price_multiplier"
     ],
-    "result": "Pour h positif, borné et mesurable en X, E[h(X)V|X]=h(X)E[V|X], et le rapport calibré est inchangé.",
-    "limits": "Aucune dérivée ni borne inférieure uniforme de h ; le théorème codé utilise son bornage supérieur pour l'intégrabilité.",
-    "scope": "général"
+    "result": "Let $V\\in L^1$, $X$ measurable, $M=\\mathbb E[V\\mid X]$ a.e., and choose a version $M>0$ everywhere. For a positive, bounded, measurable $h:\\mathbb R\\to\\mathbb R$, the scaled variables remain integrable and:",
+    "limits": "No derivative or uniform positive lower bound for h is imposed. Its upper bound is used for integrability.",
+    "scope": "general",
+    "statement": "Let $V\\in L^1$, $X$ measurable, $M=\\mathbb E[V\\mid X]$ a.e., and choose a version $M>0$ everywhere. For a positive, bounded, measurable $h:\\mathbb R\\to\\mathbb R$, the scaled variables remain integrable and:",
+    "math": "\\mathbb E[h(X)V\\mid X]=h(X)M,\n\\qquad\n\\frac{h(X)V}{h(X)M}=\\frac VM."
   },
   {
-    "group": "Conditionnement et flux",
-    "title": "Convergence forte du flux calibré",
+    "group": "Conditioning and fluxes",
+    "title": "Strong convergence of the calibrated flux",
     "file": "LSV/CalibratedFluxConvergence.lean",
     "names": [
       "flux_L1_tendsto"
     ],
-    "result": "La convergence L1 des densités et des densités pondérées, avec les bonnes marginales et leur positivité, donne la convergence L1 du quotient calibré. La masse du flux ferme le passage de type Scheffé.",
-    "limits": "Ni borne inférieure uniforme des dénominateurs ni convergence uniforme des rapports ne sont requises. La positivité de la marginale limite est une hypothèse explicite.",
-    "scope": "général sur un produit d'espaces mesurés"
+    "result": "On a product of s-finite measure spaces, let $p_n,p\\ge0$ be integrable, with marginals $q_n,q$. Let $V_n,V$ be positive wherever their respective densities are nonzero, with integrable weighted densities. Assume $q>0$ a.e. and both linear $L^1$ convergences below. Define $M_n=\\int V_np_n\\,d\\nu/q_n$, $M=\\int Vp\\,d\\nu/q$, using the theorem's conventions on exceptional fibres. Then:",
+    "limits": "Flux mass conservation closes the Scheffé argument. No uniform lower denominator bound is assumed; positivity of the limiting marginal is explicit.",
+    "scope": "general on product measure spaces",
+    "statement": "On a product of s-finite measure spaces, let $p_n,p\\ge0$ be integrable, with marginals $q_n,q$. Let $V_n,V$ be positive wherever their respective densities are nonzero, with integrable weighted densities. Assume $q>0$ a.e. and both linear $L^1$ convergences below. Define $M_n=\\int V_np_n\\,d\\nu/q_n$, $M=\\int Vp\\,d\\nu/q$, using the theorem's conventions on exceptional fibres. Then:",
+    "math": "p_n\\to p,\\quad V_np_n\\to Vp\\quad\\text{in }L^1(\\mu\\otimes\\nu)\n\\quad\\Longrightarrow\\quad\n\\frac{V_np_n}{M_n}\\longrightarrow\\frac{Vp}{M}\n\\quad\\text{in }L^1(\\mu\\otimes\\nu)."
   },
   {
-    "group": "Conditionnement et flux",
-    "title": "Convergence du flux mixte avec coefficient non borné",
+    "group": "Conditioning and fluxes",
+    "title": "Mixed-flux convergence with unbounded multipliers",
     "file": "LSV/UnboundedMixedFluxConvergence.lean",
     "names": [
       "unbounded_mixed_flux_L1_tendsto"
     ],
-    "result": "Convergence L1 des produits de racines utilisés dans les covariances mixtes, y compris avec multiplicateur non borné contrôlé par des moments.",
-    "limits": "Les hypothèses d'intégrabilité uniforme et de convergence affichées restent nécessaires ; ce n'est pas une convergence pour toute suite de coefficients.",
-    "scope": "général"
+    "result": "Let $f_n,g_n,f,g\\ge0$ be integrable, with $f_n\\to f$ and $g_n\\to g$ in $L^1$. Let $c_n\\to c$ a.e., with a.e. strongly measurable multipliers. If, for some $s>1$, the integrable quantities $|c_n|^{2s}g_n$ have uniformly bounded integrals, then:",
+    "limits": "The formal theorem also supplies an explicit uniform mass bound for f_n, which is compatible with its L1 convergence. The weighted moment is not omitted.",
+    "scope": "general",
+    "statement": "Let $f_n,g_n,f,g\\ge0$ be integrable, with $f_n\\to f$ and $g_n\\to g$ in $L^1$. Let $c_n\\to c$ a.e., with a.e. strongly measurable multipliers. If, for some $s>1$, the integrable quantities $|c_n|^{2s}g_n$ have uniformly bounded integrals, then:",
+    "math": "\\sup_n\\int |c_n|^{2s}g_n\\,d\\mu<\\infty\n\\quad\\Longrightarrow\\quad\nc_n\\sqrt{f_n}\\sqrt{g_n}\\longrightarrow c\\sqrt f\\sqrt g\n\\quad\\text{in }L^1(\\mu)."
   },
   {
-    "group": "Conditionnement et flux",
-    "title": "Complétion borélienne du moment conditionnel",
+    "group": "Conditioning and fluxes",
+    "title": "A measurable positive completion of the conditional moment",
     "file": "LSV/BorelCompletedCalibration.lean",
     "names": [
       "completedConditionalMoment_measurable",
       "completedConditionalMoment_calibration"
     ],
-    "result": "Le quotient des moments fibre par fibre est complété par une valeur positive sur les fibres exceptionnelles ; il est mesurable et conserve l'identité de calibration presque partout.",
-    "limits": "Mesurabilité, positivité et intégrabilité des densités et poids apparaissent explicitement. Cette complétion ne fournit pas une borne uniforme du dénominateur.",
-    "scope": "général sur un produit d'espaces mesurés"
+    "result": "For measurable $p,V$ on a product of s-finite measure spaces, let $p\\ge0$, $p,Vp\\in L^1$, and $V>0$ where $p\\ne0$. Write $q(x)=\\int p(x,y)\\,d\\nu$ and $A(x)=\\int V(x,y)p(x,y)\\,d\\nu$. Complete $A/q$ by $1$ whenever its value is not positive. This defines a finite positive measurable $M$ and preserves calibration:",
+    "limits": "The flux is integrable and its total mass equals that of p. No strictly positive marginal or uniform denominator lower bound is added; the exceptional zero fibres are handled explicitly.",
+    "scope": "general on product measure spaces",
+    "statement": "For measurable $p,V$ on a product of s-finite measure spaces, let $p\\ge0$, $p,Vp\\in L^1$, and $V>0$ where $p\\ne0$. Write $q(x)=\\int p(x,y)\\,d\\nu$ and $A(x)=\\int V(x,y)p(x,y)\\,d\\nu$. Complete $A/q$ by $1$ whenever its value is not positive. This defines a finite positive measurable $M$ and preserves calibration:",
+    "math": "M(x)=\\begin{cases}A(x)/q(x),&A(x)/q(x)>0,\\\\1,&\\text{otherwise},\\end{cases}\n\\qquad\n\\int\\frac{V(x,y)p(x,y)}{M(x)}\\,d\\nu(y)=q(x)\n\\quad\\mu\\text{-a.e.}"
   },
   {
-    "group": "Diffusions scalaires et EDP",
-    "title": "Existence forte de la diffusion scalaire cible",
+    "group": "Scalar diffusions and PDEs",
+    "title": "Strong existence for the scalar target diffusion",
     "file": "LSV/ScalarStrongExistence.lean",
     "names": [
       "scalarSDE_exists_strong_solution"
     ],
-    "result": "Construction d'une application mesurable de la donnée initiale et d'un Brownien donnant la solution de dZ=-a(t,Z)dt/2+sqrt(a(t,Z))dW sur une base probabilisée donnée.",
-    "limits": "Concerne la diffusion scalaire sous les hypothèses spatiales sur a ; ne prouve pas l'existence forte du système LSV couplé. La filtration est relativement complétée.",
-    "scope": "scalaire, avec a borné et uniformément positif"
+    "result": "Let $a$ be Borel, $0<a_-\\le a\\le a_+$, with its first two weak spatial derivatives essentially bounded and the chosen continuous spatial representative at a.e. time. On any prescribed Brownian filtered probability space, for any time-zero measurable initial variable $\\xi$ with prescribed probability law, there is a measurable solution map $F$ producing the scalar solution. The construction uses the relative completion of the filtration.",
+    "limits": "This concerns the scalar target equation. It does not establish strong existence for the coupled nonlinear LSV system.",
+    "scope": "scalar, bounded uniformly positive coefficient",
+    "statement": "Let $a$ be Borel, $0<a_-\\le a\\le a_+$, with its first two weak spatial derivatives essentially bounded and the chosen continuous spatial representative at a.e. time. On any prescribed Brownian filtered probability space, for any time-zero measurable initial variable $\\xi$ with prescribed probability law, there is a measurable solution map $F$ producing the scalar solution. The construction uses the relative completion of the filtration.",
+    "math": "Z=F(\\xi,W),\\qquad\ndZ_t=-\\tfrac12a(t,Z_t)\\,dt+\\sqrt{a(t,Z_t)}\\,dW_t,\n\\qquad Z_0=\\xi."
   },
   {
-    "group": "Diffusions scalaires et EDP",
-    "title": "Unicité trajectorielle de la diffusion scalaire",
+    "group": "Scalar diffusions and PDEs",
+    "title": "Pathwise uniqueness for the scalar diffusion",
     "file": "LSV/ScalarWeakExistenceUniqueness.lean",
     "names": [
       "scalarSDE_pathwise_unique_of_brownian"
     ],
-    "result": "Deux solutions scalaires construites avec le même Brownien et la même valeur initiale sont indistinguables, sous les hypothèses de régularité du coefficient.",
-    "limits": "Aucune conclusion d'unicité du quotient conditionnel du modèle non linéaire.",
-    "scope": "scalaire"
+    "result": "Under the same coefficient assumptions as scalar strong existence, two scalar Itô solutions $X,Y$ on the same filtered probability space, driven by the same Brownian motion and agreeing initially a.s., are indistinguishable:",
+    "limits": "No uniqueness for the conditional quotient or for the coupled LSV system follows from this scalar statement.",
+    "scope": "scalar",
+    "statement": "Under the same coefficient assumptions as scalar strong existence, two scalar Itô solutions $X,Y$ on the same filtered probability space, driven by the same Brownian motion and agreeing initially a.s., are indistinguishable:",
+    "math": "X_0=Y_0\\ \\text{a.s.}\\quad\\Longrightarrow\\quad\n\\mathbb P\\bigl(X_t=Y_t\\ \\text{for every }t\\in[0,T]\\bigr)=1."
   },
   {
-    "group": "Diffusions scalaires et EDP",
-    "title": "Stabilité et convergence forte des approximations scalaires",
+    "group": "Scalar diffusions and PDEs",
+    "title": "Strong stability of the concrete scalar approximations",
     "file": "LSV/ScalarApproximationStability.lean",
     "names": [
       "scalarApproximation_strong_L2_convergence"
     ],
-    "result": "Convergence dans L² de la norme uniforme des différences de solutions lorsque l'erreur initiale et l'erreur des coefficients le long de la solution cible tendent vers zéro.",
-    "limits": "Les moments demandés portent sur la différence initiale ; ce n'est pas un théorème d'erreur pour un algorithme de calibration LSV.",
-    "scope": "scalaire"
+    "result": "Let $Z^n$ solve the scalar equation for the concrete approximating coefficients $a_n$, and let $Z$ solve the target equation under the scalar coefficient assumptions above, with the same continuous square-integrable unit-clock martingale driver. If the initial differences are in $L^2$ and tend to zero in $L^2$, then:",
+    "limits": "The coefficients are the project's concrete scalar approximations, not an arbitrary sequence without consistency assumptions. No absolute second moment of the initial state is imposed.",
+    "scope": "scalar",
+    "statement": "Let $Z^n$ solve the scalar equation for the concrete approximating coefficients $a_n$, and let $Z$ solve the target equation under the scalar coefficient assumptions above, with the same continuous square-integrable unit-clock martingale driver. If the initial differences are in $L^2$ and tend to zero in $L^2$, then:",
+    "math": "\\mathbb E|Z_0^n-Z_0|^2\\to0\n\\quad\\Longrightarrow\\quad\n\\mathbb E\\!\\left[\\sup_{0\\le t\\le T}|Z_t^n-Z_t|^2\\right]\\to0."
   },
   {
-    "group": "Diffusions scalaires et EDP",
-    "title": "Unicité de Fokker–Planck pour des probabilités",
+    "group": "Scalar diffusions and PDEs",
+    "title": "Uniqueness of scalar probability-valued Fokker–Planck curves",
     "file": "LSV/ScalarFokkerPlanckUniqueness.lean",
     "names": [
       "scalar_fokkerPlanck_probability_curve_unique"
     ],
-    "result": "Deux courbes continues de probabilités satisfaisant la même équation scalaire de variance a et la même donnée initiale coïncident. Les densités et identités d'énergie nécessaires sont obtenues dans la preuve.",
-    "limits": "Coefficient a borélien, borné et uniformément positif ; opérateur précisément a(f''-f')/2. Ce n'est pas une unicité générale pour toute EDP non linéaire.",
-    "scope": "scalaire"
+    "result": "Let $a$ be Borel with $0<a_-\\le a(t,x)\\le a_+$ on $[0,T]\\times\\mathbb R$. If narrowly continuous probability curves $\\mu_t,\\nu_t$ have the same initial law and satisfy the same weak equation against every smooth compact spatial test, then they coincide at every time:",
+    "limits": "The coefficient is merely Borel here, but the precise scalar operator is fixed. This is not uniqueness for arbitrary nonlinear Fokker–Planck equations.",
+    "scope": "scalar",
+    "statement": "Let $a$ be Borel with $0<a_-\\le a(t,x)\\le a_+$ on $[0,T]\\times\\mathbb R$. If narrowly continuous probability curves $\\mu_t,\\nu_t$ have the same initial law and satisfy the same weak equation against every smooth compact spatial test, then they coincide at every time:",
+    "math": "L_t\\phi(x)=\\frac{a(t,x)}2\\bigl(\\phi''(x)-\\phi'(x)\\bigr),\\qquad\n\\partial_t\\mu=L_t^*\\mu,\\quad\\partial_t\\nu=L_t^*\\nu,\n\\quad\\mu_0=\\nu_0\n\\quad\\Longrightarrow\\quad\\mu_t=\\nu_t\\ (0\\le t\\le T)."
   },
   {
-    "group": "Diffusions scalaires et EDP",
-    "title": "Moments uniformes du score scalaire",
+    "group": "Scalar diffusions and PDEs",
+    "title": "Uniform moments of the scalar score",
     "file": "LSV/ScalarScoreAllMoments.lean",
     "names": [
       "score_all_moments_uniform"
     ],
-    "result": "Pour tout p>0, integrale q |d_x log q|^p <= C_p(1+t^(-p/2)), avec constante indépendante de la période et de la densité initiale.",
-    "limits": "Courbe scalaire périodique lisse et positive, a minoré et dérivées a_x,a_xx bornées ; l'énoncé fournit les paramètres explicites de l'interpolation.",
-    "scope": "scalaire périodique"
+    "result": "Let $q$ be the positive smooth periodic scalar density in SmoothPeriodicScalarCurve. Assume $a\\ge a_->0$ and $|a_x|+|a_{xx}|\\le K$. For every $p>0$, choosing an integer $n$ with $p<2n$ yields a constant independent of the period and initial density such that:",
+    "limits": "The exact Lean bound displays the score-ladder constant and the chosen interpolation index n.",
+    "scope": "periodic scalar",
+    "statement": "Let $q$ be the positive smooth periodic scalar density in SmoothPeriodicScalarCurve. Assume $a\\ge a_->0$ and $|a_x|+|a_{xx}|\\le K$. For every $p>0$, choosing an integer $n$ with $p<2n$ yields a constant independent of the period and initial density such that:",
+    "math": "\\int_0^{L_x}q(t,x)\\,|\\partial_x\\log q(t,x)|^p\\,dx\n\\le C_{p,a_-,K,n}\\bigl(1+t^{-p/2}\\bigr),\\qquad 0<t\\le T."
   },
   {
-    "group": "Diffusions scalaires et EDP",
-    "title": "Densité scalaire positive et représentation gaussienne",
+    "group": "Scalar diffusions and PDEs",
+    "title": "A positive scalar density and Gaussian kernel representation",
     "file": "LSV/ScalarEulerPositiveGaussianDensity.lean",
     "names": [
       "scalarEuler_exists_positive_gaussian_density"
     ],
-    "result": "La limite scalaire d'Euler est reliée à une densité positive, une représentation par paramétrix et des noyaux gaussiens positifs, avec une véritable solution d'Itô.",
-    "limits": "Les hypothèses de régularité spatiale et d'ellipticité sont celles de l'entrée ; ce n'est pas l'intégralité du théorème d'Aronson pour des matrices mesurables en dimension quelconque.",
-    "scope": "scalaire"
+    "result": "Under the scalar spatial regularity and ellipticity assumptions, the concrete Euler laws admit a continuous-path subsequential limit with the prescribed initial marginal. Its time marginals have the proved score-density and frozen-Duhamel structures. For a Lipschitz representative $\\widehat a$ of $a$, there is a positive Gaussian scalar kernel and the mixture representation below; the same path law supports a Brownian driver solving the scalar Itô equation.",
+    "limits": "Gaussian bounds and their precise time domain are those of HasPositiveGaussianScalarKernel. This is not the full multidimensional Aronson theorem for arbitrary measurable matrices.",
+    "scope": "scalar",
+    "statement": "Under the scalar spatial regularity and ellipticity assumptions, the concrete Euler laws admit a continuous-path subsequential limit with the prescribed initial marginal. Its time marginals have the proved score-density and frozen-Duhamel structures. For a Lipschitz representative $\\widehat a$ of $a$, there is a positive Gaussian scalar kernel and the mixture representation below; the same path law supports a Brownian driver solving the scalar Itô equation.",
+    "math": "\\mathcal L(Z_t)(dx)=q_t(x)\\,dx,\\qquad\nq_t(x)=\\int k_{\\widehat a}(t,z,x)\\,\\mu_0(dz),\\qquad\nk_{\\widehat a}(t,z,x)>0\\quad(t>0)."
   },
   {
-    "group": "Diffusions scalaires et EDP",
-    "title": "Moments gaussiens uniformes du facteur approché",
+    "group": "Scalar diffusions and PDEs",
+    "title": "Uniform Gaussian moments for the actual factor approximations",
     "file": "LSV/Classical/OriginalUniformGaussian.lean",
     "names": [
       "classical_actual_uniform_gaussian"
     ],
-    "result": "Budget exponentiel quadratique uniforme pour les lois effectivement construites, issu de la dérive unilatérale, de la diffusion bornée et du moment gaussien initial du facteur.",
-    "limits": "Aucune dérivée de b ni moment initial du prix ; la classe de coefficients et l'approximation sont concrètes.",
-    "scope": "spécifique à la branche G0"
+    "result": "For the original G0 data and an initial factor budget $\\int e^{2\\lambda y^2}\\,d\\mu_0<\\infty$, $\\lambda>0$, there are $\\kappa>0$ and $B<\\infty$ chosen before the approximation index and finite-system limits. Every actual periodic strong limit satisfies, in the centred factor coordinate $y_n$:",
+    "limits": "No derivative of the factor drift and no moment of the initial price is introduced.",
+    "scope": "specific to the G0 construction",
+    "statement": "For the original G0 data and an initial factor budget $\\int e^{2\\lambda y^2}\\,d\\mu_0<\\infty$, $\\lambda>0$, there are $\\kappa>0$ and $B<\\infty$ chosen before the approximation index and finite-system limits. Every actual periodic strong limit satisfies, in the centred factor coordinate $y_n$:",
+    "math": "\\sup_n\\sup_{0\\le t\\le T}\\int e^{\\kappa y_n^2}\\,d\\mu_t^n\\le B,\n\\qquad\n\\int_0^T\\!\\int e^{\\kappa y_n^2}p_n\\le TB."
   },
   {
-    "group": "Diffusions scalaires et EDP",
-    "title": "Moyennes temporelles et enveloppes gaussiennes C3",
+    "group": "Scalar diffusions and PDEs",
+    "title": "Uniform C3 Gaussian envelopes after time averaging",
     "file": "LSV/Classical/WholeSpaceGaussianEulerProfileEnvelope.lean",
     "names": [
       "normalizedEulerGaussianSource_uniform_derivative_envelope"
     ],
-    "result": "Les dérivées spatiales d'ordre <=3 du véritable profil d'Euler normalisé ont un majorant polynomial-gaussien intégrable uniforme en temps et longueur de cellule.",
-    "limits": "Constantes dépendant de la régularisation et de la localisation fixées ; aucune régularité temporelle supplémentaire des coefficients originaux.",
-    "scope": "outillage analytique d'approximation"
+    "result": "Fix a valid G0 construction, its generator fluxes, a regularization $\\varepsilon>0$ and a localization index $n$. The normalized Euler Gaussian source $\\Psi_{\\varepsilon,n,t,h}(x,z)$ has a common derivative envelope for $k\\le3$, $t\\in[0,T]$ and $0<h\\le T$. Both $G$ and $\\|z\\|^3G$ are integrable.",
+    "limits": "B and gamma may depend on the fixed regularization and localization. No time regularity of the original coefficients is introduced.",
+    "scope": "analytic approximation tool",
+    "statement": "Fix a valid G0 construction, its generator fluxes, a regularization $\\varepsilon>0$ and a localization index $n$. The normalized Euler Gaussian source $\\Psi_{\\varepsilon,n,t,h}(x,z)$ has a common derivative envelope for $k\\le3$, $t\\in[0,T]$ and $0<h\\le T$. Both $G$ and $\\|z\\|^3G$ are integrable.",
+    "math": "\\|D_x^k\\Psi_{\\varepsilon,n,t,h}(x,z)\\|\n\\le G(z)=B(1+\\|z\\|)^6e^{-\\gamma\\|z\\|^2},\n\\qquad B,\\gamma>0,\\quad 0\\le k\\le3."
   },
   {
-    "group": "Diffusions scalaires et EDP",
-    "title": "Unicité pour des inégalités de Volterra singulières",
+    "group": "Scalar diffusions and PDEs",
+    "title": "Uniqueness for singular Volterra inequalities",
     "file": "LSV/ScalarVolterraUniqueness.lean",
     "names": [
       "volterra_zero_of_short_interval_mass",
       "volterra_half_power_zero"
     ],
-    "result": "Une fonction non négative bornée satisfaisant une inégalité de Volterra homogène s'annule si le noyau a une masse uniformément petite sur les courts intervalles terminaux. Le noyau en (t-s)^(-1/2) est traité explicitement.",
-    "limits": "Les intégrabilités du noyau et de son produit avec la fonction sont des hypothèses ; aucune formule de Duhamel n'est fournie par cette implication.",
-    "scope": "général"
+    "result": "Let $f\\ge0$ be bounded on $[0,T]$ and suppose $f(t)\\le\\int_0^tK(t,s)f(s)\\,ds$, with nonnegative kernels and the stated integrabilities. If there are $h>0$ and $\\theta<1$ such that $\\int_a^tK(t,s)\\,ds\\le\\theta$ whenever $0\\le a\\le t\\le T$ and $t-a\\le h$, then $f=0$. In particular, for measurable bounded nonnegative $f$ and $C\\ge0$:",
+    "limits": "The implication does not provide a Duhamel formula; applications must establish their own Volterra inequality.",
+    "scope": "general",
+    "statement": "Let $f\\ge0$ be bounded on $[0,T]$ and suppose $f(t)\\le\\int_0^tK(t,s)f(s)\\,ds$, with nonnegative kernels and the stated integrabilities. If there are $h>0$ and $\\theta<1$ such that $\\int_a^tK(t,s)\\,ds\\le\\theta$ whenever $0\\le a\\le t\\le T$ and $t-a\\le h$, then $f=0$. In particular, for measurable bounded nonnegative $f$ and $C\\ge0$:",
+    "math": "f(t)\\le C\\int_0^t(t-s)^{-1/2}f(s)\\,ds\n\\quad\\Longrightarrow\\quad f(t)=0\\quad(0\\le t\\le T)."
   },
   {
-    "group": "Constructions et entropie LSV",
-    "title": "Lissage préservant une dérive unilatérale",
+    "group": "LSV constructions and entropy",
+    "title": "Smoothing a drift while preserving its one-sided bound",
     "file": "LSV/ConcreteDriftApproximation.lean",
     "names": [
       "smoothedFactorDrift_uniform_one_sided",
       "smoothedFactorDrift_ae_tendsto"
     ],
-    "result": "Construction de dérives lissées avec croissance et majoration unilatérale communes, et convergence presque partout.",
-    "limits": "La branche ne demande pas de dérivée de la dérive originale ; les hypothèses de croissance G0 restent présentes.",
-    "scope": "réutilisable pour des approximations de diffusions"
+    "result": "Let $b$ be measurable, belong to the stated sub-Gaussian growth class, and satisfy $yb(t,y)\\le C_d(1+y^2)$. The concrete cut-off and convolution construction gives smooth $b_n$ with a common one-sided constant and a.e. convergence:",
+    "limits": "No derivative of the original drift is assumed; its G0 growth assumption is retained.",
+    "scope": "reusable diffusion approximation",
+    "statement": "Let $b$ be measurable, belong to the stated sub-Gaussian growth class, and satisfy $yb(t,y)\\le C_d(1+y^2)$. The concrete cut-off and convolution construction gives smooth $b_n$ with a common one-sided constant and a.e. convergence:",
+    "math": "\\exists D\\ge0\\quad\\forall n,t,y,\\quad\nyb_n(t,y)\\le D(1+y^2),\\qquad\nb_n\\longrightarrow b\\quad\\text{a.e.}"
   },
   {
-    "group": "Constructions et entropie LSV",
-    "title": "Identité et inégalité d'entropie centrée sur le tore",
+    "group": "LSV constructions and entropy",
+    "title": "Centred entropy dissipation on the torus",
     "file": "LSV/TorusEntropy.lean",
     "names": [
       "centered_entropy_inequality",
       "centered_entropy_inequality_price_independent"
     ],
-    "result": "Contrôle de la dissipation centrée et des sources, avec le terme supplémentaire lié à la dépendance de la variance en prix ; simplification quand cette dépendance disparaît.",
-    "limits": "Cadre périodique lisse positif pour ces énoncés ; le passage faible utilise les modules de convergence dédiés.",
-    "scope": "spécifique à la structure conditionnelle"
+    "result": "For smooth positive TorusLSVData, write $\\zeta=\\log(p/q)$, $w=V/M$, $f=\\partial_x\\log(p/q)$, $m=q^{-1}\\int wpf\\,dy$, $A=\\sqrt{aw}(f-m)$ and $B=\\eta\\partial_y\\log p$. Let $\\mathcal D=\\iint p(A^2+B^2)$, and let $H,J,H_x$ be the module's explicit source integrals. If $|\\rho|\\le\\rho_*<1$ and $\\alpha=1-\\rho_*$, then:",
+    "limits": "This is the smooth periodic inequality. The exact source definitions are in TorusEntropy.lean; passage to weak limits uses separate convergence results.",
+    "scope": "specific to conditional LSV structure",
+    "statement": "For smooth positive TorusLSVData, write $\\zeta=\\log(p/q)$, $w=V/M$, $f=\\partial_x\\log(p/q)$, $m=q^{-1}\\int wpf\\,dy$, $A=\\sqrt{aw}(f-m)$ and $B=\\eta\\partial_y\\log p$. Let $\\mathcal D=\\iint p(A^2+B^2)$, and let $H,J,H_x$ be the module's explicit source integrals. If $|\\rho|\\le\\rho_*<1$ and $\\alpha=1-\\rho_*$, then:",
+    "math": "\\iint\\zeta\\,\\mathcal L^*p+\\frac{\\alpha}{8}\\mathcal D\n\\le\\frac{2H+J/2+H_x/2}{\\alpha}.\n\\qquad\n\\text{If }V=V(y):\\quad\n\\iint\\zeta\\,\\mathcal L^*p+\\frac{\\alpha}{4}\\mathcal D\n\\le\\frac{2H+J/2}{\\alpha}."
   },
   {
-    "group": "Constructions et entropie LSV",
-    "title": "Dérivation temporelle de l'entropie conditionnelle",
+    "group": "LSV constructions and entropy",
+    "title": "Time differentiation of conditional entropy",
     "file": "LSV/TimeEntropy.lean",
     "names": [
       "entropy_derivative",
       "classical_entropy_inequality"
     ],
-    "result": "Calcul de la dérivée de l'entropie conditionnelle et raccordement au générateur, avec les annulations dues à la marginale.",
-    "limits": "Hypothèses de courbe lisse du module ; ne justifie pas à elle seule la règle de chaîne en temps pour toute solution faible.",
-    "scope": "spécifique à la structure conditionnelle"
+    "result": "For a positive auxiliary density $p(t,x,y)$ with jointly continuous $p$ and $\\partial_tp$ on the compact spatial rectangle, put $q(t,x)=\\int p(t,x,y)\\,dy$. Its conditional entropy has the derivative below. If $\\partial_tp=\\mathcal L^*p$ at the time considered, the torus entropy estimate gives the corresponding differential inequality, with all source quantities from the same density.",
+    "limits": "No coefficient time derivative is used. This smooth auxiliary result is not by itself a time chain rule for arbitrary weak solutions.",
+    "scope": "specific to conditional LSV structure",
+    "statement": "For a positive auxiliary density $p(t,x,y)$ with jointly continuous $p$ and $\\partial_tp$ on the compact spatial rectangle, put $q(t,x)=\\int p(t,x,y)\\,dy$. Its conditional entropy has the derivative below. If $\\partial_tp=\\mathcal L^*p$ at the time considered, the torus entropy estimate gives the corresponding differential inequality, with all source quantities from the same density.",
+    "math": "\\mathcal E(t)=\\iint p(t,x,y)\\log\\frac{p(t,x,y)}{q(t,x)}\\,dx\\,dy,\n\\qquad\n\\mathcal E'(t)=\\iint\\partial_tp(t,x,y)\\log\\frac{p(t,x,y)}{q(t,x)}\\,dx\\,dy,\n\\qquad\n\\mathcal E'+\\frac{\\alpha}{8}\\mathcal D\\le\\frac{2H+J/2+H_x/2}{\\alpha}."
   },
   {
-    "group": "Constructions et entropie LSV",
-    "title": "Existence d'un pas non linéaire positif à marginale prescrite",
+    "group": "LSV constructions and entropy",
+    "title": "A positive nonlinear finite step with prescribed marginal",
     "file": "LSV/FinitePeriodicStep.lean",
     "names": [
       "finite_periodic_probability_step"
     ],
-    "result": "Existence d'un zéro du système fini pénalisé et d'une densité exponentielle positive de masse un, portant la marginale prescrite.",
-    "limits": "Entrée scalaire lisse positive satisfaisant son pas scalaire et base finie indépendante ; existence par argument de dimension finie, sans convergence de Newton.",
-    "scope": "construction de Galerkin"
+    "result": "For the admissible periodic coefficients, a smooth positive unit-mass scalar step $q$ satisfying its implicit scalar equation, positive step and penalty parameters $\\tau,\\kappa$, and a smooth periodic finite independent basis $(B_i)$, there are coefficients $c_i$ and a positive joint density with the prescribed marginal. The penalized finite residual vanishes exactly.",
+    "limits": "The scalar step equation and basis independence remain hypotheses. Finite-dimensional existence is not a convergence theorem for Newton iteration.",
+    "scope": "Galerkin construction",
+    "statement": "For the admissible periodic coefficients, a smooth positive unit-mass scalar step $q$ satisfying its implicit scalar equation, positive step and penalty parameters $\\tau,\\kappa$, and a smooth periodic finite independent basis $(B_i)$, there are coefficients $c_i$ and a positive joint density with the prescribed marginal. The penalized finite residual vanishes exactly.",
+    "math": "p_c(x,y)=q(x)\\frac{\\exp(\\sum_i c_iB_i(x,y))}\n{\\int_0^{L_y}\\exp(\\sum_i c_iB_i(x,z))\\,dz},\n\\qquad\n\\int p_c\\,dy=q,\\quad\\iint p_c=1,\\quad\nR_{\\tau,\\kappa}(c)=0."
   },
   {
-    "group": "Constructions et entropie LSV",
-    "title": "Existence périodique et courbe de lois",
+    "group": "LSV constructions and entropy",
+    "title": "Periodic weak existence and a continuous law curve",
     "file": "LSV/PeriodicProbabilityCurveExistence.lean",
     "names": [
       "exists_periodic_probability_curve"
     ],
-    "result": "La limite des systèmes finis donne une densité d'occupation, une courbe continue de probabilités sur le tore, la bonne trace initiale et la marginale scalaire.",
-    "limits": "Coefficients périodiques admissibles du profil ; résultat substantiel intermédiaire, distinct du théorème sur l'espace entier.",
-    "scope": "construction LSV périodique"
+    "result": "For a SmoothPeriodicScalarCurve with its smooth factor-time profile, there are a nonnegative occupation density $p$ and a narrowly continuous probability curve $\\mu_t$ on the torus. They have the prescribed initial law and scalar marginal, and satisfy the weak joint Fokker–Planck equation with the actual limiting generator.",
+    "limits": "The law statement is expressed in normalized torus coordinates and the density in its rectangle coordinates. The exact theorem supplies the change of coordinates and weak test formulation.",
+    "scope": "periodic LSV construction",
+    "statement": "For a SmoothPeriodicScalarCurve with its smooth factor-time profile, there are a nonnegative occupation density $p$ and a narrowly continuous probability curve $\\mu_t$ on the torus. They have the prescribed initial law and scalar marginal, and satisfy the weak joint Fokker–Planck equation with the actual limiting generator.",
+    "math": "\\mu_0=\\mu_0^{\\mathrm{given}},\\qquad\n(\\pi_x)_\\#\\mu_t=q_t,\\qquad\ndt\\,\\mu_t=p\\,dt\\,dx\\,dy,\\qquad\n\\partial_tp=\\mathcal L_p^*p,\\qquad\n\\int_0^T\\!\\iint p=T."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Inégalité maximale L2 de Doob en temps continu",
+    "group": "Probability and stochastic calculus",
+    "title": "Doob's continuous-time L2 maximal inequality",
     "file": "LSV/DoobL2Continuous.lean",
     "names": [
       "continuous_martingale_square_maximal",
       "continuous_martingale_maximal_probability"
     ],
-    "result": "Construction du budget E[sup |M|²] <= 4 E[|M_T|²] et du contrôle en probabilité correspondant, depuis des grilles denses.",
-    "limits": "Le théorème abstrait reçoit explicitement les grilles et leurs propriétés ; sur un horizon compact elles sont instanciées dans les applications.",
-    "scope": "général"
+    "result": "Let $M$ be a continuous square-integrable real martingale on a compact ordered time domain, represented by a measurable continuous-path random variable. Assume the monotone finite grids in the theorem approximate every time and end at the same terminal time $T$. Then:",
+    "limits": "The grid approximation properties are explicit inputs to the abstract statement; compact-horizon applications instantiate them.",
+    "scope": "general",
+    "statement": "Let $M$ be a continuous square-integrable real martingale on a compact ordered time domain, represented by a measurable continuous-path random variable. Assume the monotone finite grids in the theorem approximate every time and end at the same terminal time $T$. Then:",
+    "math": "\\mathbb E\\Bigl[\\sup_t|M_t|^2\\Bigr]\\le4\\mathbb E|M_T|^2,\n\\qquad\n\\varepsilon^2\\mathbb P\\!\\left(\\sup_t|M_t|\\ge\\varepsilon\\right)\n\\le4\\mathbb E|M_T|^2\\quad(\\varepsilon>0)."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Quatrième moment à partir d'un crochet à vitesse bornée",
+    "group": "Probability and stochastic calculus",
+    "title": "Fourth moments from a bounded-speed quadratic clock",
     "file": "LSV/ContinuousMartingaleLipschitzClockFourth.lean",
     "names": [
       "continuous_bounded_speed_clock_fourth_bound"
     ],
-    "result": "Si M²-A est une martingale et A(t)-A(s)<=L²(t-s), le quatrième moment des incréments est <=8 L^4(t-s)².",
-    "limits": "Version réelle sur horizon fini, avec continuité et départ nul presque sûr. La constante n'est pas annoncée optimale.",
-    "scope": "général, interface actuellement indexée par d.T"
+    "result": "On a finite horizon, let $M$ and $M^2-A$ be true martingales, with continuous $M,A$ and $M_0=0$ a.s. Suppose, for some $L>0$, that $A_t-A_s\\le L^2(t-s)$ for all paths and $s\\le t$. Then:",
+    "limits": "The constant is not claimed optimal. The implementation currently uses an LSV data parameter only to index the finite horizon.",
+    "scope": "general, currently indexed by d.T",
+    "statement": "On a finite horizon, let $M$ and $M^2-A$ be true martingales, with continuous $M,A$ and $M_0=0$ a.s. Suppose, for some $L>0$, that $A_t-A_s\\le L^2(t-s)$ for all paths and $s\\le t$. Then:",
+    "math": "\\mathbb E|M_t-M_s|^4\\le8L^4(t-s)^2,\n\\qquad 0\\le s\\le t\\le T."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Caractérisation brownienne de Lévy",
+    "group": "Probability and stochastic calculus",
+    "title": "Lévy's Brownian characterization",
     "file": "LSV/LocalizedLevyCharacterization.lean",
     "names": [
       "finiteHorizonBrownian_of_continuous_unit_clock"
     ],
-    "result": "Une martingale continue issue de zéro dont M²-t est une martingale est un Brownien : lois gaussiennes et indépendance par rapport à tout le passé sont démontrées.",
-    "limits": "Version sur [0,T] ; les hypothèses portent ici sur de vraies martingales. La reconstruction localisée fournit les applications aux conducteurs locaux.",
-    "scope": "général, interface actuellement indexée par d.T"
+    "result": "Let $M$ be a continuous true martingale on $[0,T]$, $M_0=0$ a.s., and suppose $M_t^2-t$ is a true martingale for the same filtration. Then $M$ is Brownian relative to that filtration; its Gaussian increment laws and independence from the past are conclusions.",
+    "limits": "This finite-horizon statement assumes true martingales; localized reconstruction supplies the applications to local drivers.",
+    "scope": "general, currently indexed by d.T",
+    "statement": "Let $M$ be a continuous true martingale on $[0,T]$, $M_0=0$ a.s., and suppose $M_t^2-t$ is a true martingale for the same filtration. Then $M$ is Brownian relative to that filtration; its Gaussian increment laws and independence from the past are conclusions.",
+    "math": "M_t-M_s\\sim\\mathcal N(0,t-s),\\qquad\nM_t-M_s\\ \\perp\\!\\!\\!\\perp\\ \\mathcal F_s\n\\quad(0\\le s\\le t\\le T)."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Indépendance gaussienne par fonctions caractéristiques testées",
+    "group": "Probability and stochastic calculus",
+    "title": "Gaussian independence from tested characteristic functions",
     "file": "LSV/GaussianCharacteristicIndependence.lean",
     "names": [
       "gaussian_independent_of_tested_characteristic"
     ],
-    "result": "Une identité de fonctions caractéristiques testée contre toute variable passée bornée implique la loi gaussienne et l'indépendance de la sigma-algèbre passée.",
-    "limits": "Le facteur gaussien de la fonction caractéristique est une prémisse ; la caractérisation de Lévy le démontre dans son application.",
-    "scope": "général"
+    "result": "Let $X$ be measurable, $v\\ge0$, and let $\\mathcal G$ be a sub-sigma-algebra. If the following identity holds for every real $\\theta$ and every bounded strongly $\\mathcal G$-measurable complex random variable $H$, then $X$ is Gaussian and independent of $\\mathcal G$.",
+    "limits": "The tested characteristic-function identity is an input here; the Lévy application proves it from the martingale assumptions.",
+    "scope": "general",
+    "statement": "Let $X$ be measurable, $v\\ge0$, and let $\\mathcal G$ be a sub-sigma-algebra. If the following identity holds for every real $\\theta$ and every bounded strongly $\\mathcal G$-measurable complex random variable $H$, then $X$ is Gaussian and independent of $\\mathcal G$.",
+    "math": "\\mathbb E[e^{i\\theta X}H]=e^{-v\\theta^2/2}\\mathbb E[H]\n\\quad\\Longrightarrow\\quad\nX\\sim\\mathcal N(0,v),\\qquad \\sigma(X)\\perp\\!\\!\\!\\perp\\mathcal G."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Isométrie et unicité de l'intégrale d'Itô construite",
+    "group": "Probability and stochastic calculus",
+    "title": "Isometry of the constructed Itô integral",
     "file": "LSV/UniformGridItoIsometry.lean",
     "names": [
       "IsUniformGridItoIntegral.isometry"
     ],
-    "result": "L'intégrale obtenue par complétion des sommes élémentaires satisfait l'isométrie L². Les modules UniformGridItoIntegral et LocalizedUnitClockIntegralUniqueness établissent aussi son unicité.",
-    "limits": "Ce sont des intégrales construites dans les interfaces du projet, pas une nouvelle preuve générique pour tout semimartingale.",
-    "scope": "réutilisable après extraction des interfaces"
+    "result": "Let $W$ and $W^2-t$ be martingales, with $W_t\\in L^2$, and let $J$ satisfy the project\\'s IsUniformGridItoIntegral construction for an integrand $F$. Its bounded measurable integrand and adapted elementary approximations are part of that predicate. For every prefix of the horizon:",
+    "limits": "The completed integral is constructed from elementary sums. The separate uniform-grid and localized uniqueness modules prove uniqueness in their stated classes; no general semimartingale calculus is asserted.",
+    "scope": "reusable after extracting the interfaces",
+    "statement": "Let $W$ and $W^2-t$ be martingales, with $W_t\\in L^2$, and let $J$ satisfy the project\\'s IsUniformGridItoIntegral construction for an integrand $F$. Its bounded measurable integrand and adapted elementary approximations are part of that predicate. For every prefix of the horizon:",
+    "math": "J_t=\\int_0^tF_s\\,dW_s,\n\\qquad\n\\mathbb E|J_t|^2=\\mathbb E\\int_0^t|F_s|^2\\,ds\n\\quad(0\\le t\\le T)."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Reconstruction de deux Browniens et intégrales inverses",
+    "group": "Probability and stochastic calculus",
+    "title": "Two Brownian drivers and inverse integral reconstruction",
     "file": "LSV/LocalizedGlobalBrownianReconstruction.lean",
     "names": [
       "local_drivers_exists_global_brownian_reconstruction"
     ],
-    "result": "Deux martingales locales à densités de crochet strictement positives sont normalisées en deux Browniens corrélés ; leurs intégrales inverses retrouvent les conducteurs originaux à tous les temps presque sûrement.",
-    "limits": "Les conducteurs et leurs crochets sont les entrées de ce théorème général. Pas de borne inférieure uniforme ni moment inverse ajouté. L'existence des conducteurs LSV est fournie ailleurs.",
-    "scope": "général, interface actuellement indexée par d.T"
+    "result": "Let $L,R$ be the module's positive local bracket drivers, with strictly positive progressive bracket densities $a,b$. Suppose their cross compensator is $C_t=\\int_0^t\\rho_s\\sqrt{a_sb_s}\\,ds$, where $|\\rho|\\le1$ is progressive, $C$ is continuous and $LR-C$ is a local martingale. On the relatively completed filtration there are Brownian motions $W,B$ and constructed local Itô integrals recovering both drivers:",
+    "limits": "The equalities hold simultaneously in time a.s. Driver existence and the bracket hypotheses are inputs here; no uniform positive lower bound or extra inverse moment is added.",
+    "scope": "general, currently indexed by d.T",
+    "statement": "Let $L,R$ be the module's positive local bracket drivers, with strictly positive progressive bracket densities $a,b$. Suppose their cross compensator is $C_t=\\int_0^t\\rho_s\\sqrt{a_sb_s}\\,ds$, where $|\\rho|\\le1$ is progressive, $C$ is continuous and $LR-C$ is a local martingale. On the relatively completed filtration there are Brownian motions $W,B$ and constructed local Itô integrals recovering both drivers:",
+    "math": "L_t=\\int_0^t\\sqrt{a_s}\\,dW_s,\\qquad\nR_t=\\int_0^t\\sqrt{b_s}\\,dB_s,\n\\qquad\nW_tB_t-\\int_0^t\\rho_s\\,ds\\ \\text{is a martingale}."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Versions continues et complétion relative de la filtration",
+    "group": "Probability and stochastic calculus",
+    "title": "Continuous versions and relative filtration completion",
     "file": "LSV/LocalMartingaleContinuousVersion.lean",
     "names": [
       "local_martingale_exists_regular_continuous_version"
     ],
-    "result": "Construction d'une version adaptée, partout continue et initialement nulle, indistinguable d'une martingale locale presque sûrement continue.",
-    "limits": "Version de départ nul sur horizon fini ; la filtration relativement complétée est construite, et non supposée complète.",
-    "scope": "général, interface actuellement indexée par d.T"
+    "result": "Let $M$ be strongly adapted and a local martingale on a finite horizon, with a.s. continuous paths and an everywhere-zero initial value. On the relative completion $\\overline{\\mathcal F}$ there exists an everywhere-continuous strongly adapted local martingale version $V$ such that:",
+    "limits": "The result constructs the version and uses relative completion; it does not silently assume the original filtration is complete.",
+    "scope": "general, currently indexed by d.T",
+    "statement": "Let $M$ be strongly adapted and a local martingale on a finite horizon, with a.s. continuous paths and an everywhere-zero initial value. On the relative completion $\\overline{\\mathcal F}$ there exists an everywhere-continuous strongly adapted local martingale version $V$ such that:",
+    "math": "V_0=0,\\qquad\n\\mathbb P\\bigl(V_t=M_t\\ \\text{for every }t\\in[0,T]\\bigr)=1."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Arrêt optionnel continu avec convergence L1",
+    "group": "Probability and stochastic calculus",
+    "title": "Continuous optional sampling with L1 control",
     "file": "LSV/LocalizedOptionalSamplingL1.lean",
     "names": [
       "continuous_martingale_stopped_condExp"
     ],
-    "result": "Identité d'espérance conditionnelle après arrêt d'une martingale continue, obtenue par approximation des arrêts et convergence L1.",
-    "limits": "Cadre exact du module : horizon compact et hypothèses de continuité/intégrabilité indiquées. Ce n'est pas un arrêt optionnel sans conditions.",
-    "scope": "général, interface actuellement indexée par d.T"
+    "result": "Let $M$ be a true martingale with continuous paths on $[0,T]$, and let $\\tau$ be a stopping time valued in $[0,T]$. The stopped value is the conditional expectation of the terminal value:",
+    "limits": "The compact horizon, true-martingale integrability and continuity are retained; this is not unrestricted optional sampling.",
+    "scope": "general, currently indexed by d.T",
+    "statement": "Let $M$ be a true martingale with continuous paths on $[0,T]$, and let $\\tau$ be a stopping time valued in $[0,T]$. The stopped value is the conditional expectation of the terminal value:",
+    "math": "M_\\tau=\\mathbb E[M_T\\mid\\mathcal F_\\tau]\\qquad\\text{a.s.}"
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Localisateurs communs de deux martingales locales",
+    "group": "Probability and stochastic calculus",
+    "title": "Common bounded localizers for two local martingales",
     "file": "LSV/ContinuousMartingalePairBoundedStops.lean",
     "names": [
       "continuous_local_martingale_pair_common_bounded_stops"
     ],
-    "result": "Construction d'une même suite d'arrêts épuisants rendant deux martingales locales continues bornées et vraies martingales.",
-    "limits": "Part du prédicat de martingale locale ; ne suppose pas leurs compensateurs quadratiques pour construire les arrêts.",
-    "scope": "général, interface actuellement indexée par d.T"
+    "result": "Let $M^1,M^2$ be continuous strongly adapted local martingales on $[0,T]$, both zero initially. There are common stopping times $\\sigma_n$, increasing a.s. and eventually equal to $T$ on a full-measure set, such that both stopped processes are bounded true martingales:",
+    "limits": "The local martingale property is an input; quadratic compensators are not required to construct these common stopping times.",
+    "scope": "general, currently indexed by d.T",
+    "statement": "Let $M^1,M^2$ be continuous strongly adapted local martingales on $[0,T]$, both zero initially. There are common stopping times $\\sigma_n$, increasing a.s. and eventually equal to $T$ on a full-measure set, such that both stopped processes are bounded true martingales:",
+    "math": "\\sup_{t\\le T}|M^i_{t\\wedge\\sigma_n}|\\le n+1\\quad(i=1,2),\n\\qquad\nM^{i,\\sigma_n}\\ \\text{is a martingale}."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Produit d'une martingale et d'une primitive L1",
+    "group": "Probability and stochastic calculus",
+    "title": "A martingale multiplied by an L1 primitive",
     "file": "LSV/MartingalePrimitiveProduct.lean",
     "names": [
       "martingalePrimitiveProduct_martingale"
     ],
-    "result": "Pour A_t=integrale_0^t U_s ds, le processus A_t M_t-integrale_0^t U_s M_s ds est une martingale lorsque M est bornée et U progressif intégrable en temps-loi.",
-    "limits": "Aucun crochet ou intégrale d'Itô de U n'est supposé ; la borne de M correspond à l'étape localisée.",
-    "scope": "général, interface actuellement indexée par d.T"
+    "result": "Let $M$ be a continuous true martingale bounded by a deterministic constant, and let $U$ be progressive with $\\mathbb E\\int_0^T|U_s|\\,ds<\\infty$. Setting $A_t=\\int_0^tU_s\\,ds$, the following process is a true martingale:",
+    "limits": "The argument uses conditional expectations and Fubini; an Itô integral of U is not a premise. The boundedness of M belongs to the localized application.",
+    "scope": "general, currently indexed by d.T",
+    "statement": "Let $M$ be a continuous true martingale bounded by a deterministic constant, and let $U$ be progressive with $\\mathbb E\\int_0^T|U_s|\\,ds<\\infty$. Setting $A_t=\\int_0^tU_s\\,ds$, the following process is a true martingale:",
+    "math": "N_t=A_tM_t-\\int_0^tU_sM_s\\,ds."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Extension des tests compacts aux tests lisses localisés",
+    "group": "Probability and stochastic calculus",
+    "title": "From compact martingale tests to localized smooth tests",
     "file": "LSV/PlanarCompactTestLocalization.lean",
     "names": [
       "planar_smooth_generator_local_martingale_of_compact_tests"
     ],
-    "result": "Le problème de martingale pour les tests compacts implique des martingales locales de générateur pour les tests lisses non bornés, via des sorties spatiales explicites.",
-    "limits": "Générateur plan à coefficients boréliens, avec budgets d'occupation des tests compacts. Ne constitue pas à lui seul un principe de superposition.",
-    "scope": "réutilisable pour les problèmes de martingale plans"
+    "result": "For the planar Borel generator and a probability law $P$ on continuous paths, assume the compact smooth test generators are occupation-integrable and their compensated processes are true martingales. Then every smooth, possibly unbounded spatial test has a compensated local martingale:",
+    "limits": "Spatial exit times supply localization. A path law is an input here; this result alone is not a superposition theorem.",
+    "scope": "reusable for planar martingale problems",
+    "statement": "For the planar Borel generator and a probability law $P$ on continuous paths, assume the compact smooth test generators are occupation-integrable and their compensated processes are true martingales. Then every smooth, possibly unbounded spatial test has a compensated local martingale:",
+    "math": "\\phi(Z_t)-\\phi(Z_0)-\\int_0^tL_s\\phi(Z_s)\\,ds\n\\quad\\text{is a local martingale},\\qquad\\phi\\in C^\\infty(\\mathbb R^2)."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Tension des chemins par le quatrième moment",
+    "group": "Probability and stochastic calculus",
+    "title": "Path-space tightness from fourth moments",
     "file": "LSV/ContinuousPathMomentTightness.lean",
     "names": [
       "continuousPath_isTight_of_fourth_moment"
     ],
-    "result": "Une loi initiale commune quelconque et une borne uniforme E|X_t-X_s|^4<=C|t-s|² donnent la tension dans l'espace des chemins continus.",
-    "limits": "Version réelle sur [0,1] ; aucune intégrabilité de la loi initiale n'est demandée.",
-    "scope": "général"
+    "result": "Let $P_i$ be probability laws on $C([0,1],\\mathbb R)$ with the same arbitrary initial law $\\mu_0$. If there is $C\\ge0$ such that the nonnegative fourth-moment integrals satisfy the following increment bound, then the family is tight:",
+    "limits": "No moment of the initial law is required. The implemented time interval is [0,1].",
+    "scope": "general",
+    "statement": "Let $P_i$ be probability laws on $C([0,1],\\mathbb R)$ with the same arbitrary initial law $\\mu_0$. If there is $C\\ge0$ such that the nonnegative fourth-moment integrals satisfy the following increment bound, then the family is tight:",
+    "math": "(e_0)_\\#P_i=\\mu_0,\\qquad\n\\sup_i\\int|x(t)-x(s)|^4\\,P_i(dx)\\le C|t-s|^2\n\\quad\\Longrightarrow\\quad \\{P_i\\}_i\\text{ is tight}."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Tension par approximation uniforme en probabilité",
+    "group": "Probability and stochastic calculus",
+    "title": "Tightness by uniform approximation in probability",
     "file": "LSV/TightnessUniformApproximation.lean",
     "names": [
       "isTight_of_uniform_approximation_in_probability"
     ],
-    "result": "Une famille uniformément approchable en probabilité par des familles tendues est elle-même tendue dans un espace métrique complet.",
-    "limits": "La complétude de l'espace cible et les quantificateurs uniformes sur la famille font partie de l'énoncé.",
-    "scope": "général"
+    "result": "Let $E$ be a complete metric space with its Borel sigma-algebra, and let $X_i$ be measurable $E$-valued variables under probability laws $P_i$. Suppose that for every $r,\\delta>0$ there are measurable $Y_i$ whose laws form a tight family and approximate all $X_i$ uniformly in probability. Then the laws of $X_i$ are tight.",
+    "limits": "Completeness and the uniform quantifiers are explicit assumptions.",
+    "scope": "general",
+    "statement": "Let $E$ be a complete metric space with its Borel sigma-algebra, and let $X_i$ be measurable $E$-valued variables under probability laws $P_i$. Suppose that for every $r,\\delta>0$ there are measurable $Y_i$ whose laws form a tight family and approximate all $X_i$ uniformly in probability. Then the laws of $X_i$ are tight.",
+    "math": "\\forall r,\\delta>0,\\quad\n\\exists(Y_i)_i:\\quad\n\\{\\mathcal L_{P_i}(Y_i)\\}_i\\text{ tight},\\qquad\n\\sup_iP_i\\{d(X_i,Y_i)>r\\}\\le\\delta\n\\quad\\Longrightarrow\\quad\n\\{\\mathcal L_{P_i}(X_i)\\}_i\\text{ tight}."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Martingale locale positive d'espérance constante",
+    "group": "Probability and stochastic calculus",
+    "title": "Nonnegative local martingales with constant expectations",
     "file": "LSV/NonnegativeLocalSupermartingale.lean",
     "names": [
       "nonnegative_local_martingale_supermartingale",
       "nonnegative_local_martingale_of_constant_expectation"
     ],
-    "result": "Une martingale locale non négative, intégrable aux temps déterministes, est une surmartingale ; si son espérance est constante, c'est une vraie martingale.",
-    "limits": "Les intégrabilités et l'adaptation sont explicites. Aucun critère de Novikov n'est utilisé.",
-    "scope": "général"
+    "result": "Let $X$ be a nonnegative strongly adapted local martingale on the ordered time domain of the theorem, integrable at each deterministic time. Then $X$ is a supermartingale. If its expectations are constant, it is a true martingale.",
+    "limits": "The formal result works over a finite measure space with the stated order and topology assumptions. No Novikov criterion is used.",
+    "scope": "general",
+    "statement": "Let $X$ be a nonnegative strongly adapted local martingale on the ordered time domain of the theorem, integrable at each deterministic time. Then $X$ is a supermartingale. If its expectations are constant, it is a true martingale.",
+    "math": "\\mathbb E[X_t\\mid\\mathcal F_s]\\le X_s\\quad(s\\le t),\n\\qquad\n\\bigl(\\forall s\\le t,\\ \\mathbb E[X_t]=\\mathbb E[X_s]\\bigr)\n\\quad\\Longrightarrow\\quad X\\text{ is a martingale}."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Ajout d'une variable initiale et changement de version",
+    "group": "Probability and stochastic calculus",
+    "title": "Adding an integrable initial variable to a local martingale",
     "file": "LSV/LocalMartingaleInitialShift.lean",
     "names": [
       "local_martingale_add_initial"
     ],
-    "result": "Ajouter une variable initiale intégrable, mesurable au temps zéro, préserve la propriété de martingale locale, en traitant les localisateurs éventuellement nuls.",
-    "limits": "Le transfert à une version indistinguable adaptée et continue est aussi prouvé dans LocalMartingaleIndistinguishable ; son énoncé actuel suppose le départ nul.",
-    "scope": "général"
+    "result": "Let $X$ be a local martingale for the ordered filtered probability space of the theorem, and let $H\\in L^1$ be strongly measurable at time zero. Adding this time-constant variable preserves local martingality:",
+    "limits": "The proof handles localizers that can be zero. Transfer to an adapted indistinguishable continuous version is proved separately in LocalMartingaleIndistinguishable.",
+    "scope": "general",
+    "statement": "Let $X$ be a local martingale for the ordered filtered probability space of the theorem, and let $H\\in L^1$ be strongly measurable at time zero. Adding this time-constant variable preserves local martingality:",
+    "math": "X_t\\text{ local martingale},\\quad H\\in L^1(\\mathcal F_0)\n\\quad\\Longrightarrow\\quad (X_t+H)_t\\text{ local martingale}."
   },
   {
-    "group": "Probabilités et calcul stochastique",
-    "title": "Loi du chemin brownien et indépendance de l'état initial",
+    "group": "Probability and stochastic calculus",
+    "title": "Brownian path laws and independence of the initial state",
     "file": "LSV/BrownianInputLaw.lean",
     "names": [
       "FiniteHorizonBrownian.indep_initial_path",
       "FiniteHorizonBrownian.input_identDistrib"
     ],
-    "result": "La variable initiale mesurable au temps zéro est indépendante du chemin brownien entier. Deux couples état initial/Brownien admissibles ont la même loi jointe lorsque leurs lois initiales coïncident.",
-    "limits": "Le Brownien est relatif à la filtration indiquée et on utilise ses versions à valeurs dans les chemins continus. L'indépendance est une conclusion, sans hypothèse de moment initial.",
-    "scope": "général sur horizon fini"
+    "result": "Let $W$ be Brownian for $\\mathcal F$ on $[0,T]$ and let $\\xi$ be real-valued and $\\mathcal F_0$-measurable. For a continuous-path version of $W$, the initial state and the entire Brownian path are independent. For two such inputs with the same initial law, the joint input laws coincide.",
+    "limits": "Brownian adaptation to the specified filtration is essential. No moment of the initial state is required.",
+    "scope": "general on a finite horizon",
+    "statement": "Let $W$ be Brownian for $\\mathcal F$ on $[0,T]$ and let $\\xi$ be real-valued and $\\mathcal F_0$-measurable. For a continuous-path version of $W$, the initial state and the entire Brownian path are independent. For two such inputs with the same initial law, the joint input laws coincide.",
+    "math": "\\xi\\perp\\!\\!\\!\\perp W_{[0,T]},\\qquad\n\\mathcal L(\\xi)=\\mathcal L(\\widetilde\\xi)\n\\quad\\Longrightarrow\\quad\n\\mathcal L(\\xi,W_{[0,T]})=\\mathcal L(\\widetilde\\xi,\\widetilde W_{[0,T]})."
   }
 ]
